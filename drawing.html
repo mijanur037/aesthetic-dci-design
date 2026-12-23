@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="plan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="নিজের ড্রইং জমা দাও, আর শিক্ষকের সংশোধন দেখে নাও।">
+<title>ড্রইং জমা | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+.rule{position:relative;height:18px;margin-top:6px}
+.rule::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1.6px solid var(--tint)}
+.rule i{position:absolute;left:0;top:7px;height:3px;background:var(--eraser);transition:width .35s}
+.rule s{position:absolute;top:7.6px;width:16px;height:1.8px;margin-left:-8px;background:var(--eraser);transform:rotate(-45deg);transition:left .35s}
+.rule s:first-of-type{left:0}
+.rule s:last-of-type{left:100%;background:var(--tint)}
+/* ---------- Shared pieces ---------- */
+.c1,.c2,.c3,.c4{fill:none;vector-effect:non-scaling-stroke}
+.c1{stroke:#fff;stroke-width:2.4}
+.c2{stroke:var(--tint);stroke-width:1.3}
+.c3{stroke:var(--pencil);stroke-width:1.2}
+.c4{stroke:color-mix(in srgb,var(--tint) 62%,var(--model));stroke-width:1;stroke-dasharray:6 4}
+.ct{fill:var(--tint);font:500 17px var(--display)}
+.cd{fill:var(--pencil);font:500 16px var(--display)}
+.folds{border-top:1.5px solid var(--ink)}
+.folds details{border-bottom:1.5px solid var(--ink)}
+.folds summary{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;cursor:pointer;list-style:none;font:600 20px/1.4 var(--display)}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::after{content:"";flex:none;width:12px;height:12px;margin:0 6px 5px auto;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .18s}
+.folds details[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+.folds summary:hover{color:var(--deep)}
+.folds .in{padding:0 0 18px}
+.folds p.in{max-width:40em}
+.hint{margin-top:10px;font-size:15px;color:var(--graphite)}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;gap:28px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+.foot{padding:20px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+
+/* ---------- Drawing upload: AutoCAD's dark screen, with a revision strip under the drawing ---------- */
+.help{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-underline-offset:5px}
+:root{--mark:#FF8570} /* the teacher's red pencil */
+[hidden]{display:none!important}
+body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background-color:var(--model);color:#fff;
+  background-image:linear-gradient(rgba(175,195,224,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(175,195,224,.055) 1px,transparent 1px);background-size:32px 32px}
+.top{position:static;color:var(--ink)}
+.top .wrap{gap:clamp(12px,4vw,24px)}
+.top .help{white-space:nowrap;font-size:clamp(15px,4.6vw,17px)}
+.foot{border-top:1px solid var(--model-line)}
+.page{flex:1;padding-top:16px;padding-bottom:72px}
+.page .help{color:#fff}
+.page h1{font-size:clamp(30px,4vw,46px);font-weight:800;line-height:1.2;outline-offset:6px}
+.page h2{font-size:clamp(23px,2.3vw,27px);line-height:1.35;outline-offset:6px}
+.lead,.hint{color:var(--model-text)}
+.lead{margin-top:2px;font-size:17px}
+.block{margin-top:28px}
+.btn-line{border-color:var(--model-text);color:#fff}
+.btn-line:hover{background:#fff;color:var(--ink)}
+
+/* the drawing */
+.sheet{margin-top:16px;border:1px solid var(--model-line);background:#0B1524;scroll-margin:12px}
+.sheet figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;padding:0 14px;border-bottom:1px solid var(--model-line);font:600 16px/1.35 var(--display);color:var(--model-text)}
+.sheet figcaption span{min-width:0;overflow-wrap:anywhere}
+.do{flex:none;min-height:44px;padding:0;border:0;background:none;color:#fff;font:600 17px/1.3 var(--display);text-align:left;text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px;cursor:pointer}
+.do:hover{color:var(--pencil)}
+.view svg{width:100%;height:auto}
+.view img{display:block;width:100%;max-height:520px;object-fit:contain;background:#fff}
+#z{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.view :is(.ct,.cd){font-size:20px}
+.cloud{cursor:pointer}
+.cloud path{fill:rgba(255,133,112,.08);stroke:var(--mark);stroke-width:2.4;vector-effect:non-scaling-stroke;transition:fill .18s}
+.cloud.on path{fill:rgba(255,133,112,.2)}
+.cloud circle{fill:var(--mark)}
+.cloud text{fill:var(--model);font:800 27px var(--display);text-anchor:middle}
+.stamp rect{fill:rgba(11,21,36,.85);stroke:var(--tint);stroke-width:4}
+.stamp text{fill:var(--tint);font:800 44px var(--display);text-anchor:middle}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--model-line)}
+.revs li{padding:8px 6px 9px 14px;font-size:15px;line-height:1.4;color:var(--model-text)}
+.revs li+li{border-left:1px solid var(--model-line)}
+.revs b{display:block;font:700 16px/1.4 var(--display)}
+.revs .now b{color:var(--pencil)}
+.revs .now{color:#fff}
+
+/* corrections: tap one to see that spot */
+.todo{margin-top:10px;border-top:1.5px solid var(--model-text)}
+.todo li{border-bottom:1px solid var(--model-line)}
+.todo :is(button,div){display:grid;grid-template-columns:32px 1fr;gap:2px 12px;width:100%;min-height:60px;padding:11px 8px 11px 0;border:0;background:none;color:inherit;text-align:left;align-content:center}
+.todo button{cursor:pointer}
+.todo i{grid-row:1/3;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--mark);color:var(--model);font:800 18px/1 var(--display);font-style:normal}
+.todo div{align-items:center}
+.todo div i{grid-row:auto;background:none;border:1.5px solid var(--model-text);color:#fff}
+.todo b{font:600 19px/1.4 var(--display)}
+.todo div b{font-weight:500}
+.todo small{grid-column:2;font-size:16px;line-height:1.45;color:var(--model-text)}
+.todo button:hover b{color:var(--pencil)}
+.todo [aria-pressed=true]{box-shadow:inset 4px 0 0 var(--mark);padding-left:14px}
+.say{margin-top:6px;max-width:34em;color:var(--model-text)}
+
+/* send a file */
+.drop{position:relative;display:grid;justify-items:center;gap:10px;margin-top:12px;padding:22px 16px;border:1.5px dashed var(--model-text);text-align:center;cursor:pointer;transition:background-color .18s,border-color .18s}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:hover,.drop.over{border-color:var(--pencil);background:rgba(245,161,28,.08)}
+.drop:has(:focus-visible){outline:3px solid var(--pencil);outline-offset:3px}
+.drop small{font-size:16px;color:var(--model-text)}
+.file{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:8px 14px;border:1.5px solid var(--model-text)}
+.file p{min-width:0;font:600 18px/1.4 var(--display);overflow-wrap:anywhere}
+.file small{display:block;font:400 16px/1.4 var(--body);color:var(--model-text)}
+.note{display:block;margin:16px 0}
+.note span{font:600 17px/1.5 var(--display)}
+.note textarea{display:block;width:100%;min-height:84px;margin-top:4px;padding:10px 12px;border:1.5px solid var(--model-text);border-radius:2px;background:#0B1524;color:#fff;font:400 17px/1.5 var(--body);resize:vertical}
+.err{margin-top:10px;color:var(--mark)}
+.err:empty{display:none}
+.up{margin-top:16px}
+.up .rule i,.up .rule s:nth-of-type(-n+2){background:var(--pencil)}
+.up p{font:600 18px/1.4 var(--display)}
+.btns{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:16px}
+.folds,.folds details{border-color:var(--model-line)}
+.folds{margin-top:18px}
+.folds summary{font-size:18px;min-height:52px}
+.folds summary::after{border-color:var(--pencil)}
+.folds summary:hover{color:var(--pencil)}
+.folds .in{color:var(--model-text)}
+.show{display:grid;grid-template-columns:22px 1fr;gap:2px 12px;align-items:center;min-height:52px;margin-top:20px;font:600 18px/1.4 var(--display);cursor:pointer}
+.show input{width:22px;height:22px;margin:0;accent-color:var(--pencil)}
+.show small{grid-column:2;font:400 16px/1.45 var(--body);color:var(--model-text)}
+
+.works{margin-top:56px}
+.works ol{margin-top:10px;border-top:1.5px solid var(--model-text)}
+.works a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;min-height:62px;padding:9px 0;border-bottom:1px solid var(--model-line);color:#fff;text-decoration:none}
+.works b{font:600 19px/1.4 var(--display)}
+.works small{font-size:16px;color:var(--model-text);text-align:right}
+.works a:hover b,.works [aria-current] b{color:var(--pencil)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){:root{--gut:28px}}
+@media (min-width:1024px){
+  .top .wrap{min-height:72px}
+  .page{padding-top:32px;padding-bottom:96px}
+  .duty{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:0 56px;align-items:start}
+  .sheet{grid-column:2;grid-row:1/3;position:sticky;top:24px;margin-top:0}
+  .works{max-width:none}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <a class="help" href="https://wa.me/8801306770034">সাহায্য</a>
+    <a class="help" id="acc" href="account.html">অ্যাকাউন্ট</a>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <div class="duty">
+    <div class="head"><a class="help" id="back" href="autocad-class.html">ক্লাসে ফিরে যাও</a><h1 id="h1" tabindex="-1"></h1><p class="lead" id="lead"></p></div>
+    <figure class="sheet" id="sheet">
+      <figcaption><span id="cap"></span><button class="do" type="button" id="full" hidden>পুরো ড্রইং</button></figcaption>
+      <div class="view" id="view"></div>
+      <ol class="revs" id="revs"></ol>
+    </figure>
+    <div>
+      <section class="block" id="msg"></section>
+      <section class="block" id="form" hidden>
+        <h2 id="f-h"></h2>
+        <label class="drop" id="drop"><input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png"><span class="btn btn-main">ফাইল বেছে নাও</span><small>PDF, JPG বা PNG, ১০ MB পর্যন্ত</small></label>
+        <div id="ready" hidden>
+          <div class="file"><p id="f-name"></p><button class="do" type="button" id="change">বদলাও</button></div>
+          <label class="note" id="note"><span>শিক্ষককে কিছু বলবে? (না লিখলেও চলবে)</span><textarea id="text" maxlength="300"></textarea></label>
+          <button class="btn btn-main" type="button" id="send">জমা দাও</button>
+        </div>
+        <div class="up" id="up" hidden><p id="up-t"></p><div class="rule" aria-hidden="true"><i id="up-b"></i><s></s><s id="up-s"></s><s></s></div>
+          <button class="do" type="button" id="stop">বাতিল করো</button></div>
+        <p class="err" id="err" role="alert"></p>
+        <div class="folds"><details id="how"><summary>AutoCAD থেকে PDF বানাবে কীভাবে?</summary><p class="in">Windows-এর AutoCAD-এ Ctrl+P চাপো। Printer/plotter থেকে DWG To PDF.pc3 বেছে নাও, Fit to paper-এ টিক দাও, তারপর OK চাপো।</p></details></div>
+      </section>
+    </div>
+  </div>
+  <section class="works" id="works"><h2>এই কোর্সের কাজ</h2><ol id="list"></ol></section>
+  <p class="hint" id="foot-note">কাজ, সংশোধন আর তিনবার জমার সীমা নমুনা।</p>
+  <p class="sr" role="status" id="say"></p>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Aesthetic Diploma Care & IT</span><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a></div></footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  // ---- Sample data. On the live site the works, files and corrections come from the server. 20 drawing units = 1 foot ----
+  var MAX=3;
+  // ---- AutoCAD courses and their drawings, the same list in autocad-class.html and drawing.html ----
+  var COLUMN='<path class="c1" d="M190 80H420V310H190ZM216 115a9 9 0 1 0 18 0a9 9 0 1 0-18 0M296 115a9 9 0 1 0 18 0a9 9 0 1 0-18 0M376 115a9 9 0 1 0 18 0a9 9 0 1 0-18 0M216 195a9 9 0 1 0 18 0a9 9 0 1 0-18 0M376 195a9 9 0 1 0 18 0a9 9 0 1 0-18 0M216 275a9 9 0 1 0 18 0a9 9 0 1 0-18 0M296 275a9 9 0 1 0 18 0a9 9 0 1 0-18 0M376 275a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/><path class="c2" d="M222 102H388A10 10 0 0 1 398 112V278A10 10 0 0 1 388 288H222A10 10 0 0 1 212 278V112A10 10 0 0 1 222 102ZM212 128 236 142M238 102 246 126"/><path class="c3" d="M190 48H420M190 38V72M420 38V72M184 54 196 42M414 54 426 42M156 80V310M146 80H182M146 310H182M150 86 162 74M150 316 162 304M394 195 470 160M398 250 470 270"/><text class="cd" x="290" y="38">12"</text><text class="cd" text-anchor="middle" transform="translate(144 195) rotate(-90)">12"</text><text class="cd" x="476" y="166">MAIN BAR</text><text class="cd" x="476" y="277">TIE</text>';
+  var FOOTING='<g transform="translate(64 44) scale(1.1)"><path class="c1" d="M205 20V130L110 180V215H370V180L275 130V20"/><path class="c2" d="M217 20V200H150M263 20V200H330M126 203H354M205 50H275M205 75H275M205 100H275M205 125H275"/><path class="c2" d="M90 215H390V235H90ZM102 235 122 215M132 235 152 215M162 235 182 215M192 235 212 215M222 235 242 215M252 235 272 215M282 235 302 215M312 235 332 215M342 235 362 215"/><path class="c4" d="M240 8V250"/><path class="c3" d="M110 256H370M110 246V264M370 246V264M104 262 116 250M364 262 376 250M275 62H340M263 200 340 150"/><text class="cd" x="346" y="68">COLUMN</text><text class="cd" x="346" y="150">MAIN BAR</text></g>';
+  var SECTION='<path class="c1" d="M110 90H540V108H110ZM150 108V346H136V360H182V346H168V108M482 108V346H468V360H514V346H500V108M168 300H482M168 312H482M110 90V66H122V90M528 90V66H540V90"/><path class="c2" d="M150 170H168M150 240H168M159 170V240M300 300V170H360V300M482 170H500M482 240H500M491 170V240"/><path class="c4" d="M60 322H146M504 322H590"/><path class="c3" d="M566 108V300M510 108H576M510 300H576M560 114 572 102M560 306 572 294"/><text class="cd" text-anchor="middle" transform="translate(596 204) rotate(-90)">10\'-0"</text><text class="ct" x="282" y="80">SLAB</text><text class="ct" x="204" y="215">ROOM</text>';
+  var ELEVATION='<g transform="translate(60 40) scale(1.12)"><path class="c1" d="M20 240H460M100 240V40H380V240M88 40H392V28H88Z"/><path class="c2" d="M100 106H380M100 112H380M100 172H380M100 178H380M126 56H176V94H126ZM151 56V94M304 56H354V94H304ZM329 56V94M126 124H176V160H126ZM151 124V160M304 124H354V160H304ZM329 124V160M126 190H176V224H126ZM151 190V224M304 190H354V224H304ZM329 190V224M212 240V188H268V240M240 188V240"/><path class="c2" d="M200 106V82H280V106M210 82V106M220 82V106M230 82V106M240 82V106M250 82V106M260 82V106M270 82V106M200 172V148H280V172M210 148V172M220 148V172M230 148V172M240 148V172M250 148V172M260 148V172M270 148V172"/><path class="c3" d="M420 40V240M410 40H430M410 240H430M410 109H430M410 175H430M414 46 426 34M414 115 426 103M414 181 426 169M414 246 426 234"/></g>';
+  var ROOM='<path class="c1" d="M170 90H470V350H290M230 350H170V90M180 100H460V340H290M230 340H180V100M230 340V350M290 340V350"/><path class="c2" d="M230 340V280A60 60 0 0 1 290 340M270 90V100M370 90V100M270 95H370"/><path class="c3" d="M170 50H470M170 40V80M470 40V80M164 56 176 44M464 56 476 44M506 90V350M480 90H516M480 350H516M500 96 512 84M500 356 512 344"/><text class="cd" x="290" y="40">15\'-0"</text><text class="cd" x="520" y="228">13\'-0"</text><text class="ct" x="390" y="318">ROOM</text>';
+  var WALLS='<path class="c1" d="M200 350H520V90H80V350H140M200 340H510V100H90V340H140M140 340V350M200 340V350"/><path class="c1" d="M300 100V230H310V100M300 340V290H310V340"/><path class="c2" d="M140 340V280A60 60 0 0 1 200 340M300 230H240A60 60 0 0 0 300 290M150 90V100M240 90V100M150 95H240M370 90V100M460 90V100M370 95H460"/>';
+  var TOPDIM='<path class="c3" d="M80 50H520M80 40V80M520 40V80M74 56 86 44M514 56 526 44"/><text class="cd" x="270" y="40">22\'-0"</text>';
+  // the student's version: a 2 foot door, no height dimension, one room without a name
+  var MINE=WALLS.replace('M200 350H520','M180 350H520').replace('M200 340H510','M180 340H510').replace('M200 340V350','M180 340V350').replace('M140 340V280A60 60 0 0 1 200 340','M140 340V300A40 40 0 0 1 180 340')+TOPDIM+'<text class="ct" x="150" y="190">LIVING</text>';
+  var TWO=WALLS+TOPDIM+'<path class="c3" d="M556 90V350M530 90H566M530 350H566M550 96 562 84M550 356 562 344"/><text class="cd" text-anchor="middle" transform="translate(584 220) rotate(-90)">13\'-0"</text><text class="ct" x="150" y="190">LIVING</text><text class="ct" x="386" y="190">BED</text>'+
+    '<path class="c2" d="M400 220H500V320H400ZM424 220V320M106 116H140V176H106ZM204 116H284V150H204Z"/>';
+  var HOUSE='<g transform="translate(54 14) scale(.84)">          <path class="c1" d="M70 70H570V370H400M340 370H70V70M80 80H560V360H400M340 360H80V80"/><path class="c1" d="M300 80V150M310 80V150M300 200V240H80M310 200V250H80M310 240H360M310 250H360M410 240H560M410 250H560M430 80V130M440 80V130M430 180V240M440 180V240M190 250V270M200 250V270M190 320V360M200 320V360"/><path class="c2" d="M300 200H250A50 50 0 0 1 300 150M430 180H380A50 50 0 0 1 430 130M360 240V290A50 50 0 0 0 410 240M200 320H250A50 50 0 0 0 200 270M340 370V310A60 60 0 0 1 400 370"/><path class="c2" d="M130 70V80M220 70V80M130 75H220M480 70V80M530 70V80M480 75H530M70 280H80M70 330H80M75 280V330M460 360V370M530 360V370M460 365H530"/><path class="c2" d="M100 100H190V170H100ZM100 120H190M456 96H544V140H456ZM96 270H176V300H96ZM470 276H544V340H470ZM470 296H544"/><path class="c3" d="M70 32H570M70 22V56M570 22V56M64 38 76 26M564 38 576 26M304 22V44M298 38 310 26M606 70V370M596 70H620M596 370H620M600 376 612 364M600 76 612 64"/><path class="c4" d="M40 215H600M320 56V420"/><text class="ct" x="205" y="190">BED</text><text class="ct" x="342" y="110">TOILET</text><text class="ct" x="458" y="190">KITCHEN</text><text class="ct" x="212" y="345">LIVING</text><text class="ct" x="96" y="345">STORE</text><text class="ct" x="396" y="300">BED</text><text class="cd" x="160" y="24">15\'-0"</text><text class="cd" x="410" y="24">17\'-0"</text><text class="cd" text-anchor="middle" transform="translate(636 220) rotate(-90)">19\'-2"</text></g>';
+  var WORKS=[
+    {name:'এক রুমের প্ল্যান',state:'done',art:ROOM,revs:['১টি সংশোধন','ঠিক আছে'],say:'দেয়ালের পুরুত্ব আর মাপ একদম ঠিক। পরের কাজেও এভাবেই মাপ দিও।'},
+    {name:'দুই রুমের প্ল্যান',state:'fix',art:MINE,revs:['৩টি সংশোধন'],
+      fix:[ // [x, y, width, height of the cloud], what to do, why
+        [[112,288,96,80],'দরজাটা ৩\'-০" করো','এখন ২\'-০" আছে, আসবাব ঢুকবে না।'],
+        [[534,160,48,112],'ডান পাশের মাপ দাও','ঘরটা কত ফুট চওড়া, ড্রইং দেখে বোঝা যাচ্ছে না।'],
+        [[364,176,96,64],'ঘরের নাম লেখো','কোনটা বেডরুম, দেখেই যেন বোঝা যায়।']]},
+    {name:'আসবাবসহ প্ল্যান',state:'new',art:TWO,revs:[],need:['দুই রুমের প্ল্যানে আসবাব বসাও','আসবাব আলাদা layer-এ রাখো','সব মাপ ফুট-ইঞ্চিতে দাও']},
+    {name:'পুরো বাড়ির প্ল্যান',state:'new',art:HOUSE,revs:[],need:['দেয়াল, দরজা, আসবাব ও মাপ আলাদা layer-এ রাখো','প্রতিটি ঘরের নাম লেখো','বাইরের দুই দিকের মাপ দাও']}
+  ];
+  var MORE={
+    drawing:['AutoCAD ও Drawing',[
+      {name:'কলাম ডিটেইল',state:'new',art:COLUMN,revs:[],need:['রড আর টাই আলাদা layer-এ রাখো','প্রতিটি অংশের নাম লেখো','কলামের দুই দিকের মাপ দাও']},
+      {name:'ফুটিং ডিটেইল',state:'new',art:FOOTING,revs:[],need:['কলাম, ফুটিং ও মাটি আলাদা layer-এ রাখো','মাটির অংশে hatch দাও','ফুটিং কত চওড়া, মাপ দাও']},
+      {name:'এক রুমের সেকশন',state:'new',art:SECTION,revs:[],need:['ছাদ, দেয়াল ও ফাউন্ডেশন দেখাও','মেঝে থেকে ছাদের উচ্চতা দাও','জানালা আর দরজা ঠিক উচ্চতায় বসাও']}]],
+    design:['AutoCAD ও Design Guidance',[
+      {name:'নিজের বাড়ির প্ল্যান',state:'new',art:HOUSE,own:1,revs:[],need:['জায়গার মাপ আগে ঠিক করে নাও','প্রতিটি ঘরে আলো-বাতাসের জানালা রাখো','আসবাবসহ প্ল্যান আঁকো']},
+      {name:'ফ্রন্ট এলিভেশন',state:'new',art:ELEVATION,own:1,revs:[],need:['দরজা-জানালা নিজের প্ল্যানের সাথে মেলাও','প্রতি তলার উচ্চতা দাও','মাপ আলাদা layer-এ রাখো']}]]
+  };
+  var q=new URLSearchParams(location.search),sample=q.get('sample')==='1',skill=!sample&&Object.prototype.hasOwnProperty.call(MORE,q.get('skill'))?q.get('skill'):'basic',COURSE='AutoCAD, একদম শুরু থেকে';
+  if(skill!=='basic'){COURSE=MORE[skill][0];WORKS=MORE[skill][1]}
+  var w=sample?2:+q.get('work');if(!(w>=1&&w<=WORKS.length))w=skill==='basic'?2:1;
+  var SK=skill==='basic'?'':'skill='+skill+'&',BOX='adci-draw-'+(skill==='basic'?'':skill+'-');
+  function lesson(n){return 'autocad-class.html?skill='+skill+(n?'&lesson='+(n-1)+'-0':'')} // the first class of a work
+  var W=WORKS[w-1],V=[48,8,560,380],busy=null,file=null,url=null;
+  // What the teacher's screen sent back for work 2 (REV 2)
+  var back=null;try{back=sample||skill!=='basic'?null:JSON.parse(sessionStorage.getItem('adci-back-2')||'null')}catch(e){}
+  if(back){var T=WORKS[1],c=back.fix.length;T.revs.push(c?bn(c)+'টি সংশোধন':'ঠিক আছে');T.art=TWO.split('<text class="ct" x="386"')[0];T.say=back.say;if(c)T.fix=back.fix;else T.state='done'}
+  if(q.get('rev')==='3'&&W.fix)W.revs=['৪টি সংশোধন','৩টি সংশোধন','৩টি সংশোধন']; // &rev=3 shows the limit
+  function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function link(c,x,h){var a=el('a',c,x);a.href=h;return a}
+  function sent(n){if(sample)return null;try{return JSON.parse(sessionStorage.getItem(BOX+n)||'null')}catch(e){return null}}
+  function keep(v){try{v?sessionStorage.setItem(BOX+w,JSON.stringify(v)):sessionStorage.removeItem(BOX+w)}catch(e){}}
+  function size(b){return bn(b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB')}
+  function status(n){return sent(n)?'শিক্ষক দেখছেন':WORKS[n-1].state==='done'?'ঠিক আছে':WORKS[n-1].fix?bn(WORKS[n-1].fix.length)+'টি সংশোধন':'জমা দাওনি'}
+
+  // A revision cloud, the way corrections are marked on real drawings
+  function cloud(b){
+    var d='M'+b[0]+' '+b[1],s=16,x,n;
+    for(n=0;n<b[2]/s;n++)d+='a9 9 0 0 1 '+s+' 0';for(n=0;n<b[3]/s;n++)d+='a9 9 0 0 1 0 '+s;
+    for(n=0;n<b[2]/s;n++)d+='a9 9 0 0 1 -'+s+' 0';for(n=0;n<b[3]/s;n++)d+='a9 9 0 0 1 0 -'+s;return d+'Z'}
+  function draw(inner,label){$('#view').innerHTML='<svg viewBox="'+V.join(' ')+'" role="img"><g id="z">'+inner+'</g></svg>';$('#view svg').setAttribute('aria-label',label)}
+  function zoom(i){
+    var g=$('#z'),k=2,f=i<0?null:W.fix[i][0];
+    if(f){var t=[0,1].map(function(n){var c=f[n]+f[n+2]/2,lo=V[n],hi=V[n]+V[n+2];return Math.min(lo*(1-k),Math.max(hi*(1-k),lo+V[n+2]/2-k*c))});g.style.transform='translate('+t[0]+'px,'+t[1]+'px) scale('+k+')'}
+    else g.style.transform='';
+    $('#full').hidden=!f;
+    document.querySelectorAll('.todo button').forEach(function(b,n){b.setAttribute('aria-pressed',n===i)});
+    document.querySelectorAll('.cloud').forEach(function(c,n){c.classList.toggle('on',n===i)});
+    if(f)$('#sheet').scrollIntoView({block:'nearest'});
+  }
+  function revs(){
+    var u=W.revs.concat(sent(w)?['শিক্ষক দেখছেন']:[]),o=$('#revs');o.textContent='';
+    for(var n=0;n<MAX;n++){var li=el('li',n===u.length-1?'now':'');li.append(el('b',null,'REV '+bn(n+1)),u[n]||'খালি');o.appendChild(li)}
+    return u.length}
+  function works(){
+    var o=$('#list');o.textContent='';
+    WORKS.forEach(function(x,n){var li=el('li'),a=link('',null,'drawing.html?'+SK+'work='+(n+1));a.append(el('b',null,bn(n+1)+'. '+x.name),el('small',null,status(n+1)));if(n+1===w)a.setAttribute('aria-current','page');li.appendChild(a);o.appendChild(li)})}
+
+  function show(){
+    var s=sent(w),m=$('#msg'),used=revs(),state=s?'wait':W.state;m.textContent='';$('#full').hidden=true;works();
+    $('#form').hidden=sample||state==='wait'||state==='done'||used>=MAX;
+    $('#f-h').textContent=state==='fix'?'ঠিক করে আবার জমা দাও':'তোমার ড্রইং জমা দাও';
+    if(state==='wait'){
+      $('#cap').textContent=s.name;
+      if(url){$('#view').textContent='';var im=el('img');im.src=url;im.alt='তোমার জমা দেওয়া ড্রইং';$('#view').appendChild(im)}
+      else draw('<path class="c2" d="M258 88H362L398 124V308H258ZM362 88V124H398"/><path class="c4" d="M282 160H374M282 190H374M282 220H340"/><text class="cd" x="304" y="278" style="font-size:26px">'+(/\.pdf$/i.test(s.name)?'PDF':'ছবি')+'</text>','জমা দেওয়া ফাইল');
+      var h=el('h2',null,'জমা হয়েছে');h.id='done-h';h.tabIndex=-1;
+      var b=el('button','do','ভুল ফাইল দিয়েছ? বদলাও');b.type='button';b.addEventListener('click',function(){keep(null);pick(null);show();$('#file').focus()});
+      m.append(h,el('p','say','শিক্ষক দেখা শেষ করলে SMS পাবে। তাঁর মন্তব্য এই পাতাতেই থাকবে।'),b);
+      if(w<WORKS.length){var g=el('div','btns');g.append(link('btn btn-main','ততক্ষণে পরের ক্লাস দেখো',lesson(w+1)));m.append(g)}
+    }else if(state==='fix'){
+      $('#cap').textContent=sample?'শিক্ষার্থীর ড্রইং, শিক্ষকের দাগসহ':'তোমার ড্রইং, শিক্ষকের দাগসহ';
+      draw(W.art+W.fix.map(function(f,n){var b=f[0];return '<g class="cloud"><path d="'+cloud(b)+'"/><circle cx="'+(b[0]+b[2])+'" cy="'+b[1]+'" r="21"/><text x="'+(b[0]+b[2])+'" y="'+(b[1]+9)+'">'+bn(n+1)+'</text></g>'}).join(''),'দুই রুমের প্ল্যান, '+bn(W.fix.length)+'টি জায়গায় শিক্ষকের লাল দাগ');
+      var ol=el('ol','todo');
+      W.fix.forEach(function(f,n){var li=el('li'),b=el('button');b.type='button';b.setAttribute('aria-pressed','false');b.append(el('i',null,bn(n+1)),el('b',null,f[1]),el('small',null,f[2]));
+        b.addEventListener('click',function(){zoom(b.getAttribute('aria-pressed')==='true'?-1:n)});li.appendChild(b);ol.appendChild(li)});
+      document.querySelectorAll('.cloud').forEach(function(c,n){c.addEventListener('click',function(){zoom(c.classList.contains('on')?-1:n)})});
+      m.append(el('h2',null,bn(W.fix.length)+'টি জায়গা ঠিক করতে হবে'),el('p','say','একটায় চাপ দিলে ড্রইংয়ে জায়গাটা বড় হয়ে যাবে।'),ol);if(W.say)m.append(el('p','say','শিক্ষক: '+W.say));
+      if(sample){var p=el('div','btns');p.append(link('btn btn-main','কোর্সগুলো দেখো','autocad.html#courses'));m.append(p)}
+      else if(used>=MAX){m.append(el('p','say',bn(MAX)+' বার জমা দেওয়া হয়ে গেছে। এবার WhatsApp-এ শিক্ষকের সাথে কথা বলে নাও।'));var x=el('div','btns');x.append(link('btn btn-main','WhatsApp-এ কথা বলো','https://wa.me/8801306770034'));m.append(x)}
+    }else if(state==='done'){
+      $('#cap').textContent='তোমার ড্রইং';draw(W.art+'<g class="stamp" transform="rotate(-9 328 200)"><rect x="218" y="160" width="220" height="80"/><text x="328" y="215">ঠিক আছে</text></g>',W.name+', শিক্ষক ঠিক আছে বলেছেন');
+      var nx=WORKS.findIndex(function(y,n){return y.state!=='done'&&!sent(n+1)}),d=el('div','btns');if(nx>-1)d.append(WORKS[nx].fix?link('btn btn-main','পরের কাজে যাও','drawing.html?'+SK+'work='+(nx+1)):link('btn btn-main','পরের ক্লাসে যাও',lesson(nx+1)));
+      var lab=el('label','show'),c=el('input');c.type='checkbox';lab.append(c,el('span',null,'আমার ড্রইং সাইটে দেখানো যাবে'),el('small',null,'তোমার নামসহ দেখানো হবে। যেকোনো সময় বন্ধ করতে পারবে।'));
+      m.append(el('h2',null,'এই ড্রইং ঠিক আছে'),el('p','say',W.say?'শিক্ষক: '+W.say:'পরের কাজ শুরু করতে পারো।'),d,lab);
+    }else{
+      $('#cap').textContent=W.own?'নমুনা, তুমি নিজেরটা আঁকবে':'যা আঁকতে হবে';draw(W.art,W.name+', শিক্ষকের দেওয়া নমুনা');
+      var o=el('ol','todo');W.need.forEach(function(t,n){var li=el('li'),v=el('div');v.append(el('i',null,bn(n+1)),el('b',null,t));li.appendChild(v);o.appendChild(li)});m.append(el('h2',null,'যা যা খেয়াল রাখবে'),o)}
+  }
+
+  // ---- Choosing and sending a file. Nothing leaves this computer in the design ----
+  function pick(f){
+    var e='';$('#file').value='';
+    if(f){var ext=(/\.([a-z0-9]+)$/i.exec(f.name)||[])[1]||'';
+      if(/^(dwg|dxf|dwt)$/i.test(ext)){e='DWG ফাইল এখানে খোলা যায় না। নিচের নিয়মে PDF বানিয়ে দাও।';$('#how').open=true}
+      else if(!/^(pdf|jpe?g|png)$/i.test(ext))e='এই ফাইল নেওয়া যায় না। PDF, JPG বা PNG দাও।';
+      else if(!f.size)e='ফাইলটা ফাঁকা। আবার বানিয়ে দাও।';
+      else if(f.size>10485760)e='ফাইলটা '+size(f.size)+'। ১০ MB-এর ছোট ফাইল দাও।'}
+    $('#err').textContent=e;if(e)f=null;
+    if(url){URL.revokeObjectURL(url);url=null}
+    file=f;$('#drop').hidden=!!f;$('#ready').hidden=!f;
+    if(f){if(!/\.pdf$/i.test(f.name))url=URL.createObjectURL(f);$('#f-name').textContent=f.name;$('#f-name').appendChild(el('small',null,size(f.size)));$('#send').textContent='জমা দাও'}
+  }
+  function stop(e){clearInterval(busy);busy=null;$('#up').hidden=true;$('#ready').hidden=false;$('#err').textContent=e||'';if(e)$('#send').textContent='আবার চেষ্টা করো';$('#send').focus()}
+  $('#file').addEventListener('change',function(){if(this.files[0]){pick(this.files[0]);if(file)$('#send').focus({preventScroll:true})}});
+  $('#change').addEventListener('click',function(){pick(null);$('#file').click();$('#file').focus()});
+  ['dragenter','dragover'].forEach(function(t){$('#drop').addEventListener(t,function(e){e.preventDefault();$('#drop').classList.add('over')})});
+  ['dragleave','drop'].forEach(function(t){$('#drop').addEventListener(t,function(e){e.preventDefault();$('#drop').classList.remove('over')})});
+  $('#drop').addEventListener('drop',function(e){if(e.dataTransfer.files[0])pick(e.dataTransfer.files[0])});
+  $('#send').addEventListener('click',function(){
+    if(!file||busy)return;
+    if(!navigator.onLine){$('#err').textContent='ইন্টারনেট নেই। সংযোগ এলে আবার চেষ্টা করো।';return}
+    var p=0,cut=q.get('net')==='off';$('#err').textContent='';$('#ready').hidden=true;$('#up').hidden=false;$('#stop').focus({preventScroll:true});$('#say').textContent='আপলোড হচ্ছে';
+    busy=setInterval(function(){p=Math.min(100,p+7);$('#up-t').textContent='আপলোড হচ্ছে, '+bn(p)+'%';$('#up-b').style.width=$('#up-s').style.left=p+'%';
+      if(cut&&p>55){cut=false;q.delete('net');return stop('আপলোড থেমে গেছে। ফাইলটা রাখা আছে, আবার চেষ্টা করো।')} // &net=off shows a dropped connection once
+      if(p===100){clearInterval(busy);busy=null;$('#up').hidden=true;keep({name:file.name});show();$('#text').value='';$('#say').textContent='জমা হয়েছে';$('#done-h').focus({preventScroll:true});$('#sheet').scrollIntoView({block:'nearest'})}},120)});
+  $('#stop').addEventListener('click',function(){stop()});
+  window.addEventListener('beforeunload',function(e){if(busy){e.preventDefault();e.returnValue=''}});
+  $('#full').addEventListener('click',function(){var b=$('.todo [aria-pressed=true]');zoom(-1);if(b)b.focus({preventScroll:true})});
+
+  $('#h1').textContent=W.name;$('#lead').textContent=COURSE+', কাজ '+bn(w);document.title=W.name+' | Aesthetic Diploma Care & IT';
+  $('#back').href=lesson();
+  if(sample){$('#back').href='autocad.html#work';$('#back').textContent='AutoCAD & Design';$('#acc').hidden=true;$('#works').hidden=true;$('#lead').textContent='শিক্ষক যেভাবে ভুল দেখিয়ে দেন, তার একটা নমুনা।';$('#foot-note').textContent='ড্রইং ও সংশোধন নমুনা।'}
+  show();
+})();
+</script>
+</body>
+</html>

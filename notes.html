@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>নোট | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Chosen department: ?dept=computer in the link wins, then the last visit, then Architecture */
+(function(){
+  var t={architecture:'plan',civil:'frame',computer:'board',electronics:'loop',electrical:'wiring',mechanical:'gears',power:'pistons',automobile:'wheels'},d=null;
+  try{d=localStorage.getItem('adci-dept')}catch(e){}
+  d=new URLSearchParams(location.search).get('dept')||d;
+  if(t[d])try{localStorage.setItem('adci-dept',d)}catch(e){} // a link's department is remembered too
+  window.ADCI={themeOf:t,dept:t[d]?d:null};
+  document.documentElement.dataset.theme=t[d]||'plan';
+})();
+</script>
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+/* ---------- Notes viewer: PDF pages framed like drawing sheets ---------- */
+body{padding-bottom:0;min-height:100vh;min-height:100dvh}
+[hidden]{display:none!important}
+.top{position:static}
+.top .wrap{gap:clamp(12px,4vw,24px)}
+.help{display:inline-flex;align-items:center;min-height:44px;font:600 clamp(15px,4.6vw,17px)/1.3 var(--display);color:var(--deep);text-underline-offset:5px;white-space:nowrap}
+.page{padding-top:16px;padding-bottom:72px}
+.page h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.25;outline-offset:6px}
+.lead{margin-top:2px;font-size:17px}
+.tools{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:4px 14px;margin:16px calc(var(--gut)*-1) 0;padding:6px var(--gut);background:var(--film);border-bottom:1.5px solid var(--ink)}
+.tools p{margin-right:auto;font:600 17px/1.3 var(--display);font-variant-numeric:tabular-nums}
+.tools button{min-width:44px;min-height:44px;padding:0 10px;border:1.5px solid var(--deep);border-radius:2px;background:var(--sheet);color:var(--deep);font:600 17px/1 var(--display);cursor:pointer}
+.tools button:hover:enabled{background:var(--deep);color:#fff}
+.tools button:disabled{border-color:var(--line);color:var(--graphite);cursor:default}
+.view{overflow-x:auto;margin-top:18px;outline-offset:3px}
+#pages{display:grid;gap:18px;width:calc(100%*var(--k,1));max-width:calc(760px*var(--k,1));margin-inline:auto}
+.leaf{container-type:inline-size;position:relative;display:flex;flex-direction:column;aspect-ratio:210/297;background:#fff;border:1.5px solid var(--ink);scroll-margin-top:72px;overflow:hidden}
+.leaf .in{flex:1;padding:6cqw 6cqw 3cqw;min-height:0}
+.leaf h2{font:800 5.6cqw/1.25 var(--display)}
+.leaf h3{margin:4cqw 0 1.6cqw;font:700 3.9cqw/1.3 var(--display)}
+.leaf figure{margin:3.4cqw 0;background:var(--model);aspect-ratio:16/9}
+.leaf figure svg{width:100%;height:100%}
+.leaf i{display:block;height:1.5cqw;margin:1.9cqw 0;background:var(--wash)}
+.leaf li{display:flex;gap:2cqw;padding:2.2cqw 0;border-bottom:1px solid var(--line);font:600 3.7cqw/1.4 var(--display)}
+.leaf li b{color:var(--eraser)}
+.leaf li span{flex:1}
+.leaf li i{width:62%;margin:1.6cqw 0 .4cqw}
+.leaf .num{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-32deg);font:700 9cqw/1 var(--display);color:var(--deep);opacity:.09;white-space:nowrap;pointer-events:none}
+/* the title block every drawing sheet carries */
+.leaf footer{display:grid;grid-template-columns:1fr auto auto;border-top:1.5px solid var(--ink);font:600 2.6cqw/1.3 var(--display)}
+.leaf footer span{padding:1.6cqw 2.4cqw}
+.leaf footer span+span{border-left:1px solid var(--ink)}
+.gate{max-width:640px;margin-top:24px;padding:20px;background:var(--sheet);border:1.5px solid var(--ink)}
+.gate h2{font-size:24px}
+.gate p{margin-top:6px}
+.gate div{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.hint{margin-top:18px;font-size:15px;color:var(--graphite);text-align:center}
+.c1,.c2,.c3,.c4{fill:none;vector-effect:non-scaling-stroke}
+.c1{stroke:#fff;stroke-width:2.4}.c2{stroke:var(--tint);stroke-width:1.3}.c3{stroke:var(--pencil);stroke-width:1.2}
+.c4{stroke:color-mix(in srgb,var(--tint) 62%,var(--model));stroke-width:1;stroke-dasharray:6 4}
+.ct{fill:var(--tint);font:500 17px var(--display)}.cd{fill:var(--pencil);font:500 16px var(--display)}
+.code{fill:#fff;font:500 21px ui-monospace,Menlo,Consolas,monospace;white-space:pre}.code .k{fill:var(--tint)}.code .o{fill:var(--pencil)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){:root{--gut:28px}}
+@media (min-width:1024px){.top .wrap{min-height:72px}.page{padding-top:28px}}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .top,.tools,.head,.hint,.skip{display:none!important}
+  .page,.wrap{padding:0;max-width:none}.view{margin:0;overflow:visible}
+  #pages{display:block;width:210mm;max-width:none}
+  .leaf{width:210mm;height:296mm;aspect-ratio:auto;border:0;padding:8mm;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#h1">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <a class="help" href="https://wa.me/8801306770034">সাহায্য</a>
+    <a class="help" href="account.html">অ্যাকাউন্ট</a>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <div class="head"><a class="help" id="back" href="class.html">ক্লাসে ফিরে যাও</a><h1 id="h1" tabindex="-1"></h1><p class="lead" id="sub"></p></div>
+  <section class="gate" id="gate" hidden>
+    <h2>খোলার আগে জেনে নাও</h2>
+    <p>ভর্তির প্রথম ৭ দিনে নোট খুললে সেটা “দেখা” হিসেবে গোনা হয়। কোর্সের ২০% দেখা হয়ে গেলে আর টাকা ফেরত নেওয়া যায় না।</p>
+    <div><button class="btn btn-main" type="button" id="open">নোট খোলো</button><a class="btn btn-line" id="no" href="class.html">এখন না</a></div>
+  </section>
+  <div id="reader">
+    <div class="tools"><p id="n" role="status"></p><button type="button" id="out" aria-label="ছোট করে দেখো">−</button><button type="button" id="in" aria-label="বড় করে দেখো">+</button><button type="button" id="print">প্রিন্ট বা PDF</button></div>
+    <div class="view" id="view" tabindex="0" role="region" aria-label="নোটের পাতা"><div id="pages"></div></div>
+    <p class="hint">পাতাগুলো নমুনা। এখানে শিক্ষকের দেওয়া PDF দেখা যাবে, প্রতি পাতায় শিক্ষার্থীর নম্বরসহ।</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  // ---- The same lesson names as the class pages. On the live site the PDF comes from the server ----
+  var LESSONS={
+    'Technical Drawing':['Plan ও Section-এর ধারণা','Isometric drawing','Dimension দেওয়ার নিয়ম','Elevation আঁকা'],
+    'Architectural Design':['Site ও Space বোঝা','Furniture layout','ছোট বাড়ির Plan','Design উপস্থাপন'],
+    'Structural Mechanics':['Load ও Support-এর ধরন','Simply supported beam','Shear force diagram','Bending moment diagram'],
+    'Surveying':['Survey-এর প্রাথমিক ধারণা','Chain survey','Levelling','Contour আঁকা'],
+    'Python Programming':['Variable ও Data type','for loop','Function','List ও Dictionary'],
+    'Digital Electronics-1':['Number system','Logic gate','Boolean algebra','Flip-flop'],
+    'Electrical Circuits':['Voltage ও Current','Ohm\'s law','Series ও Parallel circuit','Kirchhoff-এর সূত্র'],
+    'Electronic Device and Circuit':['Semiconductor','Diode','Rectifier','Transistor'],
+    'Basic Electronics':['Semiconductor','Diode circuit','Rectifier','Transistor-এর ব্যবহার'],
+    'Thermodynamics':['System ও Process','Carnot cycle','First law','Steam ও তার ব্যবহার'],
+    'Refrigeration & AC':['Refrigeration-এর ধারণা','Compression cycle','Compressor','Cooling load'],
+    'Power Plant':['Power plant-এর ধরন','Boiler','Turbine','Generator'],
+    'Automobile Engine':['Engine-এর অংশ','Four-stroke cycle','Fuel system','Cooling system'],
+    'Mathematics-3':['Function ও Limit','Differentiation','Integration','Differential equation'],
+    'Physics-2':['তাপ ও তাপমাত্রা','আলোর প্রতিফলন','চুম্বকত্ব','আধুনিক পদার্থবিজ্ঞান']
+  };
+  var ADMISSION={
+    'Math':['বীজগণিতের সূত্র','সূচক ও লগারিদম','ত্রিকোণমিতি','পরিমিতি'],
+    'সাধারণ বিজ্ঞান':['বল ও গতি','তাপ ও তাপমাত্রা','অম্ল, ক্ষার ও লবণ','বিদ্যুৎ'],
+    'বাংলা':['বানান ও শব্দ','সন্ধি ও সমাস'],
+    'English':['Tense','Right form of verbs'],
+    'Aptitude':['সংখ্যার ধারা','আকৃতি ও ছবির ধাঁধা']
+  };
+  var COMMON=['Mathematics-3','Physics-2'];
+  var DEPTS={
+    architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
+    civil:['Civil','beam','Structural Mechanics','Surveying'],
+    computer:['Computer','code','Python Programming','Digital Electronics-1'],
+    electrical:['Electrical','circuit','Electrical Circuits','Electronic Device and Circuit'],
+    electronics:['Electronics','circuit','Basic Electronics','Digital Electronics-1'],
+    mechanical:['Mechanical','pv','Thermodynamics','Refrigeration & AC'],
+    power:['Power','pv','Thermodynamics','Power Plant'],
+    automobile:['Automobile','pv','Thermodynamics','Automobile Engine']
+  };
+  var SEMS=['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম'];
+  var screens={
+    iso:'<g transform="translate(64 92) scale(.8)"><path class="c1" d="M320 262L467 177L467 107L320 192ZM320 262L207 197L207 127L320 192ZM207 127L259 97L372 162M372 162L372 102L259 37L259 97M372 102L467 47L355 -18L259 37M467 47L467 107"/><path class="c4" d="M320 262L277 287M320 262L363 287M355 -18L355 -58"/><path class="c3" d="M344 276L491 191M296 276L183 211"/></g>',
+    beam:'<path class="c1" d="M110 230H530"/><path class="c2" d="M110 230 92 262H128ZM530 230 512 262H548ZM80 262H140M500 262H560"/><path class="c3" d="M200 120V222M192 208 200 224 208 208M320 90V222M312 208 320 224 328 208M440 120V222M432 208 440 224 448 208"/><path class="c4" d="M110 300H530M110 288V312M530 288V312"/><text class="cd" x="206" y="116">P</text><text class="cd" x="326" y="86">2P</text><text class="cd" x="446" y="116">P</text><text class="ct" x="312" y="330">L</text>',
+    code:'<g class="code"><text x="48" y="92">marks = [<tspan class="o">72</tspan>, <tspan class="o">85</tspan>, <tspan class="o">64</tspan>]</text><text x="48" y="130">total = <tspan class="o">0</tspan></text><text x="48" y="168"><tspan class="k">for</tspan> m <tspan class="k">in</tspan> marks:</text><text x="96" y="206">total += m</text><text x="48" y="244"><tspan class="k">print</tspan>(total)</text><text x="48" y="306"><tspan class="o">221</tspan></text></g><path class="c4" d="M48 268H592"/>',
+    circuit:'<path class="c1" d="M130 160V80H510V150M510 210V280H130V184M320 80V96M320 264V280"/><path class="c1" d="M104 160H156M116 184H144"/><path class="c2" d="M498 150h24v60h-24z"/><path class="c4" d="M320 96V130M320 230V264"/><path class="c3" d="M200 58H280M270 51 280 58 270 65"/><text class="cd" x="232" y="48">I</text><text class="cd" x="534" y="186">R</text><text class="ct" x="70" y="178">V</text>',
+    pv:'<path class="c1" d="M110 50V300H550M103 62 110 50 117 62M538 293 550 300 538 307"/><path class="c3" d="M170 90Q230 150 370 168M370 168Q410 222 510 246M510 246Q360 236 250 200M250 200Q196 160 170 90"/><path class="c4" d="M170 90V300M510 246V300"/><text class="ct" x="84" y="66">P</text><text class="ct" x="546" y="328">V</text><text class="cd" x="160" y="80">1</text><text class="cd" x="376" y="160">2</text><text class="cd" x="518" y="244">3</text><text class="cd" x="238" y="222">4</text>'
+  };
+
+  var q=new URLSearchParams(location.search),adm=q.get('course')==='admission',tips=!adm&&q.get('type')==='tips',PHONE='01XXXXXXXXX';
+  var id=ADCI.dept||'architecture',d=DEPTS[id],n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
+  var S=adm?ADMISSION:LESSONS,all=adm?Object.keys(ADMISSION):d.slice(2).concat(COMMON),m=/^(\d)-(\d)$/.exec(q.get('lesson')||'')||[0,0,0],s=+m[1],j=+m[2];
+  if(!all[s])s=0;if(!S[all[s]][j])j=0;
+  if(adm)document.documentElement.dataset.theme='plan';
+  function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  var one=/^\d$/.test(q.get('subject')||'')?'&subject='+q.get('subject'):'',back=adm?'admission-class.html?lesson='+s+'-'+j:'class.html?dept='+id+'&sem='+n+one+'&lesson='+s+'-'+j;
+  var sub=all[s],name=S[sub][j],TYPE=tips?'সাজেশন':'নোট',TITLE=tips?sub:name;
+  $('#back').href=$('#no').href=back;$('.brand').href=adm?'homepage.html':'homepage.html?dept='+id;
+  $('#h1').textContent=TITLE+': '+TYPE;$('#sub').textContent=tips?'বোর্ড পরীক্ষার জন্য':sub+', ক্লাস '+bn(j+1);
+  document.title=TITLE+': '+TYPE+' | Aesthetic Diploma Care & IT';
+
+  // Sample pages: grey bars stand for the teacher's text
+  function bars(b,w){w.forEach(function(x){var i=el('i');i.style.width=x+'%';b.append(i)})}
+  function leaf(fill){var a=el('article','leaf'),b=el('div','in'),f=el('footer');fill(b);a.append(b,el('span','num',PHONE),f);$('#pages').append(a);return a}
+  function list(b,items,mark){var o=el('ol');items.forEach(function(x,k){var l=el('li'),t=el('span',null,x),i=el('i');t.append(i);l.append(el('b',null,mark||bn(k+1)+'.'),t);o.append(l)});b.append(o)}
+  if(tips){
+    leaf(function(b){b.append(el('h2',null,sub+': সাজেশন'),el('h3',null,'যে টপিকগুলো আগে পড়বে'));list(b,S[sub]);b.append(el('h3',null,'পড়ার নিয়ম'));bars(b,[96,88,92,54])});
+    leaf(function(b){b.append(el('h2',null,'অনুশীলনের প্রশ্ন'));S[sub].forEach(function(x){b.append(el('h3',null,x));bars(b,[94,72,86])})});
+  }else{
+    leaf(function(b){b.append(el('h2',null,name));bars(b,[97,91,58]);var f=el('figure');
+      f.innerHTML='<svg viewBox="0 0 640 360" aria-hidden="true">'+(!adm&&sub===d[2]?screens[d[1]]:'<path class="c4" d="M48 250H592"/><path class="c3" d="M48 242V258M592 242V258"/><text class="ct" x="48" y="56">'+sub.replace('&','&amp;')+'</text>')+'</svg>';b.append(f,el('h3',null,'মূল কথা'));bars(b,[95,88,97,62])});
+    leaf(function(b){b.append(el('h3',null,'উদাহরণ ১'));bars(b,[92,86,70]);b.append(el('h3',null,'সমাধান'));bars(b,[97,90,94,82,48]);b.append(el('h3',null,'উদাহরণ ২'));bars(b,[93,88,64]);b.append(el('h3',null,'সমাধান'));bars(b,[96,90,41])});
+    leaf(function(b){b.append(el('h2',null,'নিজে করো'));list(b,['প্রশ্ন ১','প্রশ্ন ২','প্রশ্ন ৩','প্রশ্ন ৪','প্রশ্ন ৫'].map(function(x){return x}),'')});
+  }
+  var P=[].slice.call(document.querySelectorAll('.leaf'));
+  P.forEach(function(p,k){p.setAttribute('aria-label','পাতা '+bn(k+1));p.lastChild.append(el('span',null,'Aesthetic Diploma Care & IT'),el('span',null,sub),el('span',null,bn(k+1)+'/'+bn(P.length)))});
+
+  // Page number follows the scroll
+  function where(){var k=0,h=innerHeight*.45;P.forEach(function(p,i){if(p.getBoundingClientRect().top<h)k=i});var t='পাতা '+bn(k+1)+'/'+bn(P.length);if($('#n').textContent!==t)$('#n').textContent=t}
+  addEventListener('scroll',where,{passive:true});
+  var K=[1,1.4,1.9,2.5],z=0;
+  function zoom(x){var v=$('#view'),c=(v.scrollLeft+v.clientWidth/2)/v.scrollWidth,y=scrollY,top=v.getBoundingClientRect().top+y,f=Math.max(0,(y-top)/v.offsetHeight);z=x;$('#pages').style.setProperty('--k',K[z]);
+    $('#out').disabled=z===0;$('#in').disabled=z===K.length-1;v.scrollLeft=c*v.scrollWidth-v.clientWidth/2;if(y>top)scrollTo({top:top+f*v.offsetHeight,behavior:'instant'});where()}
+  $('#in').addEventListener('click',function(){zoom(z+1)});$('#out').addEventListener('click',function(){zoom(z-1)});
+  $('#print').addEventListener('click',function(){print()});
+  zoom(0);
+  // During the 7 refund days the student is told first. Add &week=1 to the link to see it
+  if(q.get('week')==='1'){$('#gate').hidden=false;$('#reader').hidden=true}
+  $('#open').addEventListener('click',function(){$('#gate').hidden=true;$('#reader').hidden=false;where();$('#h1').focus({preventScroll:true})});
+})();
+</script>
+</body>
+</html>

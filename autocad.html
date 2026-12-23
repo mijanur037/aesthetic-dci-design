@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="plan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AutoCAD ও ডিজাইন কোর্স: নিজের ড্রইং জমা দাও, শিক্ষকের সংশোধন নাও, যাচাই করা যায় এমন সার্টিফিকেট পাও।">
+<title>AutoCAD & Design কোর্স | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+.menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:none;border:1.5px solid var(--deep);border-radius:2px;
+  font:600 16px/1 var(--display);color:var(--deep);cursor:pointer}
+.nav{display:none}
+.nav.open{display:block;position:absolute;inset:100% 0 auto 0;background:var(--sheet);border-bottom:1.5px solid var(--ink);padding:8px var(--gut) 16px}
+.nav a{display:flex;align-items:center;min-height:48px;font:500 18px/1.3 var(--display);text-decoration:none;border-bottom:1px solid var(--line)}
+.nav a:hover{color:var(--eraser)}
+.nav .btn{margin-top:14px;border-bottom:0}
+.nav .btn:hover{color:var(--ink)}
+/* ---------- Shared pieces ---------- */
+.c1,.c2,.c3,.c4{fill:none;vector-effect:non-scaling-stroke}
+.c1{stroke:#fff;stroke-width:2.4}
+.c2{stroke:var(--tint);stroke-width:1.3}
+.c3{stroke:var(--pencil);stroke-width:1.2}
+.c4{stroke:color-mix(in srgb,var(--tint) 62%,var(--model));stroke-width:1;stroke-dasharray:6 4}
+.ct{fill:var(--tint);font:500 17px var(--display)}
+.cd{fill:var(--pencil);font:500 16px var(--display)}
+.folds{border-top:1.5px solid var(--ink)}
+.folds details{border-bottom:1.5px solid var(--ink)}
+.folds summary{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;cursor:pointer;list-style:none;font:600 20px/1.4 var(--display)}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::after{content:"";flex:none;width:12px;height:12px;margin:0 6px 5px auto;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .18s}
+.folds details[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+.folds summary:hover{color:var(--deep)}
+.folds .in{padding:0 0 18px}
+.folds p.in{max-width:40em}
+.hint{margin-top:10px;font-size:15px;color:var(--graphite)}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.foot-grid>div{grid-column:1/-1}
+.foot-go{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+
+/* ---------- AutoCAD & Design: the whole page is the dark drawing screen ---------- */
+body{padding-bottom:0;background-color:var(--model);color:#fff;
+  background-image:linear-gradient(rgba(175,195,224,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(175,195,224,.055) 1px,transparent 1px);background-size:32px 32px}
+.top{color:var(--ink)}
+.nav [aria-current]{color:var(--deep);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:7px}
+.lead{color:var(--model-text)}
+.hint{color:var(--model-text)}
+section{padding-top:72px}
+section>h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:20px}
+main{padding-bottom:88px}
+
+.hero{display:grid;gap:22px;padding-top:32px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:800;line-height:1.12}
+.sheet{border:1px solid var(--model-line);background:rgba(13,24,40,.8)}
+.sheet svg{width:100%;height:auto}
+#plan{padding:12px}
+/* one layer per step: the newest is orange, the ones before it are finished, the rest are off */
+#plan g{transition:opacity .3s}
+#plan path{transition:stroke .3s}
+#plan[data-step="1"] :is(.l2,.l3,.l4),#plan[data-step="2"] :is(.l3,.l4),#plan[data-step="3"] .l4{opacity:0}
+#plan[data-step="1"] .l1 path,#plan[data-step="2"] .l2 path,#plan[data-step="3"] .l3 path{stroke:var(--pencil)}
+.layers legend{font:600 18px/1.5 var(--display);margin-bottom:6px}
+.layers label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;min-height:50px;padding:6px 12px 6px 0;border-top:1px solid var(--model-line);cursor:pointer;font:600 19px/1.35 var(--display)}
+.layers label:last-of-type{border-bottom:1px solid var(--model-line)}
+.layers input{width:22px;height:22px;margin:0;accent-color:var(--pencil);cursor:pointer}
+.layers small{font:500 15px/1 var(--display);color:var(--model-text)}
+.layers label:hover,.layers label:has(input:checked){color:var(--pencil)}
+.hero .btn{margin-top:22px;width:100%}
+
+.work{display:grid;gap:16px}
+.work figure{display:flex;flex-direction:column}
+.work svg{flex:1;padding:12px}
+.work figcaption{padding:10px 14px;border-top:1px solid var(--model-line);font:600 17px/1.4 var(--display)}
+
+.duo{display:grid;gap:36px}
+.duo h3{margin-top:14px;font-size:23px}
+.duo p{margin-top:4px;color:var(--model-text);max-width:32em}
+.see{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font:600 18px/1.3 var(--display);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.see:hover{color:var(--pencil)}
+.rev{fill:none;stroke:#FF8570;stroke-width:2.6}
+.rt{fill:#FF8570;font:700 21px var(--display)}
+.q1{font:800 27px var(--display);fill:#14233A}.q2{font:600 23px var(--display);fill:#24426B}.q3{font:500 16px var(--display);fill:#14233A}
+
+.list{border-top:1.5px solid var(--model-text)}
+.list a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--model-line);text-decoration:none}
+.list b{font:700 22px/1.35 var(--display)}
+.list span{grid-column:1/-1;color:var(--model-text)}
+.list strong{font:800 24px/1.2 var(--display);white-space:nowrap}
+.list u{grid-column:1/-1;justify-self:start;min-height:44px;display:inline-flex;align-items:center;font:600 18px/1.3 var(--display);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.list a:hover b,.list a:hover u{color:var(--pencil)}
+
+.folds,.folds details{border-color:var(--model-line)}
+.folds summary::after{border-color:var(--pencil)}
+.folds summary:hover{color:var(--pencil)}
+.folds .in{color:var(--model-text)}
+.foot{border-top:1px solid var(--model-line)}
+
+.cert-link{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){
+  :root{--gut:28px}
+  .hero .btn{width:auto}
+  .work{grid-template-columns:repeat(3,1fr)}
+  .duo{grid-template-columns:1fr 1fr;gap:28px}
+  .list a{grid-template-columns:minmax(0,1fr) auto 130px;gap:2px 32px}
+  .list span{grid-column:1}
+  .list strong{grid-column:2;grid-row:1/3}
+  .list u{grid-column:3;grid-row:1/3;justify-self:end}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+  .foot-grid>div{grid-column:auto}
+}
+@media (min-width:1024px){
+  html{scroll-padding-top:72px}
+  .menu-btn{display:none}
+  .top .wrap{min-height:72px}
+  .nav,.nav.open{display:flex;position:static;align-items:center;gap:26px;padding:0;border:0}
+  .nav a{border:0;font-size:17px;min-height:44px}
+  .nav .btn{margin:0;min-height:44px;padding:6px 18px}
+  .hero{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:28px 56px;padding-top:56px}
+  .hero .sheet{grid-column:2;grid-row:1/3;align-self:start}
+  section{padding-top:96px}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">মেনু</button>
+    <nav class="nav" id="nav" aria-label="প্রধান মেনু">
+      <a href="homepage.html#finder">সেমিস্টার কোর্স</a>
+      <a href="autocad.html" aria-current="page">AutoCAD & Design</a>
+      <a href="admission.html">ভর্তি কোর্স</a>
+      <a href="people.html">শিক্ষক ও ফলাফল</a>
+      <a href="login.html">লগইন</a>
+      <a class="btn btn-main" href="homepage.html#free">ফ্রি ক্লাস দেখো</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-label="AutoCAD & Design">
+    <div><h1>AutoCAD & Design</h1>
+      <p class="lead">ফাঁকা স্ক্রিন থেকে পুরো বাড়ির প্ল্যান। যেকোনো ডিপার্টমেন্ট বা পেশার মানুষ যোগ দিতে পারবে।</p></div>
+    <figure class="sheet">
+        <svg viewBox="0 0 640 440" id="plan" data-step="4" role="img" aria-label="একটি ফ্লোর প্ল্যান, যেটা চার ধাপে আঁকা: দেয়াল, দরজা ও জানালা, আসবাব, মাপ ও লেখা">
+          <g class="l1"><path class="c1" d="M70 70H570V370H400M340 370H70V70M80 80H560V360H400M340 360H80V80"/><path class="c1" d="M300 80V150M310 80V150M300 200V240H80M310 200V250H80M310 240H360M310 250H360M410 240H560M410 250H560M430 80V130M440 80V130M430 180V240M440 180V240M190 250V270M200 250V270M190 320V360M200 320V360"/></g>
+          <g class="l2"><path class="c2" d="M300 200H250A50 50 0 0 1 300 150M430 180H380A50 50 0 0 1 430 130M360 240V290A50 50 0 0 0 410 240M200 320H250A50 50 0 0 0 200 270M340 370V310A60 60 0 0 1 400 370"/><path class="c2" d="M130 70V80M220 70V80M130 75H220M480 70V80M530 70V80M480 75H530M70 280H80M70 330H80M75 280V330M460 360V370M530 360V370M460 365H530"/></g>
+          <g class="l3"><path class="c2" d="M100 100H190V170H100ZM100 120H190M456 96H544V140H456ZM96 270H176V300H96ZM470 276H544V340H470ZM470 296H544"/></g>
+          <g class="l4"><path class="c3" d="M70 32H570M70 22V56M570 22V56M64 38 76 26M564 38 576 26M304 22V44M298 38 310 26M606 70V370M596 70H620M596 370H620M600 376 612 364M600 76 612 64"/><path class="c4" d="M40 215H600M320 56V420"/><text class="ct" x="205" y="190">BED</text><text class="ct" x="342" y="110">TOILET</text><text class="ct" x="458" y="190">KITCHEN</text><text class="ct" x="212" y="345">LIVING</text><text class="ct" x="96" y="345">STORE</text><text class="ct" x="396" y="300">BED</text><text class="cd" x="160" y="24">15'-0"</text><text class="cd" x="410" y="24">17'-0"</text></g>
+        </svg>
+    </figure>
+    <div>
+      <fieldset class="layers"><legend>চার ধাপে একটা ফ্লোর প্ল্যান</legend>
+        <label><input type="radio" name="layer" value="1">দেয়াল তোলো<small>A-WALL</small></label>
+        <label><input type="radio" name="layer" value="2">দরজা ও জানালা বসাও<small>A-DOOR</small></label>
+        <label><input type="radio" name="layer" value="3">আসবাব সাজাও<small>A-FURN</small></label>
+        <label><input type="radio" name="layer" value="4" checked>মাপ ও লেখা দাও<small>A-DIMS</small></label>
+      </fieldset>
+      <a class="btn btn-main" href="#courses">কোর্সগুলো দেখো</a>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>শিক্ষার্থীদের কাজ</h2>
+    <div class="work">
+      <figure class="sheet"><svg viewBox="0 0 480 270" role="img" aria-label="তিনতলা ভবনের সামনের এলিভেশনের নমুনা ড্রইং">
+          <path class="c1" d="M20 240H460M100 240V40H380V240M88 40H392V28H88Z"/>
+          <path class="c2" d="M100 106H380M100 112H380M100 172H380M100 178H380M126 56H176V94H126ZM151 56V94M304 56H354V94H304ZM329 56V94M126 124H176V160H126ZM151 124V160M304 124H354V160H304ZM329 124V160M126 190H176V224H126ZM151 190V224M304 190H354V224H304ZM329 190V224M212 240V188H268V240M240 188V240"/>
+          <path class="c2" d="M200 106V82H280V106M210 82V106M220 82V106M230 82V106M240 82V106M250 82V106M260 82V106M270 82V106M200 172V148H280V172M210 148V172M220 148V172M230 148V172M240 148V172M250 148V172M260 148V172M270 148V172"/>
+          <path class="c3" d="M420 40V240M410 40H430M410 240H430M410 109H430M410 175H430M414 46 426 34M414 115 426 103M414 181 426 169M414 246 426 234"/>
+        </svg><figcaption>ফ্রন্ট এলিভেশন</figcaption></figure>
+      <figure class="sheet"><svg viewBox="0 0 480 270" role="img" aria-label="কলাম ও ফুটিং ডিটেইলের নমুনা ড্রইং">
+          <path class="c1" d="M205 20V130L110 180V215H370V180L275 130V20"/>
+          <path class="c2" d="M217 20V200H150M263 20V200H330M126 203H354M205 50H275M205 75H275M205 100H275M205 125H275"/>
+          <path class="c2" d="M90 215H390V235H90ZM102 235 122 215M132 235 152 215M162 235 182 215M192 235 212 215M222 235 242 215M252 235 272 215M282 235 302 215M312 235 332 215M342 235 362 215"/>
+          <path class="c4" d="M240 8V250"/><path class="c3" d="M110 256H370M110 246V264M370 246V264M104 262 116 250M364 262 376 250M275 62H340M263 200 340 150"/>
+          <text class="cd" x="346" y="68">COLUMN</text><text class="cd" x="346" y="150">MAIN BAR</text>
+        </svg><figcaption>ফুটিং ডিটেইল</figcaption></figure>
+      <figure class="sheet"><svg viewBox="0 0 640 360" role="img" aria-label="একটি বস্তুর আইসোমেট্রিক ড্রইংয়ের নমুনা"><g transform="translate(64 92) scale(.8)"><path class="c1" d="M320 262L467 177L467 107L320 192ZM320 262L207 197L207 127L320 192ZM207 127L259 97L372 162M372 162L372 102L259 37L259 97M372 102L467 47L355 -18L259 37M467 47L467 107"/><path class="c4" d="M320 262L277 287M320 262L363 287M355 -18L355 -58"/><path class="c3" d="M344 276L491 191M296 276L183 211"/></g></svg><figcaption>আইসোমেট্রিক</figcaption></figure>
+    </div>
+    <p class="hint">এগুলো নমুনা। এখানে আমাদের শিক্ষার্থীদের আঁকা ড্রইং বসবে।</p>
+  </section>
+
+  <section>
+    <h2>শুধু দেখে নয়, এঁকে শেখো</h2>
+    <div class="duo">
+      <div><figure class="sheet"><svg viewBox="0 0 480 300" role="img" aria-label="শিক্ষার্থীর ড্রইংয়ে শিক্ষকের লাল দাগ: দরজা ৩ ফুট করতে বলা হয়েছে">
+          <path class="c1" d="M60 50H420V250H300M220 250H60V50M72 62H408V238H300M220 238H72V62"/>
+          <path class="c2" d="M300 244V164A80 80 0 0 0 220 244M150 50V62M250 50V62M150 56H250M92 84H172V144H92ZM92 104H172"/>
+          <path class="rev" d="M200 150A11 11 0 0 1 220 150A11 11 0 0 1 240 150A11 11 0 0 1 260 150A11 11 0 0 1 280 150A11 11 0 0 1 300 150A11 11 0 0 1 320 150A16 16 0 0 1 320 178A16 16 0 0 1 320 206A16 16 0 0 1 320 234A16 16 0 0 1 320 262A11 11 0 0 1 300 262A11 11 0 0 1 280 262A11 11 0 0 1 260 262A11 11 0 0 1 240 262A11 11 0 0 1 220 262A11 11 0 0 1 200 262A16 16 0 0 1 200 234A16 16 0 0 1 200 206A16 16 0 0 1 200 178A16 16 0 0 1 200 150Z"/><path class="rev" d="M296 150 310 134"/>
+          <text class="rt" x="284" y="96">দরজাটা</text><text class="rt" x="284" y="122">৩'-০" করো</text>
+        </svg></figure>
+        <h3>শিক্ষক তোমার ড্রইং দেখে দেবেন</h3><p>নিজের ড্রইং জমা দাও। কোথায় কী ঠিক করতে হবে, শিক্ষক দাগ দিয়ে দেখিয়ে দেবেন।</p><a class="see" href="drawing.html?sample=1">একটা নমুনা দেখো</a></div>
+      <div><figure class="sheet"><svg viewBox="0 0 480 300" role="img" aria-label="সার্টিফিকেটের নমুনা, নিচে যাচাই করার নম্বর">
+          <rect x="24" y="20" width="432" height="260" fill="#fff"/><path d="M36 32H444V268H36Z" fill="none" stroke="#14233A" stroke-width="1.6"/><path d="M36 214H444M250 214V268" stroke="#14233A" stroke-width="1.6"/>
+          <g transform="translate(56 50) scale(.8)"><path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/><path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/></g>
+          <text class="q1" x="104" y="74">সার্টিফিকেট</text>
+          <text class="q2" x="58" y="136">শিক্ষার্থীর নাম</text><path d="M58 148H380" stroke="#AFC3E0" stroke-width="1.6"/>
+          <text class="q3" x="58" y="180">AutoCAD, একদম শুরু থেকে</text>
+          <text class="q3" x="52" y="247">শিক্ষকের স্বাক্ষর</text><text class="q3" x="266" y="247">যাচাই নম্বর: ADCI-XXXX</text>
+        </svg></figure>
+        <h3>সার্টিফিকেট যাচাই করা যায়</h3><p>প্রতিটি সার্টিফিকেটে আলাদা নম্বর থাকে। যে কেউ আমাদের সাইটে নম্বরটা মিলিয়ে দেখতে পারবে।</p><a class="cert-link" href="certificate.html">নম্বর মিলিয়ে দেখো</a></div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <h2>কোর্স বেছে নাও</h2>
+    <div class="list">
+      <a href="checkout.html?skill=basic"><b>AutoCAD, একদম শুরু থেকে</b><span>স্ক্রিন চেনা থেকে পুরো একটা ফ্লোর প্ল্যান</span><strong>৳X,XXX</strong><u>ভর্তি হও</u></a>
+      <a href="checkout.html?skill=drawing"><b>AutoCAD ও Drawing</b><span>কলাম, ফুটিং আর সেকশনের ডিটেইল ড্রইং</span><strong>৳X,XXX</strong><u>ভর্তি হও</u></a>
+      <a href="checkout.html?skill=design"><b>AutoCAD ও Design Guidance</b><span>নিজের ডিজাইন করা বাড়ির প্ল্যান ও এলিভেশন</span><strong>৳X,XXX</strong><u>ভর্তি হও</u></a>
+    </div>
+    <p class="hint">ভর্তির দিন থেকে ১ বছর দেখতে পারবে। কোর্সের বিষয়, দাম ও মেয়াদ নমুনা।</p>
+  </section>
+
+  <section id="faq">
+    <h2>জেনে নাও</h2>
+    <div class="folds">
+      <details><summary>কী কী লাগবে?</summary><p class="in">একটা Windows বা Mac কম্পিউটার, অন্তত ৮ GB RAM। ১৬ GB হলে ভালো। ক্লাস ফোনেও দেখা যাবে, কিন্তু আঁকতে কম্পিউটার লাগবে।</p></details>
+      <details><summary>AutoCAD কি কিনতে হবে?</summary><p class="in">শিক্ষার্থী হলে Autodesk-এর Education প্ল্যানে বিনামূল্যে পেতে পারো। স্টুডেন্ট আইডি বা ভর্তির কাগজ দিয়ে যাচাই করতে হয়, আর প্রতি বছর নবায়ন করতে হয়। এটা শুধু শেখার জন্য, টাকার বিনিময়ে কাজ করার জন্য নয়। শিক্ষার্থী না হলে AutoCAD-এর লাইসেন্স নিজেকে নিতে হবে।</p></details>
+      <details><summary>পলিটেকনিকে না পড়লেও ভর্তি হতে পারব?</summary><p class="in">হ্যাঁ। যেকোনো ডিপার্টমেন্ট বা পেশার মানুষ যোগ দিতে পারবে।</p></details>
+      <details><summary>টাকা ফেরত পাওয়া যায়?</summary><p class="in">ভর্তির ৭ দিনের মধ্যে WhatsApp-এ জানাও। কোর্সের ২০%-এর কম দেখে থাকলে পুরো টাকা ফেরত পাবে।</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
+    <ul><li><a href="homepage.html#finder">সেমিস্টার কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
+    <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  // Drawing steps: builds itself once, then the student can step through it
+  var plan=$('#plan'),all=document.querySelectorAll('input[name=layer]'),timers=[];
+  function step(n){plan.dataset.step=n;all[n-1].checked=true}
+  function stop(){timers.forEach(clearTimeout);timers=[]}
+  all.forEach(function(r){r.addEventListener('change',function(){stop();step(+r.value)})});
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){step(1);[2,3,4].forEach(function(n){timers.push(setTimeout(function(){step(n)},n*800-700))})}
+
+  var mb=$('.menu-btn'),nav=$('#nav');
+  function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'বন্ধ':'মেনু'}
+  mb.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}});
+})();
+</script>
+</body>
+</html>

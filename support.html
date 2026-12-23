@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="plan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="শিক্ষার্থী খোঁজা, ডিভাইস, রিফান্ড ও নগদ ভর্তির পাতা।">
+<title>শিক্ষার্থী | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+/* ---------- Support ---------- */
+body{padding-bottom:0;min-height:100vh;min-height:100dvh}
+[hidden]{display:none!important}
+.help{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-underline-offset:5px;white-space:nowrap}
+.staff{background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.staff .wrap{display:flex;gap:24px}
+.staff a{display:inline-flex;align-items:center;min-height:48px;font:600 17px/1.3 var(--display);color:var(--deep);text-decoration:none;border-bottom:3px solid transparent}
+.staff a:hover{border-color:var(--tint)}
+.staff [aria-current]{color:var(--ink);border-color:var(--pencil)}
+.page{padding-top:20px;padding-bottom:72px}
+.page h1{font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.2}
+.page h2{font-size:clamp(25px,2.8vw,32px)}
+section+section{margin-top:52px}
+.lead{margin-top:4px;font-size:17px}
+.body{margin-top:18px;min-width:0}
+.hint{margin-top:12px;font-size:15px;color:var(--graphite)}
+.field{margin-top:18px;max-width:420px}
+.field label{display:block;font:600 17px/1.5 var(--display)}
+.field :is(input,select){width:100%;min-height:50px;margin-top:4px;padding:8px 12px;border:1.5px solid var(--deep);border-radius:2px;background:#fff;color:var(--ink);font:500 18px/1.4 var(--body)}
+.field [aria-invalid=true]{border-color:var(--eraser)}
+.err{color:var(--eraser);font-size:16px;font-weight:500;line-height:1.5}
+.err:empty{display:none}
+.two{display:grid;gap:0 20px}
+.sms{margin-top:24px;padding-left:14px;border-left:3px solid var(--tint)}
+.sms b{display:block;font:600 17px/1.5 var(--display)}
+.sms p{line-height:1.6}
+.go{margin-top:22px;width:100%;min-height:56px}
+
+.rows{border-top:1.5px solid var(--ink)}
+.rows>li{border-bottom:1px solid var(--line)}
+.rows>li>*{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:center;min-height:64px;padding:10px 0;border:0;background:none;color:inherit;text-align:left;font:inherit}
+.rows>li>button{cursor:pointer}
+.rows>li>button:hover b{text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.rows b{display:block;font:600 19px/1.4 var(--display)}
+.rows small{display:block;font-size:16px;line-height:1.45;color:var(--graphite);overflow-wrap:anywhere}
+
+/* a course carries its refund rule as two dimension lines: 7 days and 20% */
+.slip{background:var(--sheet);border:1.5px solid var(--ink)}
+.slip+.slip{margin-top:16px}
+.slip h3{padding:12px 16px;font-size:20px;background:var(--wash)}
+.slip h3 small{display:block;font:400 16px/1.45 var(--body);color:var(--graphite)}
+.lim{display:grid;gap:14px;padding:14px 16px}
+.lim p{display:flex;justify-content:space-between;gap:12px;font:600 17px/1.4 var(--display)}
+.lim p span{color:var(--graphite);font-weight:500}
+.rule{position:relative;height:18px;margin:4px 8px 0}
+.rule::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1.6px solid var(--tint)}
+.rule i{position:absolute;left:0;top:7px;height:3px;background:var(--deep)}
+.rule s{position:absolute;top:7.6px;width:16px;height:1.8px;margin-left:-8px;background:var(--deep);transform:rotate(-45deg)}
+.rule s:first-of-type{left:0}
+.rule s:last-of-type{left:100%;background:var(--tint)}
+.over .rule :is(i,s,s:last-of-type){background:var(--eraser)}
+.over p b{color:var(--eraser)}
+.end{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 20px;padding:8px 16px;border-top:1px solid var(--line)}
+.end p{font:600 17px/1.5 var(--display);padding:6px 0}
+.back{padding:4px 16px 18px;border-top:1px solid var(--line)}
+.back ol{margin-top:12px;display:grid;gap:4px}
+.back li{font-size:17px}
+.back .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:20px}
+
+.do{min-height:44px;padding:0;border:0;background:none;display:inline-flex;align-items:center;color:var(--ink);font:600 17px/1.3 var(--display);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px;cursor:pointer}
+.do:hover{color:var(--deep)}
+.toast{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-bottom:18px;padding:8px 14px;background:var(--sheet);border:1.5px solid var(--ink)}
+#shut{min-width:44px;justify-content:center}
+.toast p{flex:1 1 220px;padding:6px 0;font:600 17px/1.4 var(--display)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){
+  :root{--gut:28px}
+  .go{width:auto;min-width:260px}
+  .two{grid-template-columns:1fr 1fr}
+  .lim{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media (min-width:1024px){
+  .top .wrap{min-height:72px}
+  .page{padding-top:40px;padding-bottom:96px}
+  section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+  section+section{margin-top:64px}
+  .body{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#h1">মূল অংশে যান</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <a class="help" id="out" href="login.html">লগআউট</a>
+  </div>
+</header>
+
+<nav class="staff" aria-label="অফিসের কাজ"><div class="wrap"><a href="payments.html">পেমেন্ট</a><a href="support.html" aria-current="page">শিক্ষার্থী</a></div></nav>
+
+<main id="main" class="wrap page">
+  <div class="toast" id="toast" hidden><p id="toast-t" role="status"></p><button class="do" type="button" id="undo">ফিরিয়ে আনুন</button><a class="do" id="see" href="login.html">শিক্ষার্থী যা দেখবে</a><button class="do" type="button" id="shut" aria-label="বার্তা বন্ধ করুন">বন্ধ</button></div>
+  <section>
+    <div>
+      <a class="help" id="up" href="support.html" hidden>সব শিক্ষার্থী</a>
+      <h1 id="h1" tabindex="-1"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="field" id="find"><label for="q">নাম বা মোবাইল নম্বর</label><input id="q" type="search" autocomplete="off"></div>
+      <a class="do" id="add" href="support.html?new=1"></a>
+    </div>
+    <div class="body" id="view"></div>
+  </section>
+  <section id="devs" hidden><div><h2>ডিভাইস</h2><p class="lead">একসাথে দুটি ডিভাইসে চলে। নতুন ফোন নিলে পুরোনোটা থেকে লগআউট করে দিন।</p></div><ul class="rows body" id="dev-l"></ul></section>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  // ---- Sample students. days = since the purchase, seen = share of the course watched, notes included ----
+  var ALL=[
+    {id:'1',who:'শিক্ষার্থী চ',phone:'01XXXXXXX35',courses:[{name:'Computer, ৩য় সেমিস্টার',price:999,way:'bKash',days:3,seen:8}],dev:[['Android ফোন','আজ সকাল ৯টায়'],['Windows ল্যাপটপ','২ দিন আগে']]},
+    {id:'2',who:'শিক্ষার্থী ছ',phone:'01XXXXXXX47',courses:[{name:'Civil, ৫ম সেমিস্টার',price:999,way:'Nagad',days:5,seen:26}],dev:[['Android ফোন','গতকাল']]},
+    {id:'3',who:'শিক্ষার্থী জ',phone:'01XXXXXXX12',courses:[{name:'Architecture, ৩য় সেমিস্টার: Architectural Drawing',price:350,way:'bKash',from:'01XXXXXXX90',days:2,seen:0},{name:'AutoCAD, একদম শুরু থেকে',price:null,way:'নগদ',days:40,seen:50}],dev:[['iPhone','আজ দুপুর ১২টায়'],['Windows ল্যাপটপ','আজ সকাল ৮টায়']]}
+  ];
+  var DAYS=7,SEEN=20;
+  var COMMON=['Mathematics-3','Physics-2'];
+  var DEPTS={
+    architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
+    civil:['Civil','beam','Structural Mechanics','Surveying'],
+    computer:['Computer','code','Python Programming','Digital Electronics-1'],
+    electrical:['Electrical','circuit','Electrical Circuits','Electronic Device and Circuit'],
+    electronics:['Electronics','circuit','Basic Electronics','Digital Electronics-1'],
+    mechanical:['Mechanical','pv','Thermodynamics','Refrigeration & AC'],
+    power:['Power','pv','Thermodynamics','Power Plant'],
+    automobile:['Automobile','pv','Thermodynamics','Automobile Engine']
+  };
+  var SEMS=['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম'];
+  var SEMS=['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম'],SK={basic:'AutoCAD, একদম শুরু থেকে',drawing:'AutoCAD ও Drawing',design:'AutoCAD ও Design Guidance'};
+  function get(){try{return JSON.parse(sessionStorage.getItem('adci-support')||'null')||{}}catch(e){return {}}}
+  function put(v){try{sessionStorage.setItem('adci-support',JSON.stringify(v))}catch(e){}}
+  function bn(x){return String(x).replace(/\B(?=(\d{3})+$)/g,',').replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
+  function latin(x){return x.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c)})}
+  function digits(x){return latin(x).replace(/[\s-]/g,'').replace(/^\+?88(?=01)/,'')}
+  function tk(x){return x==null?'৳X,XXX':'৳'+bn(x)} // no price decided yet
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function btn(c,x,f){var b=el('button',c,x);b.type='button';b.addEventListener('click',f);return b}
+  function field(id,label,node){var f=el('div','field'),l=el('label',null,label),e=el('p','err');l.htmlFor=node.id=id;e.id='e-'+id;node.setAttribute('aria-describedby',e.id);f.append(l,node,e);return f}
+  function bad(id,m){$('#e-'+id).textContent=m;$('#'+id).setAttribute('aria-invalid',!!m);return m}
+
+  // What was done in this tab: refunds, logouts, new students and courses
+  function people(){var S=get(),out=S.out||{},more=S.more||{};
+    return (S.added||[]).concat(ALL).map(function(p){return Object.assign({},p,{courses:(more[p.id]||[]).concat(p.courses),dev:p.dev.filter(function(d){return (out[p.id]||[]).indexOf(d[0])<0})})})}
+  function toast(t,undo,see){$('#toast-t').textContent=t;$('#undo').hidden=!undo;$('#undo').onclick=undo?function(){$('#toast').hidden=true;undo()}:null;$('#see').hidden=!see;if(see)$('#see').href=see;$('#toast').hidden=false}
+
+  function list(){
+    var raw=$('#q').value.trim().toLowerCase(),num=digits(raw),V=$('#view');
+    var L=people().filter(function(p){return !raw||p.who.toLowerCase().indexOf(raw)>-1||(/^[\dx]{2,}$/.test(num)&&p.phone.toLowerCase().indexOf(num)>-1)});
+    V.textContent='';
+    if(!L.length){V.append(el('p','lead','এই নাম বা নম্বরে কেউ নেই। নম্বরটা আবার মিলিয়ে দেখুন।'));return}
+    var o=el('ul','rows');L.forEach(function(p){var li=el('li'),b=btn('','',function(){go('?id='+p.id)}),x=el('span'),y=el('small',null,p.phone);
+      x.append(el('b',null,p.who),el('small',null,p.courses.map(function(c){return c.name}).join(' + ')));b.append(x,y);li.append(b);o.append(li)});
+    V.append(o,el('p','hint','শিক্ষার্থী, দাম ও সময় নমুনা'))}
+
+  function limit(label,now,max,unit,over){var d=el('div',over?'over':''),p=el('p'),r=el('div','rule'),a=el('i'),t=el('s'),w=Math.min(now/max,1)*100+'%';
+    p.append(el('span',null,label),el('b',null,bn(now)+unit+' / '+bn(max)+unit));a.style.width=t.style.left=w;r.setAttribute('aria-hidden','true');r.append(a,el('s'),t,el('s'));d.append(p,r);return d}
+  function course(p,c,i){
+    var key=p.id+'|'+c.name,back=(get().back||{})[key],a=el('article','slip'),h=el('h3',null,c.name),e=el('div','end');
+    h.append(el('small',null,tk(c.price)+', '+c.way));a.append(h);
+    if(back){e.append(el('p',null,'টাকা ফেরত দেওয়া হয়েছে, কোর্স বন্ধ'));a.append(e);return a}
+    var late=c.days>DAYS,much=c.seen>=SEEN,L=el('div','lim');
+    L.append(limit('কেনার পর',c.days,DAYS,' দিন',late),limit('দেখা হয়েছে',c.seen,SEEN,'%',much));
+    e.append(el('p',null,late?'৭ দিন পার হয়ে গেছে, টাকা ফেরত পাবে না':much?'২০% বা তার বেশি দেখা হয়েছে, টাকা ফেরত পাবে না':'চাইলে পুরো '+tk(c.price)+' ফেরত পাবে'));
+    a.append(L,e);
+    if(!late&&!much){var b=btn('do','টাকা ফেরত দিন',function(){b.hidden=true;a.append(refund(p,c,key,function(f){f.remove();b.hidden=false;b.focus()}));$('#trx').focus()});e.append(b)}
+    return a}
+  function refund(p,c,key,close){
+    var f=el('form','back'),o=el('ol'),cash=c.way==='নগদ',way=cash?'bKash':c.way,i=el('input'),m=el('div','sms'),x=el('div','acts');f.noValidate=true;
+    o.append(el('li',null,'১. '+way+' অ্যাপ থেকে '+tk(c.price)+' পাঠান '+(c.from||p.phone)+' নম্বরে'+(c.from?'। টাকা এই নম্বর থেকেই এসেছিল।':'।')),el('li',null,'২. পাঠানোর পর Transaction ID এখানে লিখুন।'));
+    i.autocomplete='off';i.maxLength=16;i.spellcheck=false;i.setAttribute('autocapitalize','characters');
+    m.append(el('b',null,p.phone+' নম্বরে এই SMS যাবে'),el('p',null,'Aesthetic: '+tk(c.price)+' ফেরত পাঠানো হয়েছে। '+c.name+' কোর্সটি বন্ধ হয়ে গেছে।'));
+    var ok=el('button','btn btn-main','ফেরত দেওয়া শেষ, কোর্স বন্ধ করুন');x.append(ok,btn('do','থাক',function(){close(f)}));
+    f.append(o,field('trx','Transaction ID',i),m,x);
+    i.addEventListener('input',function(){if(i.getAttribute('aria-invalid')==='true')bad('trx','')});
+    f.addEventListener('submit',function(e){e.preventDefault();var v=latin(i.value).replace(/\s/g,'').toUpperCase();
+      if(bad('trx',/^[A-Z0-9]{8,12}$/.test(v)?'':'Transaction ID-তে ৮ থেকে ১২টি অক্ষর ও সংখ্যা থাকে। SMS দেখে লিখুন।')){i.focus();return}
+      var S=get();S.back=S.back||{};S.back[key]=v;put(S);
+      toast(p.who+'-এর '+tk(c.price)+' ফেরত লেখা হয়েছে। কোর্স বন্ধ।',function(){var S=get();delete S.back[key];put(S);show()});show();focusTop()});
+    return f}
+
+  function student(p){
+    $('#h1').textContent=p.who;$('#lead').textContent=p.phone;$('#add').textContent='আরেকটি কোর্সে ভর্তি করুন';$('#add').href='support.html?new=1&id='+p.id;
+    var V=$('#view');V.textContent='';p.courses.forEach(function(c,i){V.append(course(p,c,i))});V.append(el('p','hint','শিক্ষার্থী, দাম ও সময় নমুনা'));
+    var o=$('#dev-l');o.textContent='';$('#devs').hidden=false;
+    if(!p.dev.length){var n=el('li'),z=el('div');z.append(el('small',null,'এখন কোনো ডিভাইসে লগইন করা নেই।'));n.append(z);o.append(n)}
+    p.dev.forEach(function(d){var li=el('li'),r=el('div'),x=el('span'),b=btn('do','লগআউট করুন',function(){
+        var S=get();S.out=S.out||{};(S.out[p.id]=S.out[p.id]||[]).push(d[0]);put(S);
+        toast(p.who+'-এর '+d[0]+' থেকে লগআউট হয়েছে। এখন নতুন ডিভাইসে লগইন করতে পারবে।');show();focusTop()});
+      b.setAttribute('aria-label',d[0]+' থেকে লগআউট করুন');x.append(el('b',null,d[0]),el('small',null,'শেষ ব্যবহার: '+d[1]));r.append(x,b);li.append(r);o.append(li)})}
+
+  // Cash at the centre: the same facts as the checkout, without a Transaction ID
+  function enrol(p){
+    $('#h1').textContent=p?'আরেকটি কোর্স':'নগদে ভর্তি';$('#lead').textContent=p?p.who+', '+p.phone:'সেন্টারে টাকা দিয়ে যে ভর্তি হচ্ছে, তার জন্য।';
+    var V=$('#view'),f=el('form'),name=el('input'),phone=el('input'),what=el('select'),dept=el('select'),sem=el('select'),sub=el('select'),amt=el('input');V.textContent='';f.noValidate=true;
+    [['full','পুরো সেমিস্টার'],['one','একটি বিষয়'],['admission','পলিটেকনিক ভর্তি কোর্স'],['basic',SK.basic],['drawing',SK.drawing],['design',SK.design]].forEach(function(x){what.append(new Option(x[1],x[0]))});
+    Object.keys(DEPTS).forEach(function(k){dept.append(new Option(DEPTS[k][0],k))});SEMS.forEach(function(x,i){sem.append(new Option(x+' সেমিস্টার',i+1))});sem.value=3;
+    phone.type='tel';phone.placeholder='01XXXXXXXXX';phone.inputMode=amt.inputMode='numeric';name.autocomplete=phone.autocomplete=amt.autocomplete='off';amt.maxLength=7;
+    var one=el('div','two'),two=el('div','two'),three=el('div','two'),sms=el('div','sms'),say=el('p'),to=el('b'),ok=el('button','btn btn-main go','ভর্তি করুন');sms.setAttribute('aria-live','polite');sms.append(to,say);
+    if(p){name.value=p.who;phone.value=p.phone}else one.append(field('name','শিক্ষার্থীর নাম',name),field('phone','মোবাইল নম্বর',phone));
+    two.append(field('dept','ডিপার্টমেন্ট',dept),field('sem','সেমিস্টার',sem));three.append(field('sub','বিষয়',sub));
+    f.append(one,field('what','কোন কোর্স',what),two,three,field('amt','কত টাকা নিয়েছেন',amt),sms,ok);V.append(f);
+    function subs(){var d=DEPTS[dept.value];sub.textContent='';d.slice(2).concat(COMMON).forEach(function(x,i){sub.append(new Option(x,i))})}
+    function draw(){var w=what.value,s=w==='full'||w==='one';two.hidden=!s;three.hidden=w!=='one';
+      to.textContent=(p?p.phone:/^01[3-9]\d{8}$/.test(digits(phone.value))?digits(phone.value):'শিক্ষার্থীর')+' নম্বরে এই SMS যাবে';
+      say.textContent=p?'Aesthetic: তোমার কোর্স খুলে গেছে। লগইন করে শুরু করো।':'Aesthetic: তোমার কোর্স খুলে গেছে। পাসওয়ার্ড ঠিক করে শুরু করো: [লিংক]'}
+    function price(){var x={full:999,one:350,admission:2999}[what.value];amt.value=x||'';if($('#e-amt').textContent)bad('amt','')}
+    var F={name:function(){return name.value.trim()?'':'শিক্ষার্থীর নাম লিখুন।'},
+      phone:function(){var v=digits(phone.value);return !/^01[3-9]\d{8}$/.test(v)?'১১ সংখ্যার মোবাইল নম্বর লিখুন।':people().some(function(x){return x.phone===v})?'এই নম্বরে অ্যাকাউন্ট আছে। তাকে খুঁজে “আরেকটি কোর্সে ভর্তি করুন” চাপুন।':''},
+      amt:function(){return +latin(amt.value).replace(/[৳,\s]/g,'')>0?'':'কত টাকা নিয়েছেন, সংখ্যায় লিখুন।'}};
+    if(p){delete F.name;delete F.phone}
+    Object.keys(F).forEach(function(k){$('#'+k).addEventListener('blur',function(){if(this.value.trim())bad(k,F[k]())});$('#'+k).addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')bad(k,F[k]());draw()})});
+    what.addEventListener('change',function(){draw();price()});dept.addEventListener('change',subs);subs();draw();price();
+    f.addEventListener('submit',function(e){e.preventDefault();
+      var no=Object.keys(F).filter(function(k){return bad(k,F[k]())});if(no.length){$('#'+no[0]).focus();return}
+      var w=what.value,d=DEPTS[dept.value],s=w==='full'||w==='one',link=s?'class.html?dept='+dept.value+'&sem='+sem.value+(w==='one'?'&subject='+sub.value:''):w==='admission'?'admission-class.html':'autocad-class.html?skill='+w;
+      var c={name:s?d[0]+', '+SEMS[sem.value-1]+' সেমিস্টার'+(w==='one'?': '+sub.selectedOptions[0].text:''):what.selectedOptions[0].text,price:+latin(amt.value).replace(/[৳,\s]/g,''),way:'নগদ',days:0,seen:0};
+      if(p&&p.courses.some(function(x){return x.name===c.name&&!(get().back||{})[p.id+'|'+x.name]})){bad('what','এই কোর্সটা তার আগে থেকেই আছে।');what.focus();return}
+      var S=get(),was=JSON.stringify(S),id=p?p.id:'n'+((S.added||[]).length+1),who=p?p.who:name.value.trim();
+      if(p){S.more=S.more||{};(S.more[id]=S.more[id]||[]).unshift(c);if(S.back)delete S.back[id+'|'+c.name]}
+      else S.added=[{id:id,who:who,phone:digits(phone.value),courses:[c],dev:[]}].concat(S.added||[]);
+      put(S);toast(who+': '+c.name+' খুলে গেছে, SMS পাঠানো হয়েছে।',function(){put(JSON.parse(was));go(p?'?id='+id:'')},p?null:'login.html?next='+encodeURIComponent(link)+'#start');go('?id='+id,true)});
+    what.addEventListener('change',function(){bad('what','')})}
+
+  function focusTop(){scrollTo(0,0);$('#h1').focus({preventScroll:true})}
+  function show(){
+    var q=new URLSearchParams(location.search),p=people().filter(function(x){return x.id===q.get('id')})[0],fresh=q.get('new')==='1',home=!p&&!fresh;
+    $('#up').hidden=home;$('#find').hidden=!home;$('#devs').hidden=true;$('#add').hidden=fresh;
+    $('#up').href=fresh&&p?'support.html?id='+p.id:'support.html';$('#up').textContent=fresh&&p?p.who:'সব শিক্ষার্থী';
+    if(fresh)enrol(p);else if(p)student(p);
+    else{$('#h1').textContent='শিক্ষার্থী খুঁজুন';$('#lead').textContent='ডিভাইস, রিফান্ড আর নগদ ভর্তি এখান থেকে।';$('#add').textContent='নগদে নতুন শিক্ষার্থী ভর্তি করুন';$('#add').href='support.html?new=1';list()}
+    document.title=$('#h1').textContent+' | Aesthetic Diploma Care & IT'}
+  function go(to,keep){try{history.pushState(null,'','support.html'+to)}catch(e){location.href='support.html'+to;return}if(!keep)$('#toast').hidden=true;show();focusTop()}
+  addEventListener('popstate',function(){$('#toast').hidden=true;show()});
+  [$('#up'),$('#add')].forEach(function(a){a.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();go(new URL(a.href).search)})});
+  $('#q').addEventListener('input',list);
+  $('#shut').addEventListener('click',function(){$('#toast').hidden=true;$('#h1').focus({preventScroll:true})});
+  show();
+})();
+</script>
+</body>
+</html>

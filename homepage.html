@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aesthetic Diploma Care & IT | পলিটেকনিকের অনলাইন ক্লাস</title>
+<meta name="description" content="পলিটেকনিক শিক্ষার্থীদের জন্য সেমিস্টার কোর্স, ভর্তি কোর্স এবং AutoCAD & Design। রেকর্ডেড ক্লাস, সাথে প্রতি সপ্তাহে লাইভ।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Chosen department: ?dept=computer in the link wins, then the last visit, then Architecture */
+(function(){
+  var t={architecture:'plan',civil:'frame',computer:'board',electronics:'loop',electrical:'wiring',mechanical:'gears',power:'pistons',automobile:'wheels'},d=null;
+  try{d=localStorage.getItem('adci-dept')}catch(e){}
+  d=new URLSearchParams(location.search).get('dept')||d;
+  if(t[d])try{localStorage.setItem('adci-dept',d)}catch(e){} // a link's department is remembered too
+  window.ADCI={themeOf:t,dept:t[d]?d:null};
+  document.documentElement.dataset.theme=t[d]||'plan';
+})();
+</script>
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+.menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:none;border:1.5px solid var(--deep);border-radius:2px;
+  font:600 16px/1 var(--display);color:var(--deep);cursor:pointer}
+.nav{display:none}
+.nav.open{display:block;position:absolute;inset:100% 0 auto 0;background:var(--sheet);border-bottom:1.5px solid var(--ink);padding:8px var(--gut) 16px}
+.nav a{display:flex;align-items:center;min-height:48px;font:500 18px/1.3 var(--display);text-decoration:none;border-bottom:1px solid var(--line)}
+.nav a:hover{color:var(--eraser)}
+.nav .btn{margin-top:14px;border-bottom:0}
+.nav .btn:hover{color:var(--ink)}
+
+/* ---------- Department sheet tabs ---------- */
+.depts{border-bottom:1.5px solid var(--ink);padding-top:12px;background:var(--wash);transition:background-color .35s}
+.depts legend{font:600 17px/1.4 var(--display);margin-bottom:8px;padding:0 var(--gut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px var(--gut) 0;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;scroll-snap-align:start;cursor:pointer}
+.tab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tab span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--deep);border-bottom:0;border-radius:3px 3px 0 0;
+  font:500 17px/1.2 var(--display);background:transparent;transition:background-color .18s}
+.tab:hover span{background:var(--sheet)}
+.tab input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.tab input:focus-visible+span{outline:3px solid var(--pencil);outline-offset:-3px}
+
+/* ---------- Hero ---------- */
+.hero{padding:32px 0 48px}
+.hero-grid{display:grid;gap:32px}
+.hero h1{font-size:clamp(38px,6.1vw,70px);font-weight:800;line-height:1.2;font-stretch:92%}
+.hero .lead{margin-top:16px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero-cta .btn{flex:1 1 200px}
+
+.plan-help{font:600 18px/1.4 var(--display);margin-bottom:8px}
+.plan{position:relative;aspect-ratio:800/600;background-color:var(--sheet);
+  background-image:linear-gradient(var(--wash) 1px,transparent 1px),linear-gradient(90deg,var(--wash) 1px,transparent 1px);
+  background-size:2.5% 3.3333%;border:1.5px solid var(--ink)}
+.plan>svg{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.wall-a{fill:none;stroke:var(--ink);stroke-width:11}
+.wall-b{fill:none;stroke:var(--sheet);stroke-width:6}
+.thin{fill:none;stroke:var(--deep);stroke-width:1.6}
+.solid{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.dash{stroke-dasharray:7 5}
+.fillt{fill:var(--tint)}
+.fillp{fill:var(--pencil);stroke:var(--ink);stroke-width:1.2}
+.desk{fill:none;stroke:var(--tint);stroke-width:1.6}
+.glass{fill:var(--sheet);stroke:var(--ink);stroke-width:1.8}
+.dim{fill:none;stroke:var(--eraser);stroke-width:1.6}
+.dim-label{position:absolute;left:50%;transform:translate(-50%,-50%);z-index:3;background:var(--sheet);padding:0 10px;
+  font:600 14px/1.4 var(--display);color:var(--eraser);white-space:nowrap}
+.dim-label.t{top:6.66%}.dim-label.b{top:93.33%}
+
+.room{position:absolute;width:22.5%;height:28.33%;z-index:1;cursor:pointer}
+.room input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.room span{position:absolute;inset:var(--pick);border-radius:var(--pick-r);display:flex;flex-direction:column;justify-content:center;align-items:var(--lab);padding-left:var(--lab-pad);
+  font:700 clamp(20px,2.7vw,32px)/1.15 var(--display);color:var(--deep);transition:background-color .18s,color .18s;pointer-events:none}
+.room:nth-child(n+5) span{inset:var(--pick-b)}
+.room small{display:none;font:500 15px/1.3 var(--display);color:var(--graphite)}
+.room:hover span{background-color:var(--wash)}
+.room input:checked+span{color:var(--ink);background-color:var(--tint);
+  background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.room input:checked+span small{color:var(--ink)}
+.room input:focus-visible+span{outline:3px solid var(--pencil);outline-offset:-8px}
+.hall{position:absolute;z-index:3;left:8%;right:8%;top:41.67%;height:16.66%;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hall a{font:600 clamp(13px,1.3vw,16px)/1.3 var(--display);color:var(--eraser);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px}
+.hall output{font:600 clamp(13px,1.3vw,17px)/1.3 var(--display);color:var(--deep);text-align:right}
+
+/* title block */
+.tblock{display:grid;grid-template-columns:1fr 1fr;background:var(--sheet);border:1.5px solid var(--ink);margin-top:24px}
+.cell{padding:10px 14px 12px;border-bottom:1.5px solid var(--ink);min-width:0}
+.cell:nth-child(1){border-right:1.5px solid var(--ink)}
+.cell.wide{grid-column:1/-1}
+.cell:nth-child(4){border-right:1.5px solid var(--ink)}
+.cell>span{display:block;font:500 14px/1.4 var(--display);color:var(--graphite)}
+.cell strong{display:block;font:600 18px/1.4 var(--display)}
+.cell .price{white-space:nowrap;font-size:26px;font-weight:800;line-height:1.25;font-variant-numeric:tabular-nums}
+.tblock .btn{grid-column:1/-1;border-radius:0;min-height:60px}
+
+/* ---------- How a semester runs ---------- */
+.sec{padding:64px 0}
+.run{background:var(--sheet);border-block:1.5px solid var(--ink)}
+.run-grid{display:grid;gap:40px}
+.steps{margin-top:28px;border-left:1.6px solid var(--eraser);margin-left:8px}
+.steps li{position:relative;padding:0 0 28px 28px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-9px;top:14px;width:16px;height:1.8px;background:var(--eraser);transform:rotate(-45deg)}
+.steps em{display:block;font:600 15px/1.5 var(--display);color:var(--eraser);font-style:normal}
+.steps h3{font-size:22px}
+.steps p{color:var(--graphite);max-width:34em}
+
+.player{border:1.5px solid var(--ink);background:var(--film);align-self:start}
+.screen{position:relative;aspect-ratio:16/9;background:var(--model);overflow:hidden}
+.screen svg{width:100%;height:100%}
+.play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--pencil);display:grid;place-items:center}
+.play svg{width:26px;height:26px;margin-left:4px}
+.bar{height:6px;background:var(--wash)}
+.bar i{display:block;height:100%;width:62%;background:var(--pencil)}
+.p-body{padding:16px}
+.p-body>p:first-child{font:700 20px/1.4 var(--display)}
+.p-body>p+p{color:var(--graphite);font-size:16px}
+.lessons{margin-top:12px;border-top:1px solid var(--line)}
+.lessons li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.4}
+.lessons li span:last-child{margin-left:auto;color:var(--graphite);white-space:nowrap;font-size:15px}
+.tick{width:22px;height:22px;flex:none;border:1.6px solid var(--deep);display:grid;place-items:center}
+.tick.on{background:var(--deep)}
+.tick svg{width:14px;height:14px}
+figcaption{font-size:14px;color:var(--graphite)}
+.player figcaption{padding:0 16px 14px}
+
+/* ---------- Department courses, laid out like a drawing schedule ---------- */
+.sched{margin-top:64px}
+.sched h3{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+.sched ul{border:1.5px solid var(--ink)}
+.sched li+li{border-top:1.5px solid var(--ink)}
+.sched a{display:grid;gap:2px 24px;padding:16px;text-decoration:none;transition:background-color .18s}
+.sched a:hover{background:var(--wash)}
+.sched b{font:700 20px/1.4 var(--display)}
+.sched a span{color:var(--graphite)}
+.sched a strong{font:700 19px/1.4 var(--display);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* ---------- AutoCAD: model space ---------- */
+.model{position:relative;background:var(--model);color:#fff;overflow:hidden;
+  background-image:linear-gradient(rgba(175,195,224,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(175,195,224,.055) 1px,transparent 1px);background-size:32px 32px}
+.model .lead{color:var(--model-text)}
+.model-head{display:grid;gap:20px;margin-bottom:32px}
+.model h2{font-size:clamp(34px,6vw,64px);font-weight:800}
+.model-head ul{display:grid;gap:8px;color:var(--model-text)}
+.model-head li{padding-left:24px;position:relative}
+.model-head li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;border:1.6px solid var(--pencil)}
+.work{display:grid;gap:16px}
+.work figure{border:1px solid var(--model-line);background:rgba(13,24,40,.8);display:flex;flex-direction:column}
+.work svg{width:100%;height:auto;flex:1;padding:12px}
+.work figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--model-line);color:var(--model-text);font-size:15px}
+.work figcaption b{font:600 17px/1.4 var(--display);color:#fff}
+.c1,.c2,.c3,.c4{fill:none;vector-effect:non-scaling-stroke}
+.c1{stroke:#fff;stroke-width:2.4}
+.c2{stroke:var(--tint);stroke-width:1.3}
+.c3{stroke:var(--pencil);stroke-width:1.2}
+.c4{stroke:color-mix(in srgb,var(--tint) 62%,var(--model));stroke-width:1;stroke-dasharray:6 4}
+.ct{fill:var(--tint);font:500 17px var(--display)}
+.cd{fill:var(--pencil);font:500 16px var(--display)}
+.model .btn{margin-top:28px}
+.cross{position:absolute;inset:0;pointer-events:none;display:none;z-index:3}
+.cross i{position:absolute;background:rgba(255,255,255,.34)}
+.cross .cx{left:0;top:0;width:1px;height:100%}
+.cross .cy{left:0;top:0;height:1px;width:100%}
+.cross .cb{left:-5px;top:-5px;width:11px;height:11px;background:none;border:1px solid #fff}
+.coords{display:none;font:500 15px/1 var(--display);color:var(--tint);font-variant-numeric:tabular-nums}
+
+/* ---------- Admission ruler ---------- */
+.adm-grid{display:grid;gap:32px}
+.ruler{display:flex;flex-direction:column;height:560px;background:var(--sheet);border:1.5px solid var(--ink);position:relative;padding-left:34px}
+.ruler::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;border-right:1.5px solid var(--ink);
+  background:
+   repeating-linear-gradient(to bottom,var(--ink) 0 1.5px,transparent 1.5px 10%) right/24px 100% no-repeat,
+   repeating-linear-gradient(to bottom,var(--deep) 0 1px,transparent 1px 2%) right/12px 100% no-repeat,var(--wash)}
+.seg{flex:0 0 calc(var(--n)*1%);min-height:0;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line);font:600 17px/1.2 var(--display)}
+.seg:last-child{border:0}
+.seg b{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.seg.gpa{background:var(--tint);background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.seg.math{background:#FDE7C1}
+.adm-foot{display:grid;gap:20px;align-items:center}
+.adm-list{display:grid;gap:6px}
+.adm-list li{padding-left:24px;position:relative}
+.adm-list li::before{content:"";position:absolute;left:2px;top:.95em;width:13px;height:1.8px;background:var(--eraser);transform:rotate(-45deg)}
+
+/* ---------- People ---------- */
+.people{background:var(--sheet);border-block:1.5px solid var(--ink)}
+.people-grid{display:grid;gap:32px}
+.void{position:relative;border:1.5px solid var(--deep);background:
+  linear-gradient(to top right,transparent calc(50% - .7px),var(--tint) calc(50% - .7px) calc(50% + .7px),transparent calc(50% + .7px)),
+  linear-gradient(to bottom right,transparent calc(50% - .7px),var(--tint) calc(50% - .7px) calc(50% + .7px),transparent calc(50% + .7px)),var(--film);
+  display:grid;place-items:center;aspect-ratio:var(--r,4/5)}
+.void span{background:var(--film);padding:4px 12px;font:500 15px/1.4 var(--display);color:var(--deep);text-align:center}
+.founder{display:grid;gap:20px}
+.founder .void{max-width:240px;width:100%}
+.founder h3{font-size:26px}
+.founder p{max-width:34em}
+.founder .role{color:var(--graphite)}
+.proof{display:grid;gap:16px}
+.people-go{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font:600 18px/1.3 var(--display);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.proof p{margin-top:8px;font:600 17px/1.5 var(--display)}
+
+/* ---------- Free class ---------- */
+.free{background:var(--tint)}
+.free-grid{display:grid;gap:32px}
+.free .lead{color:var(--ink)}
+.facts{margin-top:28px;display:grid;gap:14px}
+.facts div{border-left:3px solid var(--deep);padding-left:14px}
+.facts dt{font:700 19px/1.4 var(--display)}
+.form{background:var(--sheet);border:1.5px solid var(--ink);padding:20px;display:grid;gap:16px}
+.field label{display:block;font:600 16px/1.5 var(--display);margin-bottom:4px}
+.field input,.field select{width:100%;min-height:50px;padding:8px 12px;border:1.5px solid var(--deep);border-radius:2px;background:#fff;color:var(--ink);font:500 17px/1.4 var(--body)}
+.field input[aria-invalid=true]{border-color:var(--eraser)}
+.err{color:var(--eraser);font-size:15px;min-height:0}
+.err:empty{display:none}
+.done{border:1.5px solid var(--deep);background:var(--wash);padding:12px 14px}
+.done:empty{display:none}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.foot-grid>div{grid-column:1/-1}
+.foot-go{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+
+/* ---------- Mobile action bar ---------- */
+.dock{position:fixed;inset:auto 0 0 0;z-index:19;display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom));
+  background:var(--sheet);border-top:1.5px solid var(--ink);transition:transform .22s}
+.dock.away{transform:translateY(110%);visibility:hidden}
+.dock .btn{min-height:48px;padding:6px 18px}
+
+.gear{transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+.code{fill:#fff;font:500 21px ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.code .k{fill:var(--tint)}.code .o{fill:var(--pencil)}
+
+/* ---------- Motion: the drawing is drawn once, and again when the department changes ---------- */
+@media (prefers-reduced-motion:no-preference){
+  path.draw{stroke-dasharray:1;animation:draw .9s cubic-bezier(.6,0,.2,1) both}
+  .late{animation:show .4s .6s both}
+  /* labels and links never wait for the drawing: they must be usable at once */
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes show{from{opacity:0}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* ---------- Tablet ---------- */
+@media (min-width:700px){
+  :root{--gut:28px}
+  .room small{display:block}
+  .hero-cta .btn{flex:0 0 auto}
+  .tblock{grid-template-columns:1.15fr 1fr 1fr}
+  .cell{border-right:1.5px solid var(--ink)}
+  .cell.wide{grid-column:auto/span 1;border-right:0}
+  .cell:nth-child(5){border-right:0}
+  .tblock .btn{grid-column:auto}
+  .cell:nth-child(4),.cell:nth-child(5){border-bottom:0}
+  .cell:nth-child(5){border-right:1.5px solid var(--ink)}
+  .founder{grid-template-columns:220px 1fr;align-items:start}
+  .proof{grid-template-columns:repeat(3,1fr)}
+  .sched a{grid-template-columns:1.1fr 1.4fr 170px;align-items:center;padding:18px 20px}
+  .sched a strong{text-align:right}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+  .foot-grid>div{grid-column:auto}
+  .form{padding:28px}
+}
+@media (max-width:1279px){[data-theme=wiring] .room small{display:none}}
+/* ---------- Desktop ---------- */
+@media (min-width:1024px){
+  html{scroll-padding-top:72px}
+  body{padding-bottom:0}
+  .dock,.menu-btn{display:none}
+  .top .wrap{min-height:72px}
+  .nav,.nav.open{display:flex;position:static;align-items:center;gap:26px;padding:0;border:0}
+  .nav a{border:0;font-size:17px;min-height:44px}
+  .nav .btn{margin:0;min-height:44px;padding:6px 18px}
+  .depts fieldset{display:flex;align-items:flex-end;gap:20px;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+  .depts legend{float:left;padding:0 0 10px;margin:0;white-space:nowrap}
+  .tabs{padding-inline:0;gap:4px;flex:1}
+  .tab span{padding:0 clamp(8px,calc(1.7vw - 8px),17px)}
+  .hero{padding:32px 0 64px}
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:48px;align-items:center}
+  .tblock{grid-template-columns:minmax(168px,1.2fr) .85fr 1.7fr 1.25fr 172px auto}
+  .cell,.cell:nth-child(n){border-bottom:0;border-right:1.5px solid var(--ink)}
+  .tblock .btn{padding-inline:28px;min-height:84px}
+  .sec{padding:96px 0}
+  .run-grid{grid-template-columns:1fr 1.05fr;gap:72px}
+  .player{position:sticky;top:104px}
+  .model-head{grid-template-columns:1.2fr 1fr;align-items:end;gap:48px}
+  .work{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr}
+  .work figure:first-child{grid-row:1/3}
+  .work figure:first-child svg{padding:24px}
+  .work figure:not(:first-child) svg{height:230px}
+  .ruler{flex-direction:row;height:190px;padding:44px 0 0}
+  .ruler::before{width:auto;right:0;bottom:auto;height:44px;border-right:0;border-bottom:1.5px solid var(--ink);
+    background:
+     repeating-linear-gradient(to right,var(--ink) 0 1.5px,transparent 1.5px 10%) bottom/100% 30px no-repeat,
+     repeating-linear-gradient(to right,var(--deep) 0 1px,transparent 1px 1%) bottom/100% 14px no-repeat,var(--wash)}
+  .seg{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0;border-bottom:0;border-right:1px solid var(--line)}
+  .seg b{margin:0;font-size:30px;line-height:1.2}
+  .adm-foot{grid-template-columns:1fr auto;gap:48px}
+  .adm-list{grid-template-columns:1fr 1fr;column-gap:40px}
+  .people-grid{grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+  .free-grid{grid-template-columns:1fr 480px;gap:80px;align-items:start}
+}
+@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+  .model.live .cross{display:block}
+  .coords{display:block;position:absolute;right:28px;bottom:20px;z-index:4}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">মেনু</button>
+    <nav class="nav" id="nav" aria-label="প্রধান মেনু">
+      <a href="#finder">সেমিস্টার কোর্স</a>
+      <a href="autocad.html">AutoCAD & Design</a>
+      <a href="admission.html">ভর্তি কোর্স</a>
+      <a href="people.html">শিক্ষক ও ফলাফল</a>
+      <a href="login.html">লগইন</a>
+      <a class="btn btn-main" href="#free">ফ্রি ক্লাস দেখো</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- DEPARTMENT: sheet tabs that re-theme the whole page -->
+<div class="depts"><fieldset>
+  <legend>তুমি কোন ডিপার্টমেন্টে?</legend>
+  <div class="tabs" id="tabs"></div>
+</fieldset><p class="sr" id="say" aria-live="polite"></p></div>
+
+<!-- HERO: the diploma drawn in the language of the chosen department, one part per semester -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>তোমার সেমিস্টারের সব ক্লাস, এক জায়গায়</h1>
+        <p class="lead" id="lead">রেকর্ডেড ক্লাস দেখো নিজের সময়ে, আর প্রতি সপ্তাহে লাইভে এসে প্রশ্ন করো। পলিটেকনিক শিক্ষার্থীদের জন্য Aesthetic এখন অনলাইনে।</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#free">ফ্রি ক্লাস দেখো</a>
+          <a class="btn btn-line" href="#autocad">AutoCAD & Design</a>
+        </div>
+      </div>
+
+      <fieldset id="finder">
+        <legend class="plan-help">কোন সেমিস্টারে পড়ছো? <span id="pick">রুমটা</span> বেছে নাও।</legend>
+        <div class="plan">
+          <svg id="sheet" viewBox="0 0 800 600" aria-hidden="true"></svg>
+          <span class="dim-label t">প্রথম ২ বছর</span>
+          <span class="dim-label b">শেষ ২ বছর</span>
+          <div class="hall"><a href="admission.html">SSC শেষ? ভর্তি কোর্স</a><output id="hall-dept">Architecture</output></div>
+          <div id="rooms"></div>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- The drawing's title block doubles as the course summary -->
+    <div class="tblock">
+      <div class="cell"><span>ডিপার্টমেন্ট</span><strong id="tb-dept">Architecture</strong></div>
+      <div class="cell"><span>সেমিস্টার</span><strong id="tb-sem" aria-live="polite">৩য় সেমিস্টার</strong></div>
+      <div class="cell wide"><span>কোর্সে থাকছে</span><strong id="tb-inc">রেকর্ডেড ক্লাস, সাপ্তাহিক লাইভ, নোট, সাজেশন ও কুইজ</strong></div>
+      <div class="cell"><span>মেয়াদ</span><strong id="tb-acc">বোর্ড পরীক্ষা শেষ হওয়া পর্যন্ত</strong></div>
+      <div class="cell"><span>দাম</span><strong class="price" id="tb-price">৳৯৯৯ থেকে</strong></div>
+      <a class="btn btn-main" id="tb-go" href="#free">কোর্সটি দেখো</a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW A SEMESTER RUNS -->
+<section class="run sec">
+  <div class="wrap run-grid">
+    <div>
+      <h2>পুরো সেমিস্টার যেভাবে চলবে</h2>
+      <ol class="steps">
+        <li><em>সারা সপ্তাহ</em><h3>রেকর্ডেড ক্লাস আর নোট</h3><p>প্রতিটি টপিকের ভিডিও দেখো যতবার দরকার। যেখানে থামবে, পরের বার সেখান থেকেই শুরু হবে।</p></li>
+        <li><em>সপ্তাহে একদিন</em><h3>Zoom-এ লাইভ ক্লাস</h3><p>যা বোঝোনি, সরাসরি শিক্ষককে জিজ্ঞেস করো। অঙ্ক আর ড্রইং একসাথে করে দেখানো হবে।</p></li>
+        <li><em>টপিক শেষে</em><h3>MCQ কুইজ</h3><p>উত্তর দেওয়ার সাথে সাথে নম্বর দেখো, আর বুঝে নাও কোন টপিক আবার দেখতে হবে।</p></li>
+        <li><em>বোর্ড পরীক্ষার আগে</em><h3>সাজেশন আর মডেল টেস্ট</h3><p>প্রতিটি বিষয়ের গুছানো সাজেশন, সাথে সময় ধরে পুরো পরীক্ষার প্রস্তুতি।</p></li>
+      </ol>
+    </div>
+    <figure class="player">
+      <div class="screen">
+        <svg id="screen" viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+        <div class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 22 12 4 22Z" fill="#14233A"/></svg></div>
+      </div>
+      <div class="bar"><i></i></div>
+      <div class="p-body">
+        <p id="les-sub"></p>
+        <p>যেখানে থেমেছিলে, সেখান থেকে চালাও</p>
+        <ul class="lessons">
+          <li><span class="tick on"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8.5 6.5 13 14 4" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span><span id="les-a"></span><span>দেখা শেষ</span></li>
+          <li><span class="tick"></span><span id="les-b"></span><span>চলছে</span></li>
+          <li><span class="tick"></span><span id="les-c"></span><span>এই সপ্তাহে</span></li>
+        </ul>
+      </div>
+      <figcaption>শিক্ষার্থীর স্ক্রিনের নমুনা</figcaption>
+    </figure>
+  </div>
+  <div class="wrap"><div class="sched">
+    <h3><span id="sc-dept"></span>-এর কোর্স</h3>
+    <ul>
+      <li><a href="course.html"><b id="sc-full"></b><span>সব বিষয় একসাথে, সাপ্তাহিক লাইভসহ</span><strong>৳৯৯৯ থেকে</strong></a></li>
+      <li><a href="course.html"><b id="sc-one"></b><span>রেফার্ড থাকলে শুধু এই বিষয়টাই নাও</span><strong>বিষয়টি দেখো</strong></a></li>
+      <li><a href="autocad.html#courses"><b id="sc-skill"></b><span>নিজের ড্রইং জমা দাও, সার্টিফিকেট নাও</span><strong>কোর্সটি দেখো</strong></a></li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- AUTOCAD & DESIGN: the page moves from paper to AutoCAD's dark model space -->
+<section class="model sec" id="autocad">
+  <div class="cross" aria-hidden="true"><i class="cx"></i><i class="cy"></i><i class="cb"></i></div>
+  <div class="wrap">
+    <div class="model-head">
+      <div>
+        <h2>AutoCAD & Design</h2>
+        <p class="lead">খাতা থেকে স্ক্রিনে। নিজের হাতে প্ল্যান, এলিভেশন আর ডিটেইল ড্রইং করতে শেখো। যেকোনো ডিপার্টমেন্ট বা পেশার মানুষ যোগ দিতে পারবে।</p>
+      </div>
+      <ul>
+        <li>প্রতিটি ধাপে নিজের ড্রইং জমা দাও</li>
+        <li>শিক্ষকের কাছ থেকে সংশোধন নাও</li>
+        <li>শেষে নাও অনলাইনে যাচাই করা যায় এমন সার্টিফিকেট</li>
+      </ul>
+    </div>
+    <div class="work">
+      <figure>
+        <svg viewBox="0 0 640 440" role="img" aria-label="একটি বাড়ির ফ্লোর প্ল্যানের নমুনা ড্রইং">
+          <path class="c1" d="M70 70H570V370H400M340 370H70V70M80 80H560V360H400M340 360H80V80"/>
+          <path class="c1" d="M300 80V150M310 80V150M300 200V240H80M310 200V250H80M310 240H360M310 250H360M410 240H560M410 250H560M430 80V130M440 80V130M430 180V240M440 180V240M190 250V270M200 250V270M190 320V360M200 320V360"/>
+          <path class="c2" d="M300 200H250A50 50 0 0 1 300 150M430 180H380A50 50 0 0 1 430 130M360 240V290A50 50 0 0 0 410 240M200 320H250A50 50 0 0 0 200 270M340 370V310A60 60 0 0 1 400 370"/>
+          <path class="c2" d="M130 70V80M220 70V80M130 75H220M480 70V80M530 70V80M480 75H530M70 280H80M70 330H80M75 280V330M460 360V370M530 360V370M460 365H530"/>
+          <path class="c2" d="M100 100H190V170H100ZM100 120H190M456 96H544V140H456ZM96 270H176V300H96ZM470 276H544V340H470ZM470 296H544"/>
+          <path class="c3" d="M70 32H570M70 22V56M570 22V56M64 38 76 26M564 38 576 26M304 22V44M298 38 310 26M606 70V370M596 70H620M596 370H620M600 376 612 364M600 76 612 64"/>
+          <path class="c4" d="M40 215H600M320 56V420"/>
+          <text class="ct" x="205" y="190">BED</text><text class="ct" x="342" y="110">TOILET</text><text class="ct" x="458" y="190">KITCHEN</text><text class="ct" x="212" y="345">LIVING</text><text class="ct" x="96" y="345">STORE</text><text class="ct" x="396" y="300">BED</text>
+          <text class="cd" x="160" y="24">15'-0"</text><text class="cd" x="410" y="24">17'-0"</text>
+        </svg>
+        <figcaption><b>ফ্লোর প্ল্যান</b><span>নমুনা, শিক্ষার্থীর কাজ বসবে</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 480 270" role="img" aria-label="তিনতলা ভবনের সামনের এলিভেশনের নমুনা ড্রইং">
+          <path class="c1" d="M20 240H460M100 240V40H380V240M88 40H392V28H88Z"/>
+          <path class="c2" d="M100 106H380M100 112H380M100 172H380M100 178H380M126 56H176V94H126ZM151 56V94M304 56H354V94H304ZM329 56V94M126 124H176V160H126ZM151 124V160M304 124H354V160H304ZM329 124V160M126 190H176V224H126ZM151 190V224M304 190H354V224H304ZM329 190V224M212 240V188H268V240M240 188V240"/>
+          <path class="c2" d="M200 106V82H280V106M210 82V106M220 82V106M230 82V106M240 82V106M250 82V106M260 82V106M270 82V106M200 172V148H280V172M210 148V172M220 148V172M230 148V172M240 148V172M250 148V172M260 148V172M270 148V172"/>
+          <path class="c3" d="M420 40V240M410 40H430M410 240H430M410 109H430M410 175H430M414 46 426 34M414 115 426 103M414 181 426 169M414 246 426 234"/>
+        </svg>
+        <figcaption><b>ফ্রন্ট এলিভেশন</b><span>নমুনা</span></figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 480 270" role="img" aria-label="কলাম ও ফুটিং ডিটেইলের নমুনা ড্রইং">
+          <path class="c1" d="M205 20V130L110 180V215H370V180L275 130V20"/>
+          <path class="c2" d="M217 20V200H150M263 20V200H330M126 203H354M205 50H275M205 75H275M205 100H275M205 125H275"/>
+          <path class="c2" d="M90 215H390V235H90ZM102 235 122 215M132 235 152 215M162 235 182 215M192 235 212 215M222 235 242 215M252 235 272 215M282 235 302 215M312 235 332 215M342 235 362 215"/>
+          <path class="c4" d="M240 8V250"/><path class="c3" d="M110 256H370M110 246V264M370 246V264M104 262 116 250M364 262 376 250M275 62H340M263 200 340 150"/>
+          <text class="cd" x="346" y="68">COLUMN</text><text class="cd" x="346" y="150">MAIN BAR</text>
+        </svg>
+        <figcaption><b>ফুটিং ডিটেইল</b><span>নমুনা</span></figcaption>
+      </figure>
+    </div>
+    <a class="btn btn-main" href="autocad.html">ডিজাইন কোর্সগুলো দেখো</a>
+  </div>
+  <div class="coords" aria-hidden="true">X 0000&nbsp; Y 0000</div>
+</section>
+
+<!-- ADMISSION: the 100 marks drawn to scale -->
+<section class="sec" id="admission">
+  <div class="wrap adm-grid">
+    <div>
+      <h2>পলিটেকনিক ভর্তির ১০০ নম্বর, স্কেলে মেপে</h2>
+      <p class="lead">SSC-র পর কোন বিষয়ে কতটা সময় দেবে, এক নজরে দেখে নাও। Math আর বিজ্ঞান মিলেই ৪০।</p>
+    </div>
+    <div class="ruler" role="img" aria-label="নম্বর বণ্টন: SSC-র GPA ৩০, Math ২০, সাধারণ বিজ্ঞান ২০, বাংলা ১০, English ১০, Aptitude ১০">
+      <div class="seg gpa" style="--n:30">SSC-র GPA <b>৩০</b></div>
+      <div class="seg math" style="--n:20">Math <b>২০</b></div>
+      <div class="seg math" style="--n:20">সাধারণ বিজ্ঞান <b>২০</b></div>
+      <div class="seg" style="--n:10">বাংলা <b>১০</b></div>
+      <div class="seg" style="--n:10">English <b>১০</b></div>
+      <div class="seg" style="--n:10">Aptitude <b>১০</b></div>
+    </div>
+    <div class="adm-foot">
+      <ul class="adm-list">
+        <li>সব বিষয়ের রেকর্ডেড ও লাইভ ক্লাস</li>
+        <li>সময় ধরে মডেল টেস্ট, সাথে সাথে ফলাফল</li>
+        <li>ইনস্টিটিউট ও ডিপার্টমেন্ট বাছাইয়ে পরামর্শ</li>
+        <li>আবেদনের প্রতিটি ধাপে সহায়তা</li>
+      </ul>
+      <a class="btn btn-main" href="admission.html">ভর্তি কোর্স দেখো</a>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE: crossed boxes are the drafting sign for a space still to be filled -->
+<section class="people sec" id="people">
+  <div class="wrap people-grid">
+    <div class="founder">
+      <div class="void"><span>প্রতিষ্ঠাতার ছবি</span></div>
+      <div>
+        <h3>Anamul Haque</h3>
+        <p class="role">প্রতিষ্ঠাতা, ঢাকা পলিটেকনিকের সাবেক শিক্ষার্থী</p>
+        <p style="margin-top:12px">পলিটেকনিকের পড়া, ড্রইং আর প্র্যাকটিক্যালের চাপ তিনি নিজে পার করে এসেছেন। সেই অভিজ্ঞতা থেকেই ২০১৭ সালে Aesthetic-এর শুরু।</p>
+      </div>
+    </div>
+    <div>
+      <h2 style="margin-bottom:20px">শিক্ষার্থীদের কথা, তাদের মুখেই</h2>
+      <div class="proof">
+        <div><div class="void" style="--r:4/5"><span>ভিডিও</span></div><p>শিক্ষার্থীর নাম, ইনস্টিটিউট</p></div>
+        <div><div class="void" style="--r:4/5"><span>ফলাফল</span></div><p>নাম, সেমিস্টার, GPA</p></div>
+        <div><div class="void" style="--r:4/5"><span>ভর্তি</span></div><p>নাম, কোথায় চান্স পেয়েছে</p></div>
+      </div>
+      <a class="people-go" href="people.html">সব শিক্ষক ও ফলাফল দেখো</a>
+    </div>
+  </div>
+</section>
+
+<!-- FREE CLASS -->
+<section class="free sec" id="free">
+  <div class="wrap free-grid">
+    <div>
+      <h2>আগে ক্লাস দেখো, পরে সিদ্ধান্ত নাও</h2>
+      <p class="lead">ফোন নম্বর দিয়ে অ্যাকাউন্ট খোলো, আর তোমার সেমিস্টারের প্রথম কয়েকটা ক্লাস ফ্রি দেখে নাও।</p>
+      <dl class="facts">
+        <div><dt>৭ দিনের মধ্যে টাকা ফেরত</dt><dd>কোর্সের ২০%-এর কম দেখে থাকলে পুরো টাকা ফেরত পাবে।</dd></div>
+        <div><dt>bKash বা Nagad-এ পেমেন্ট</dt><dd>টাকা পাঠিয়ে Transaction ID দাও। যাচাই হলেই কোর্স খুলে যাবে।</dd></div>
+        <div><dt>ফোন আর ল্যাপটপ, দুটোতেই</dt><dd>একই অ্যাকাউন্ট দুটি ডিভাইসে চলবে।</dd></div>
+      </dl>
+    </div>
+    <form class="form" novalidate>
+      <div class="field"><label for="f-name">তোমার নাম</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+      <div class="field"><label for="f-phone">মোবাইল নম্বর</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" required aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+      <div class="field"><label for="f-dept">ডিপার্টমেন্ট</label><select id="f-dept" name="dept"></select></div>
+      <div class="field"><label for="f-sem">সেমিস্টার</label><select id="f-sem" name="sem"></select></div>
+      <button class="btn btn-main" type="submit">ফ্রি ক্লাস দেখো</button>
+      <p class="done" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
+    <ul><li><a href="#finder">সেমিস্টার কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
+    <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn btn-main" href="#free">ফ্রি ক্লাস দেখো</a><a class="btn btn-line" href="https://wa.me/8801306770034">WhatsApp</a></div>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  // Sample data: replace with the departments, subjects and lessons that are actually recorded
+  // id, name, lesson screen, subject, finished lesson, current lesson, live class, skill course
+  var th=['Thermodynamics','System ও Process','Carnot cycle','লাইভ: Cycle-এর অঙ্ক'],cad='AutoCAD, একদম শুরু থেকে';
+  var depts=[
+    ['architecture','Architecture','iso','Technical Drawing','Plan ও Section-এর ধারণা','Isometric drawing','লাইভ: ড্রইং সংশোধন','AutoCAD ও Design Guidance'],
+    ['civil','Civil','beam','Structural Mechanics','Load ও Support-এর ধরন','Simply supported beam','লাইভ: Beam-এর অঙ্ক','AutoCAD ও Drawing'],
+    ['computer','Computer','code','Python Programming','Variable ও Data type','for loop','লাইভ: Loop দিয়ে সমস্যা সমাধান',cad],
+    ['electrical','Electrical','circuit','Electrical Circuits','Voltage ও Current','Ohm\'s law','লাইভ: Circuit-এর অঙ্ক',cad],
+    ['electronics','Electronics','circuit','Basic Electronics','Semiconductor','Diode circuit','লাইভ: Rectifier-এর অঙ্ক',cad],
+    ['mechanical','Mechanical','pv'].concat(th,cad),
+    ['power','Power','pv'].concat(th,cad),
+    ['automobile','Automobile','pv'].concat(th,cad)
+  ];
+  var pickWord={plan:'রুমটা',frame:'অংশটা',board:'চিপটা',wiring:'সার্কিটটা',gears:'গিয়ারটা',loop:'পার্টসটা',pistons:'সিলিন্ডারটা',wheels:'চাকাটা'};
+  var sheets={
+    plan:'<g class="late"><path class="desk" d="M66 214h60v18h-60zM246 214h60v18h-60zM426 214h60v18h-60zM606 214h60v18h-60z"/><path class="desk" d="M70 474h50v18h-50zM250 474h50v18h-50zM430 474h50v18h-50zM610 474h50v18h-50zM128 474h50v18h-50zM308 474h50v18h-50zM488 474h50v18h-50zM668 474h50v18h-50z"/></g><path class="wall-a draw" pathLength="1" d="M40 270V80H760V520H40V330M220 80V250M400 80V250M580 80V250M220 350V520M400 350V520M580 350V520M40 250H150M190 250H330M370 250H510M550 250H690M730 250H760M40 350H150M190 350H330M370 350H510M550 350H690M730 350H760"/><path class="wall-b draw" pathLength="1" d="M40 268V80H760V520H40V332M220 80V250M400 80V250M580 80V250M220 350V520M400 350V520M580 350V520M40 250H148M192 250H328M372 250H508M552 250H688M732 250H760M40 350H148M192 350H328M372 350H508M552 350H688M732 350H760"/><g class="late"><path class="thin" d="M150 250V210A40 40 0 0 1 190 250M330 250V210A40 40 0 0 1 370 250M510 250V210A40 40 0 0 1 550 250M690 250V210A40 40 0 0 1 730 250M150 350V390A40 40 0 0 0 190 350M330 350V390A40 40 0 0 0 370 350M510 350V390A40 40 0 0 0 550 350M690 350V390A40 40 0 0 0 730 350"/><path class="glass" d="M90 75h80v10h-80zM270 75h80v10h-80zM450 75h80v10h-80zM630 75h80v10h-80zM90 515h80v10h-80zM270 515h80v10h-80zM450 515h80v10h-80zM630 515h80v10h-80z"/><path class="thin" d="M90 80h80M270 80h80M450 80h80M630 80h80M90 520h80M270 520h80M450 520h80M630 520h80"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    frame:'<g class="late"><path class="thin" d="M25 503H55L74 520V532H6V520ZM205 503H235L254 520V532H186V520ZM385 503H415L434 520V532H366V520ZM565 503H595L614 520V532H546V520ZM745 503H775L794 520V532H726V520ZM52 264H748M52 336H748M70 264V274M70 326V336M90 264V274M90 326V336M110 264V274M110 326V336M130 264V274M130 326V336M150 264V274M150 326V336M170 264V274M170 326V336M190 264V274M190 326V336M210 264V274M210 326V336M230 264V274M230 326V336M250 264V274M250 326V336M270 264V274M270 326V336M290 264V274M290 326V336M310 264V274M310 326V336M330 264V274M330 326V336M350 264V274M350 326V336M370 264V274M370 326V336M390 264V274M390 326V336M410 264V274M410 326V336M430 264V274M430 326V336M450 264V274M450 326V336M470 264V274M470 326V336M490 264V274M490 326V336M510 264V274M510 326V336M530 264V274M530 326V336M550 264V274M550 326V336M570 264V274M570 326V336M590 264V274M590 326V336M610 264V274M610 326V336M630 264V274M630 326V336M650 264V274M650 326V336M670 264V274M670 326V336M690 264V274M690 326V336M710 264V274M710 326V336M730 264V274M730 326V336"/><path class="desk" d="M51 128 88 91M209 128 172 91M51 398 88 361M209 398 172 361M231 128 268 91M389 128 352 91M231 398 268 361M389 398 352 361M411 128 448 91M569 128 532 91M411 398 448 361M569 398 532 361M591 128 628 91M749 128 712 91M591 398 628 361M749 398 712 361M372 292l7 3-6 5zM398 310l7 3-6 5zM424 288l7 3-6 5zM452 306l7 3-6 5zM478 294l7 3-6 5zM350 312l7 3-6 5zM505 312l7 3-6 5zM84 532 75 541M98 532 89 541M112 532 103 541M126 532 117 541M140 532 131 541M154 532 145 541M168 532 159 541M182 532 173 541M264 532 255 541M278 532 269 541M292 532 283 541M306 532 297 541M320 532 311 541M334 532 325 541M348 532 339 541M362 532 353 541M444 532 435 541M458 532 449 541M472 532 463 541M486 532 477 541M500 532 491 541M514 532 505 541M528 532 519 541M542 532 533 541M624 532 615 541M638 532 629 541M652 532 643 541M666 532 657 541M680 532 671 541M694 532 685 541M708 532 699 541M722 532 713 541M80 532H180M260 532H360M440 532H540M620 532H720"/></g><path class="wall-a draw" pathLength="1" style="stroke-width:23" d="M40 80V250M40 350V496M220 80V250M220 350V496M400 80V250M400 350V496M580 80V250M580 350V496M760 80V250M760 350V496M29 80H771M29 250H771M29 350H771M29 492H771"/><path class="wall-b draw" pathLength="1" style="stroke-width:18" d="M40 80V250M40 350V496M220 80V250M220 350V496M400 80V250M400 350V496M580 80V250M580 350V496M760 80V250M760 350V496M29 80H771M29 250H771M29 350H771M29 492H771"/><g class="late"><path class="desk" d="M36 92V238M44 92V238M36 362V480M44 362V480M216 92V238M224 92V238M216 362V480M224 362V480M396 92V238M404 92V238M396 362V480M404 362V480M576 92V238M584 92V238M576 362V480M584 362V480M756 92V238M764 92V238M756 362V480M764 362V480"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    board:'<path class="solid draw" pathLength="1" d="M54 68H746A14 14 0 0 1 760 82V518A14 14 0 0 1 746 532H54A14 14 0 0 1 40 518V82A14 14 0 0 1 54 68Z"/><path class="solid draw" pathLength="1" d="M62 157V101H198V229H62V173A8 8 0 0 0 62 157M242 157V101H378V229H242V173A8 8 0 0 0 242 157M422 157V101H558V229H422V173A8 8 0 0 0 422 157M602 157V101H738V229H602V173A8 8 0 0 0 602 157M62 427V371H198V499H62V443A8 8 0 0 0 62 427M242 427V371H378V499H242V443A8 8 0 0 0 242 427M422 427V371H558V499H422V443A8 8 0 0 0 422 427M602 427V371H738V499H602V443A8 8 0 0 0 602 427"/><g class="late"><path class="thin" d="M97 239V252M141 239V259M185 239V266M277 239V252M321 239V259M365 239V266M457 239V252M501 239V259M545 239V266M637 239V252M681 239V259M725 239V266M97 361V348M141 361V341M185 361V334M277 361V348M321 361V341M365 361V334M457 361V348M501 361V341M545 361V334M637 361V348M681 361V341M725 361V334M62 252H738M62 259H738M62 266H738M62 334H738M62 341H738M62 348H738M47 80a5 5 0 1 0 10 0a5 5 0 1 0-10 0M47 520a5 5 0 1 0 10 0a5 5 0 1 0-10 0M743 80a5 5 0 1 0 10 0a5 5 0 1 0-10 0M743 520a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/><path class="thin fillt" d="M71 91h8v10h-8zM71 229h8v10h-8zM93 91h8v10h-8zM93 229h8v10h-8zM115 91h8v10h-8zM115 229h8v10h-8zM137 91h8v10h-8zM137 229h8v10h-8zM159 91h8v10h-8zM159 229h8v10h-8zM181 91h8v10h-8zM181 229h8v10h-8zM251 91h8v10h-8zM251 229h8v10h-8zM273 91h8v10h-8zM273 229h8v10h-8zM295 91h8v10h-8zM295 229h8v10h-8zM317 91h8v10h-8zM317 229h8v10h-8zM339 91h8v10h-8zM339 229h8v10h-8zM361 91h8v10h-8zM361 229h8v10h-8zM431 91h8v10h-8zM431 229h8v10h-8zM453 91h8v10h-8zM453 229h8v10h-8zM475 91h8v10h-8zM475 229h8v10h-8zM497 91h8v10h-8zM497 229h8v10h-8zM519 91h8v10h-8zM519 229h8v10h-8zM541 91h8v10h-8zM541 229h8v10h-8zM611 91h8v10h-8zM611 229h8v10h-8zM633 91h8v10h-8zM633 229h8v10h-8zM655 91h8v10h-8zM655 229h8v10h-8zM677 91h8v10h-8zM677 229h8v10h-8zM699 91h8v10h-8zM699 229h8v10h-8zM721 91h8v10h-8zM721 229h8v10h-8zM71 361h8v10h-8zM71 499h8v10h-8zM93 361h8v10h-8zM93 499h8v10h-8zM115 361h8v10h-8zM115 499h8v10h-8zM137 361h8v10h-8zM137 499h8v10h-8zM159 361h8v10h-8zM159 499h8v10h-8zM181 361h8v10h-8zM181 499h8v10h-8zM251 361h8v10h-8zM251 499h8v10h-8zM273 361h8v10h-8zM273 499h8v10h-8zM295 361h8v10h-8zM295 499h8v10h-8zM317 361h8v10h-8zM317 499h8v10h-8zM339 361h8v10h-8zM339 499h8v10h-8zM361 361h8v10h-8zM361 499h8v10h-8zM431 361h8v10h-8zM431 499h8v10h-8zM453 361h8v10h-8zM453 499h8v10h-8zM475 361h8v10h-8zM475 499h8v10h-8zM497 361h8v10h-8zM497 499h8v10h-8zM519 361h8v10h-8zM519 499h8v10h-8zM541 361h8v10h-8zM541 499h8v10h-8zM611 361h8v10h-8zM611 499h8v10h-8zM633 361h8v10h-8zM633 499h8v10h-8zM655 361h8v10h-8zM655 499h8v10h-8zM677 361h8v10h-8zM677 499h8v10h-8zM699 361h8v10h-8zM699 499h8v10h-8zM721 361h8v10h-8zM721 499h8v10h-8z"/><path class="fillp" d="M93.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M137.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M181.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M273.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M317.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M361.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M453.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M497.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M541.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M633.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M677.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M721.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M93.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M137.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M181.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M273.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M317.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M361.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M453.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M497.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M541.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M633.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M677.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M721.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M40 274h16v7h-16zM40 286h16v7h-16zM40 307h16v7h-16zM40 319h16v7h-16z"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    wiring:'<path class="solid draw" pathLength="1" style="stroke-width:6" d="M56 256H744M56 344H744"/><g class="late"><path class="thin dash" d="M54 94h152v136h-152zM54 370h152v136h-152zM234 94h152v136h-152zM234 370h152v136h-152zM414 94h152v136h-152zM414 370h152v136h-152zM594 94h152v136h-152zM594 370h152v136h-152z"/><path class="thin" d="M56 266H744M56 334H744"/><path class="fillp" d="M176 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M176 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0M356 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M356 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0M536 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M536 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0M716 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M716 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g><path class="solid draw" pathLength="1" style="stroke-width:2.4" d="M180 146V186M180 212V256M180 212l-11-24M180 344V388M180 414V454M180 414l-11-24M360 146V186M360 212V256M360 212l-11-24M360 344V388M360 414V454M360 414l-11-24M540 146V186M540 212V256M540 212l-11-24M540 344V388M540 414V454M540 414l-11-24M720 146V186M720 212V256M720 212l-11-24M720 344V388M720 414V454M720 414l-11-24M162 128a18 18 0 1 0 36 0a18 18 0 1 0-36 0M167.3 115.3l25.4 25.4M192.7 115.3l-25.4 25.4M350 110h20v36h-20zM522 128a18 18 0 1 0 36 0a18 18 0 1 0-36 0M532 136V120L540 131L548 120V136M720 110a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12M166 468h28M166 476h28M180 454v14M180 476v14M348 465a12 12 0 1 0 24 0a12 12 0 1 0-24 0M348 479a12 12 0 1 0 24 0a12 12 0 1 0-24 0M522 472a18 18 0 1 0 36 0a18 18 0 1 0-36 0M530 472q5-11 10 0t10 0M702 472a18 18 0 1 0 36 0a18 18 0 1 0-36 0M720 472q-4-12 4-15M720 472q12-1 13 7M720 472q-7 10-14 5"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    loop:'<path class="solid draw" pathLength="1" style="stroke-width:3" d="M66 110h128v110h-128zM246 110h128v110h-128zM426 110h128v110h-128zM606 110h128v110h-128zM66 380h128v110h-128zM246 380h128v110h-128zM426 380h128v110h-128zM606 380h128v110h-128z"/><path class="solid draw" pathLength="1" style="stroke-width:2.4" d="M194 165H246M374 165H426M554 165H606M194 435H246M374 435H426M554 435H606M66 165H48V262M66 435H48V338M734 165H752V435H734"/><path class="thin late" d="M42 268a6 6 0 1 0 12 0a6 6 0 1 0-12 0M42 332a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    pistons:'<path class="solid draw" pathLength="1" style="stroke-width:3" d="M64 236V92H196V236M64 364V508H196V364M244 236V92H376V236M244 364V508H376V364M424 236V92H556V236M424 364V508H556V364M604 236V92H736V236M604 364V508H736V364"/><path class="solid draw" pathLength="1" style="stroke-width:3" d="M56 264H744M56 336H744"/><path class="thin late" d="M64 206H196M64 224H196M64 394H196M64 376H196M244 206H376M244 224H376M244 394H376M244 376H376M424 206H556M424 224H556M424 394H556M424 376H556M604 206H736M604 224H736M604 394H736M604 376H736M130 224V258M130 376V342M310 224V258M310 376V342M490 224V258M490 376V342M670 224V258M670 376V342M124 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M124 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0M304 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M304 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0M484 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M484 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0M664 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M664 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    wheels:'<path class="solid draw" pathLength="1" style="stroke-width:3" d="M48 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M228 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M408 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M588 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M48 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0M228 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0M408 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0M588 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0"/><path class="solid draw" pathLength="1" style="stroke-width:3" d="M56 264H744M56 336H744M130 247V264M310 247V264M490 247V264M670 247V264M130 353V336M310 353V336M490 353V336M670 353V336"/><path class="thin late" d="M64 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M126.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M178.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M158.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M94.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M74.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M244 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M306.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M358.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M338.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M274.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M254.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M424 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M486.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M538.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M518.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M454.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M434.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M604 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M666.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M718.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M698.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M634.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M614.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M64 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M126.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M178.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M158.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M94.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M74.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M244 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M306.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M358.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M338.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M274.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M254.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M424 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M486.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M538.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M518.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M454.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M434.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M604 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M666.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M718.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M698.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M634.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M614.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    gears:'<path class="solid draw" pathLength="1" d="M58 270H742L752 280V320L742 330H58L48 320V280Z"/><g class="gear" data-dir="1" style="transform-origin:130px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M209.6 156.6L223.8 159.4L223.8 170.6L209.6 173.4L207.6 184.4L220.1 191.9L216.3 202.3L201.9 200.1L196.3 209.7L205.5 221.0L198.3 229.6L185.6 222.5L177.0 229.7L181.7 243.5L172.1 249.1L162.5 238.1L152.1 241.9L151.8 256.4L140.8 258.4L135.6 244.8L124.4 244.8L119.2 258.4L108.2 256.4L107.9 241.9L97.5 238.1L87.9 249.1L78.3 243.5L83.0 229.7L74.4 222.5L61.7 229.6L54.5 221.0L63.7 209.7L58.1 200.1L43.7 202.3L39.9 191.9L52.4 184.4L50.4 173.4L36.2 170.6L36.2 159.4L50.4 156.6L52.4 145.6L39.9 138.1L43.7 127.7L58.1 129.9L63.7 120.3L54.5 109.0L61.7 100.4L74.4 107.5L83.0 100.3L78.3 86.5L87.9 80.9L97.5 91.9L107.9 88.1L108.2 73.6L119.2 71.6L124.4 85.2L135.6 85.2L140.8 71.6L151.8 73.6L152.1 88.1L162.5 91.9L172.1 80.9L181.7 86.5L177.0 100.3L185.6 107.5L198.3 100.4L205.5 109.0L196.3 120.3L201.9 129.9L216.3 127.7L220.1 138.1L207.6 145.6Z"/><path class="thin late" d="M58 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M130 93v14M198.5 142.8l-13.3 4.3M172.3 223.2l-8.2-11.3M87.7 223.2l8.2-11.3M61.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:310px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M389.8 170.6L403.4 175.8L401.4 186.8L386.9 187.1L383.1 197.5L394.1 207.1L388.5 216.7L374.7 212.0L367.5 220.6L374.6 233.3L366.0 240.5L354.7 231.3L345.1 236.9L347.3 251.3L336.9 255.1L329.4 242.6L318.4 244.6L315.6 258.8L304.4 258.8L301.6 244.6L290.6 242.6L283.1 255.1L272.7 251.3L274.9 236.9L265.3 231.3L254.0 240.5L245.4 233.3L252.5 220.6L245.3 212.0L231.5 216.7L225.9 207.1L236.9 197.5L233.1 187.1L218.6 186.8L216.6 175.8L230.2 170.6L230.2 159.4L216.6 154.2L218.6 143.2L233.1 142.9L236.9 132.5L225.9 122.9L231.5 113.3L245.3 118.0L252.5 109.4L245.4 96.7L254.0 89.5L265.3 98.7L274.9 93.1L272.7 78.7L283.1 74.9L290.6 87.4L301.6 85.4L304.4 71.2L315.6 71.2L318.4 85.4L329.4 87.4L336.9 74.9L347.3 78.7L345.1 93.1L354.7 98.7L366.0 89.5L374.6 96.7L367.5 109.4L374.7 118.0L388.5 113.3L394.1 122.9L383.1 132.5L386.9 142.9L401.4 143.2L403.4 154.2L389.8 159.4Z"/><path class="thin late" d="M238 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M310 93v14M378.5 142.8l-13.3 4.3M352.3 223.2l-8.2-11.3M267.7 223.2l8.2-11.3M241.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="1" style="transform-origin:490px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M569.6 156.6L583.8 159.4L583.8 170.6L569.6 173.4L567.6 184.4L580.1 191.9L576.3 202.3L561.9 200.1L556.3 209.7L565.5 221.0L558.3 229.6L545.6 222.5L537.0 229.7L541.7 243.5L532.1 249.1L522.5 238.1L512.1 241.9L511.8 256.4L500.8 258.4L495.6 244.8L484.4 244.8L479.2 258.4L468.2 256.4L467.9 241.9L457.5 238.1L447.9 249.1L438.3 243.5L443.0 229.7L434.4 222.5L421.7 229.6L414.5 221.0L423.7 209.7L418.1 200.1L403.7 202.3L399.9 191.9L412.4 184.4L410.4 173.4L396.2 170.6L396.2 159.4L410.4 156.6L412.4 145.6L399.9 138.1L403.7 127.7L418.1 129.9L423.7 120.3L414.5 109.0L421.7 100.4L434.4 107.5L443.0 100.3L438.3 86.5L447.9 80.9L457.5 91.9L467.9 88.1L468.2 73.6L479.2 71.6L484.4 85.2L495.6 85.2L500.8 71.6L511.8 73.6L512.1 88.1L522.5 91.9L532.1 80.9L541.7 86.5L537.0 100.3L545.6 107.5L558.3 100.4L565.5 109.0L556.3 120.3L561.9 129.9L576.3 127.7L580.1 138.1L567.6 145.6Z"/><path class="thin late" d="M418 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M490 93v14M558.5 142.8l-13.3 4.3M532.3 223.2l-8.2-11.3M447.7 223.2l8.2-11.3M421.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:670px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M749.8 170.6L763.4 175.8L761.4 186.8L746.9 187.1L743.1 197.5L754.1 207.1L748.5 216.7L734.7 212.0L727.5 220.6L734.6 233.3L726.0 240.5L714.7 231.3L705.1 236.9L707.3 251.3L696.9 255.1L689.4 242.6L678.4 244.6L675.6 258.8L664.4 258.8L661.6 244.6L650.6 242.6L643.1 255.1L632.7 251.3L634.9 236.9L625.3 231.3L614.0 240.5L605.4 233.3L612.5 220.6L605.3 212.0L591.5 216.7L585.9 207.1L596.9 197.5L593.1 187.1L578.6 186.8L576.6 175.8L590.2 170.6L590.2 159.4L576.6 154.2L578.6 143.2L593.1 142.9L596.9 132.5L585.9 122.9L591.5 113.3L605.3 118.0L612.5 109.4L605.4 96.7L614.0 89.5L625.3 98.7L634.9 93.1L632.7 78.7L643.1 74.9L650.6 87.4L661.6 85.4L664.4 71.2L675.6 71.2L678.4 85.4L689.4 87.4L696.9 74.9L707.3 78.7L705.1 93.1L714.7 98.7L726.0 89.5L734.6 96.7L727.5 109.4L734.7 118.0L748.5 113.3L754.1 122.9L743.1 132.5L746.9 142.9L761.4 143.2L763.4 154.2L749.8 159.4Z"/><path class="thin late" d="M598 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M670 93v14M738.5 142.8l-13.3 4.3M712.3 223.2l-8.2-11.3M627.7 223.2l8.2-11.3M601.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="1" style="transform-origin:130px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M209.6 426.6L223.8 429.4L223.8 440.6L209.6 443.4L207.6 454.4L220.1 461.9L216.3 472.3L201.9 470.1L196.3 479.7L205.5 491.0L198.3 499.6L185.6 492.5L177.0 499.7L181.7 513.5L172.1 519.1L162.5 508.1L152.1 511.9L151.8 526.4L140.8 528.4L135.6 514.8L124.4 514.8L119.2 528.4L108.2 526.4L107.9 511.9L97.5 508.1L87.9 519.1L78.3 513.5L83.0 499.7L74.4 492.5L61.7 499.6L54.5 491.0L63.7 479.7L58.1 470.1L43.7 472.3L39.9 461.9L52.4 454.4L50.4 443.4L36.2 440.6L36.2 429.4L50.4 426.6L52.4 415.6L39.9 408.1L43.7 397.7L58.1 399.9L63.7 390.3L54.5 379.0L61.7 370.4L74.4 377.5L83.0 370.3L78.3 356.5L87.9 350.9L97.5 361.9L107.9 358.1L108.2 343.6L119.2 341.6L124.4 355.2L135.6 355.2L140.8 341.6L151.8 343.6L152.1 358.1L162.5 361.9L172.1 350.9L181.7 356.5L177.0 370.3L185.6 377.5L198.3 370.4L205.5 379.0L196.3 390.3L201.9 399.9L216.3 397.7L220.1 408.1L207.6 415.6Z"/><path class="thin late" d="M58 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M130 363v14M198.5 412.8l-13.3 4.3M172.3 493.2l-8.2-11.3M87.7 493.2l8.2-11.3M61.5 412.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:310px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M389.8 440.6L403.4 445.8L401.4 456.8L386.9 457.1L383.1 467.5L394.1 477.1L388.5 486.7L374.7 482.0L367.5 490.6L374.6 503.3L366.0 510.5L354.7 501.3L345.1 506.9L347.3 521.3L336.9 525.1L329.4 512.6L318.4 514.6L315.6 528.8L304.4 528.8L301.6 514.6L290.6 512.6L283.1 525.1L272.7 521.3L274.9 506.9L265.3 501.3L254.0 510.5L245.4 503.3L252.5 490.6L245.3 482.0L231.5 486.7L225.9 477.1L236.9 467.5L233.1 457.1L218.6 456.8L216.6 445.8L230.2 440.6L230.2 429.4L216.6 424.2L218.6 413.2L233.1 412.9L236.9 402.5L225.9 392.9L231.5 383.3L245.3 388.0L252.5 379.4L245.4 366.7L254.0 359.5L265.3 368.7L274.9 363.1L272.7 348.7L283.1 344.9L290.6 357.4L301.6 355.4L304.4 341.2L315.6 341.2L318.4 355.4L329.4 357.4L336.9 344.9L347.3 348.7L345.1 363.1L354.7 368.7L366.0 359.5L374.6 366.7L367.5 379.4L374.7 388.0L388.5 383.3L394.1 392.9L383.1 402.5L386.9 412.9L401.4 413.2L403.4 424.2L389.8 429.4Z"/><path class="thin late" d="M238 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M310 363v14M378.5 412.8l-13.3 4.3M352.3 493.2l-8.2-11.3M267.7 493.2l8.2-11.3M241.5 412.8l13.3 4.3"/></g><g class="gear" data-dir="1" style="transform-origin:490px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M569.6 426.6L583.8 429.4L583.8 440.6L569.6 443.4L567.6 454.4L580.1 461.9L576.3 472.3L561.9 470.1L556.3 479.7L565.5 491.0L558.3 499.6L545.6 492.5L537.0 499.7L541.7 513.5L532.1 519.1L522.5 508.1L512.1 511.9L511.8 526.4L500.8 528.4L495.6 514.8L484.4 514.8L479.2 528.4L468.2 526.4L467.9 511.9L457.5 508.1L447.9 519.1L438.3 513.5L443.0 499.7L434.4 492.5L421.7 499.6L414.5 491.0L423.7 479.7L418.1 470.1L403.7 472.3L399.9 461.9L412.4 454.4L410.4 443.4L396.2 440.6L396.2 429.4L410.4 426.6L412.4 415.6L399.9 408.1L403.7 397.7L418.1 399.9L423.7 390.3L414.5 379.0L421.7 370.4L434.4 377.5L443.0 370.3L438.3 356.5L447.9 350.9L457.5 361.9L467.9 358.1L468.2 343.6L479.2 341.6L484.4 355.2L495.6 355.2L500.8 341.6L511.8 343.6L512.1 358.1L522.5 361.9L532.1 350.9L541.7 356.5L537.0 370.3L545.6 377.5L558.3 370.4L565.5 379.0L556.3 390.3L561.9 399.9L576.3 397.7L580.1 408.1L567.6 415.6Z"/><path class="thin late" d="M418 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M490 363v14M558.5 412.8l-13.3 4.3M532.3 493.2l-8.2-11.3M447.7 493.2l8.2-11.3M421.5 412.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:670px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M749.8 440.6L763.4 445.8L761.4 456.8L746.9 457.1L743.1 467.5L754.1 477.1L748.5 486.7L734.7 482.0L727.5 490.6L734.6 503.3L726.0 510.5L714.7 501.3L705.1 506.9L707.3 521.3L696.9 525.1L689.4 512.6L678.4 514.6L675.6 528.8L664.4 528.8L661.6 514.6L650.6 512.6L643.1 525.1L632.7 521.3L634.9 506.9L625.3 501.3L614.0 510.5L605.4 503.3L612.5 490.6L605.3 482.0L591.5 486.7L585.9 477.1L596.9 467.5L593.1 457.1L578.6 456.8L576.6 445.8L590.2 440.6L590.2 429.4L576.6 424.2L578.6 413.2L593.1 412.9L596.9 402.5L585.9 392.9L591.5 383.3L605.3 388.0L612.5 379.4L605.4 366.7L614.0 359.5L625.3 368.7L634.9 363.1L632.7 348.7L643.1 344.9L650.6 357.4L661.6 355.4L664.4 341.2L675.6 341.2L678.4 355.4L689.4 357.4L696.9 344.9L707.3 348.7L705.1 363.1L714.7 368.7L726.0 359.5L734.6 366.7L727.5 379.4L734.7 388.0L748.5 383.3L754.1 392.9L743.1 402.5L746.9 412.9L761.4 413.2L763.4 424.2L749.8 429.4Z"/><path class="thin late" d="M598 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M670 363v14M738.5 412.8l-13.3 4.3M712.3 493.2l-8.2-11.3M627.7 493.2l8.2-11.3M601.5 412.8l13.3 4.3"/></g><g class="late"><path class="thin" d="M58 270V330M742 270V330M560 288H640A12 12 0 0 1 640 312H560" style="opacity:0"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>'
+  };
+  var screens={
+    iso:'<g transform="translate(64 92) scale(.8)"><path class="c1" d="M320 262L467 177L467 107L320 192ZM320 262L207 197L207 127L320 192ZM207 127L259 97L372 162M372 162L372 102L259 37L259 97M372 102L467 47L355 -18L259 37M467 47L467 107"/><path class="c4" d="M320 262L277 287M320 262L363 287M355 -18L355 -58"/><path class="c3" d="M344 276L491 191M296 276L183 211"/></g>',
+    beam:'<path class="c1" d="M110 230H530"/><path class="c2" d="M110 230 92 262H128ZM530 230 512 262H548ZM80 262H140M500 262H560"/><path class="c3" d="M200 120V222M192 208 200 224 208 208M320 90V222M312 208 320 224 328 208M440 120V222M432 208 440 224 448 208"/><path class="c4" d="M110 300H530M110 288V312M530 288V312"/><text class="cd" x="206" y="116">P</text><text class="cd" x="326" y="86">2P</text><text class="cd" x="446" y="116">P</text><text class="ct" x="312" y="330">L</text>',
+    code:'<g class="code"><text x="48" y="92">marks = [<tspan class="o">72</tspan>, <tspan class="o">85</tspan>, <tspan class="o">64</tspan>]</text><text x="48" y="130">total = <tspan class="o">0</tspan></text><text x="48" y="168"><tspan class="k">for</tspan> m <tspan class="k">in</tspan> marks:</text><text x="96" y="206">total += m</text><text x="48" y="244"><tspan class="k">print</tspan>(total)</text><text x="48" y="306"><tspan class="o">221</tspan></text></g><path class="c4" d="M48 268H592"/>',
+    circuit:'<path class="c1" d="M130 160V80H510V150M510 210V280H130V184M320 80V96M320 264V280"/><path class="c1" d="M104 160H156M116 184H144"/><path class="c2" d="M498 150h24v60h-24z"/><path class="c4" d="M320 96V130M320 230V264"/><path class="c3" d="M200 58H280M270 51 280 58 270 65"/><text class="cd" x="232" y="48">I</text><text class="cd" x="534" y="186">R</text><text class="ct" x="70" y="178">V</text>',
+    pv:'<path class="c1" d="M110 50V300H550M103 62 110 50 117 62M538 293 550 300 538 307"/><path class="c3" d="M170 90Q230 150 370 168M370 168Q410 222 510 246M510 246Q360 236 250 200M250 200Q196 160 170 90"/><path class="c4" d="M170 90V300M510 246V300"/><text class="ct" x="84" y="66">P</text><text class="ct" x="546" y="328">V</text><text class="cd" x="160" y="80">1</text><text class="cd" x="376" y="160">2</text><text class="cd" x="518" y="244">3</text><text class="cd" x="238" y="222">4</text>'
+  };
+  var sems=['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম','৮ম'];
+
+  // Rooms
+  var rooms=$('#rooms');
+  sems.forEach(function(s,i){
+    var l=document.createElement('label');l.className='room';
+    l.style.left=(5+22.5*(i%4))+'%';l.style.top=(i<4?13.33:58.33)+'%';
+    l.innerHTML='<input type="radio" name="sem-room" value="'+i+'"'+(i===2?' checked':'')+'><span>'+s+'<small>সেমিস্টার</small></span>';
+    rooms.appendChild(l);
+  });
+  function fill(sel,arr,suffix){arr.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent=t+(suffix||'');sel.appendChild(o)})}
+  fill($('#f-dept'),depts.map(function(d){return d[1]}));fill($('#f-sem'),sems,' সেমিস্টার');
+  var ssc=document.createElement('option');ssc.value='ssc';ssc.textContent='SSC শেষ, ভর্তি হতে চাই';$('#f-sem').appendChild(ssc);
+
+  // Department tabs
+  var tabs=$('#tabs'),now=0,drawn='';
+  depts.forEach(function(d,i){
+    if(d[0]===ADCI.dept)now=i;
+    var l=document.createElement('label');l.className='tab';
+    l.innerHTML='<input type="radio" name="dept" value="'+i+'"><span>'+d[1]+'</span>';
+    tabs.appendChild(l);
+  });
+  tabs.querySelectorAll('input')[now].checked=true;
+
+  function theme(chosen){
+    var d=depts[now],t=ADCI.themeOf[d[0]];
+    document.documentElement.dataset.theme=t;
+    if(t!==drawn){$('#sheet').innerHTML=sheets[t];drawn=t}
+    $('#screen').innerHTML=screens[d[2]];
+    $('#pick').textContent=pickWord[t];
+    $('#tb-dept').textContent=$('#hall-dept').textContent=$('#sc-dept').textContent=d[1];
+    ['#les-sub','#les-a','#les-b','#les-c'].forEach(function(q,k){$(q).textContent=d[3+k]});
+    $('#sc-one').textContent=d[3];$('#sc-skill').textContent=d[7];
+    if(chosen)$('#lead').textContent=d[1]+'-এর রেকর্ডেড ক্লাস দেখো নিজের সময়ে, আর প্রতি সপ্তাহে লাইভে এসে শিক্ষককে প্রশ্ন করো।';
+    $('#f-dept').value=now;
+    semester();
+  }
+  function semester(){
+    var i=+$('input[name=sem-room]:checked').value,last=i===7;
+    $('#tb-sem').textContent=sems[i]+' সেমিস্টার';
+    $('#sc-full').textContent=depts[now][1]+', '+(last?'৭ম':sems[i])+' সেমিস্টার';
+    $('#tb-inc').textContent=last?'এই সময়ে ইন্ডাস্ট্রিয়াল ট্রেনিং। সাথে AutoCAD & Design শিখে রাখো।':'রেকর্ডেড ক্লাস, সাপ্তাহিক লাইভ, নোট, সাজেশন ও কুইজ';
+    $('#tb-acc').textContent=last?'কোর্স অনুযায়ী':'বোর্ড পরীক্ষা শেষ হওয়া পর্যন্ত';
+    $('#tb-price').textContent=last?'কোর্স দেখো':'৳৯৯৯ থেকে';
+    $('#tb-go').textContent=last?'ডিজাইন কোর্স দেখো':'কোর্সটি দেখো';
+    var url='course.html?dept='+depts[now][0]+'&sem='+(last?7:i+1);
+    $('#tb-go').setAttribute('href',last?'autocad.html':url);
+    $('#sc-full').parentNode.setAttribute('href',url);$('#sc-one').parentNode.setAttribute('href',url+'&subject=0');
+    $('#f-sem').value=i;
+    // Mechanical: the whole gear train turns to the chosen semester
+    document.querySelectorAll('.gear').forEach(function(g){g.style.transform='rotate('+(g.dataset.dir*i*20)+'deg)'});
+  }
+  rooms.addEventListener('change',semester);
+  tabs.addEventListener('change',function(e){
+    now=+e.target.value;
+    try{localStorage.setItem('adci-dept',depts[now][0])}catch(x){}
+    // keep the address in step, so refreshing or sharing the link shows the same department
+    try{var u=new URL(location.href);u.searchParams.set('dept',depts[now][0]);history.replaceState(null,'',u)}catch(x){}
+    theme(true);
+    $('#say').textContent='পাতাটি এখন '+depts[now][1]+' ডিপার্টমেন্টের জন্য সাজানো।';
+    e.target.parentNode.scrollIntoView({block:'nearest',inline:'center'});
+  });
+  theme(!!ADCI.dept);
+  if(now){var on=tabs.children[now];tabs.scrollLeft=on.offsetLeft-(tabs.clientWidth-on.offsetWidth)/2}
+
+  // Menu
+  var mb=$('.menu-btn'),nav=$('#nav');
+  function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'বন্ধ':'মেনু'}
+  mb.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}});
+
+  // Hide the mobile bar while the hero buttons or the form are on screen
+  if('IntersectionObserver' in window){
+    var seen=new Set(),io=new IntersectionObserver(function(es){
+      es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});
+      $('.dock').classList.toggle('away',seen.size>0);
+    },{threshold:.1});
+    io.observe($('.hero-cta'));io.observe($('#free'));
+  }
+
+  // AutoCAD crosshair
+  var m=$('.model'),cx=$('.cx'),cy=$('.cy'),cb=$('.cb'),co=$('.coords'),raf;
+  m.addEventListener('pointermove',function(e){
+    if(e.pointerType!=='mouse')return;
+    var r=m.getBoundingClientRect(),x=Math.round(e.clientX-r.left),y=Math.round(e.clientY-r.top);
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){
+      m.classList.add('live');
+      cx.style.transform='translateX('+x+'px)';cy.style.transform='translateY('+y+'px)';cb.style.transform='translate('+x+'px,'+y+'px)';
+      co.textContent='X '+String(x).padStart(4,'0')+'\u00a0 Y '+String(Math.max(0,Math.round(r.height)-y)).padStart(4,'0');
+    });
+  });
+  m.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);m.classList.remove('live')});
+
+  // Form (design sample: nothing is sent)
+  $('.form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=$('#f-name'),p=$('#f-phone'),bn='০১২৩৪৫৬৭৮৯';
+    var phone=p.value.replace(/[০-৯]/g,function(c){return bn.indexOf(c)}).replace(/[\s-]/g,'').replace(/^\+?88/,'');
+    var en=n.value.trim()?'':'তোমার নাম লেখো।',ep=/^01[3-9]\d{8}$/.test(phone)?'':'১১ সংখ্যার মোবাইল নম্বর দাও, যেমন 01712345678।';
+    $('#e-name').textContent=en;$('#e-phone').textContent=ep;
+    n.setAttribute('aria-invalid',!!en);p.setAttribute('aria-invalid',!!ep);
+    if(en){n.focus();return}if(ep){p.focus();return}
+    var dep=depts[$('#f-dept').value][0],s=$('#f-sem').value;
+    try{sessionStorage.setItem('adci-phone',phone);sessionStorage.setItem('adci-next',s==='ssc'?'admission.html#try':'course.html?dept='+dep+'&sem='+Math.min(7,+s+1)+'#free')}catch(e){}
+    location.href='login.html?dept='+dep+'#signup';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="plan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="ক্লাসের কুইজ আর সময় ধরে মডেল টেস্ট, সাথে সাথে ফলাফল।">
+<title>কুইজ | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Chosen department: ?dept=computer in the link wins, then the last visit, then Architecture */
+(function(){
+  var t={architecture:'plan',civil:'frame',computer:'board',electronics:'loop',electrical:'wiring',mechanical:'gears',power:'pistons',automobile:'wheels'},d=null;
+  try{d=localStorage.getItem('adci-dept')}catch(e){}
+  d=new URLSearchParams(location.search).get('dept')||d;
+  if(t[d])try{localStorage.setItem('adci-dept',d)}catch(e){} // a link's department is remembered too
+  window.ADCI={themeOf:t,dept:t[d]?d:null};
+  document.documentElement.dataset.theme=/[?&]test=/.test(location.search)?'plan':t[d]||'plan';
+})();
+</script>
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+/* ---------- Shared pieces ---------- */
+.c1,.c2,.c3,.c4{fill:none;vector-effect:non-scaling-stroke}
+.c1{stroke:#fff;stroke-width:2.4}
+.c2{stroke:var(--tint);stroke-width:1.3}
+.c3{stroke:var(--pencil);stroke-width:1.2}
+.c4{stroke:color-mix(in srgb,var(--tint) 62%,var(--model));stroke-width:1;stroke-dasharray:6 4}
+.ct{fill:var(--tint);font:500 17px var(--display)}
+.cd{fill:var(--pencil);font:500 16px var(--display)}
+.code{fill:#fff;font:500 21px ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.code .k{fill:var(--tint)}.code .o{fill:var(--pencil)}
+.help{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-underline-offset:5px}
+.hint{margin-top:12px;font-size:15px;color:var(--graphite)}
+/* progress is a dimension line: ticks at both ends and one where the student is */
+.rule{position:relative;height:18px;margin-top:6px}
+.rule::before{content:"";position:absolute;left:0;right:0;top:8px;border-top:1.6px solid var(--tint)}
+.rule i{position:absolute;left:0;top:7px;height:3px;background:var(--eraser);transition:width .35s}
+.rule s{position:absolute;top:7.6px;width:16px;height:1.8px;margin-left:-8px;background:var(--eraser);transform:rotate(-45deg);transition:left .35s}
+.rule s:first-of-type{left:0}
+.rule s:last-of-type{left:100%;background:var(--tint)}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;gap:28px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+.foot{padding:20px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+
+/* ---------- Quiz and model test: an exam paper with OMR bubbles ---------- */
+body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.top{position:static}
+.page{flex:1;padding-top:20px;padding-bottom:72px}
+.side{display:contents}
+.page h1{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1.2;outline-offset:6px}
+.head .lead{margin-top:4px;font-size:17px}
+
+/* time left, drawn as a ruler that gets used up */
+.bar{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;margin:16px calc(var(--gut)*-1) 0;padding:8px var(--gut) 0;background:var(--sheet);border-block:1.5px solid var(--ink)}
+.bar p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font:500 16px/1.3 var(--display);color:var(--graphite)}
+.bar b{font:800 28px/1.2 var(--display);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2.6em}
+.bar.late b{color:var(--eraser)}
+.bar .btn{min-height:46px;padding:6px 18px}
+.time{grid-column:1/-1;position:relative;height:16px;margin:8px calc(var(--gut)*-1) 0;background:repeating-linear-gradient(to right,var(--ink) 0 1.5px,transparent 1.5px calc(100%/var(--m))) bottom/100% 9px no-repeat,var(--wash)}
+.time i{position:absolute;inset:0 auto 0 0;border-right:4px solid var(--pencil);background:var(--tint);background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+
+.panel{margin-top:20px}
+.panel dl{border-top:1.5px solid var(--ink);margin-bottom:22px}
+.panel dl div{display:grid;grid-template-columns:minmax(96px,150px) 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.panel dt{font:600 18px/1.5 var(--display)}
+.panel dd{color:var(--graphite)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+.paper h2{font-size:24px;margin:36px 0 0;color:var(--deep)}
+.paper h2+.q legend{padding-top:8px}
+.paper h2:first-child{margin-top:24px}
+.q{padding:0 0 26px;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.q legend{padding:24px 0 0;font:700 clamp(20px,2vw,23px)/1.45 var(--display);text-wrap:pretty}
+.fig{margin-top:12px;max-width:440px;background:var(--model)}
+.fig svg{width:100%;height:auto}
+.opts{display:grid;gap:8px;margin-top:14px}
+.op{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:54px;padding:8px 14px 8px 10px;border:1.5px solid var(--line);border-radius:2px;background:var(--sheet);color:var(--ink);font:500 18px/1.4 var(--body);text-align:left;cursor:pointer;transition:background-color .18s,border-color .18s}
+.op i{display:grid;place-items:center;width:36px;height:36px;border:1.6px solid var(--deep);border-radius:50%;font:600 17px/1 var(--display);font-style:normal;color:var(--deep);transition:background-color .12s,color .12s}
+.op:hover{border-color:var(--deep)}
+.op input{position:absolute;opacity:0;width:1px;height:1px}
+.op:has(input:checked) i,.op.picked i{background:var(--ink);border-color:var(--ink);color:#fff}
+.op:has(input:checked){border-color:var(--ink);background:var(--wash)}
+.op:has(:focus-visible){outline:3px solid var(--pencil);outline-offset:3px}
+.op small{font:700 16px/1 var(--display)}
+.marked .op{cursor:default;border-color:var(--line);background:var(--sheet)}
+.marked .op.yes{border-color:var(--deep);background:var(--wash)}
+.marked .op.yes i{background:var(--deep);border-color:var(--deep);color:#fff}
+.marked .op.no{border-color:var(--eraser)}
+.marked .op.no i{background:var(--eraser);border-color:var(--eraser);color:#fff}
+.op.no small{color:var(--eraser)}.op.yes small{color:var(--deep)}
+.why{padding-top:12px;max-width:40em}
+.why:empty{display:none}
+.why b{font:700 18px/1.5 var(--display)}
+
+.res{margin-top:28px;padding:18px 16px 20px;background:var(--sheet);border:1.5px solid var(--ink)}
+.res h2{font-size:22px;line-height:1.35;outline-offset:6px}
+.res h2 strong{display:block;font:800 52px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.res>p{margin-top:6px}
+.res .subs{margin:16px 0 4px;display:grid;gap:12px}
+.res .subs p{display:flex;justify-content:space-between;font:600 17px/1.4 var(--display)}
+.res .btns{margin-top:18px}
+.only{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:10px;font:600 17px/1.4 var(--display);cursor:pointer}
+.only input{width:22px;height:22px;margin:0;accent-color:var(--deep)}
+.wrong-only .q:not(.miss),.wrong-only .paper h2{display:none}
+
+dialog{width:min(440px,calc(100vw - 32px));padding:22px;border:1.5px solid var(--ink);border-radius:0;background:var(--sheet);color:var(--ink)}
+dialog::backdrop{background:rgba(13,24,40,.55)}
+dialog h2{font-size:25px}
+dialog p{margin:6px 0 18px}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){
+  :root{--gut:28px}
+  .opts{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1024px){
+  .top .wrap{min-height:72px}
+  .page{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start;padding-top:36px;padding-bottom:96px}
+  .side{display:block;position:sticky;top:24px}
+  .bar{position:static;margin:20px 0 0;padding:12px 16px 0;border:1.5px solid var(--ink)}
+  .bar b{display:block;width:100%;font-size:44px}
+  .time{margin:12px -16px 0}
+  .q{scroll-margin-top:24px}
+  .panel{margin-top:8px}
+  .paper>.q:first-child legend{padding-top:0}
+  .paper h2:first-child{margin-top:0}
+}
+@media (min-width:1024px) and (max-height:760px){.side:has(.res){position:static}}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <a class="help" href="https://wa.me/8801306770034">সাহায্য</a>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <div class="side">
+    <div class="head"><a class="help" id="back" href="class.html">ক্লাসে ফিরে যাও</a><h1 id="h1" tabindex="-1"></h1><p class="lead" id="lead"></p></div>
+    <div class="bar" id="bar" hidden>
+      <p><b id="left" role="timer" aria-label="বাকি সময়"></b><span id="cnt"></span></p>
+      <button class="btn btn-main" type="button" id="send">জমা দাও</button>
+      <div class="time" aria-hidden="true"><i id="used"></i></div>
+    </div>
+  </div>
+  <div id="col">
+    <section class="panel" id="panel" hidden></section>
+    <div class="paper" id="paper"></div>
+  </div>
+  <p class="sr" role="status" id="say"></p>
+</main>
+
+<dialog id="ask" aria-labelledby="ask-h"><h2 id="ask-h"></h2><p id="ask-p"></p>
+  <div class="btns"><button class="btn btn-main" type="button" id="yes">জমা দাও</button><button class="btn btn-line" type="button" id="no">ফিরে দেখো</button></div></dialog>
+
+<footer class="foot"><div class="wrap"><span>Aesthetic Diploma Care & IT</span><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a></div></footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  // ---- Sample questions. The first option is the right one; the order is mixed when shown.
+  // On the live site the answers stay on the server until the student has answered. ----
+  var FIG={
+    iso:'<g transform="translate(64 92) scale(.8)"><path class="c1" d="M320 262L467 177L467 107L320 192ZM320 262L207 197L207 127L320 192ZM207 127L259 97L372 162M372 162L372 102L259 37L259 97M372 102L467 47L355 -18L259 37M467 47L467 107"/><path class="c4" d="M320 262L277 287M320 262L363 287M355 -18L355 -58"/><path class="c3" d="M344 276L491 191M296 276L183 211"/></g>',
+    beam:'<path class="c1" d="M110 230H530"/><path class="c2" d="M110 230 92 262H128ZM530 230 512 262H548ZM80 262H140M500 262H560"/><path class="c3" d="M200 120V222M192 208 200 224 208 208M320 90V222M312 208 320 224 328 208M440 120V222M432 208 440 224 448 208"/><path class="c4" d="M110 300H530M110 288V312M530 288V312"/><text class="cd" x="206" y="116">P</text><text class="cd" x="326" y="86">2P</text><text class="cd" x="446" y="116">P</text><text class="ct" x="312" y="330">L</text>',
+    code:'<g class="code"><text x="48" y="92">marks = [<tspan class="o">72</tspan>, <tspan class="o">85</tspan>, <tspan class="o">64</tspan>]</text><text x="48" y="130">total = <tspan class="o">0</tspan></text><text x="48" y="168"><tspan class="k">for</tspan> m <tspan class="k">in</tspan> marks:</text><text x="96" y="206">total += m</text><text x="48" y="244"><tspan class="k">print</tspan>(total)</text><text x="48" y="306"><tspan class="o">221</tspan></text></g><path class="c4" d="M48 268H592"/>',
+    loop:'<path class="c1" d="M130 160V80H510V150M510 210V280H130V184"/><path class="c1" d="M104 160H156M116 184H144"/><path class="c2" d="M498 150h24v60h-24z"/><path class="c3" d="M200 58H280M270 51 280 58 270 65"/><text class="cd" x="232" y="48">I</text><text class="cd" x="534" y="186">R</text><text class="ct" x="70" y="178">V</text>',
+    pv:'<path class="c1" d="M110 50V300H550M103 62 110 50 117 62M538 293 550 300 538 307"/><path class="c3" d="M170 90Q230 150 370 168M370 168Q410 222 510 246M510 246Q360 236 250 200M250 200Q196 160 170 90"/><path class="c4" d="M170 90V300M510 246V300"/><text class="ct" x="84" y="66">P</text><text class="ct" x="546" y="328">V</text><text class="cd" x="160" y="80">1</text><text class="cd" x="376" y="160">2</text><text class="cd" x="518" y="244">3</text><text class="cd" x="238" y="222">4</text>'
+  };
+  // [question, options, explanation, picture]
+  var SETS={
+    'Isometric drawing':[
+      ['ছবির মতো Isometric drawing-এ তিনটি অক্ষের মধ্যে কোণ কত?',['১২০°','৯০°','৬০°','৪৫°'],'তিনটি অক্ষ সমান ভাগে থাকে। ৩৬০° ÷ ৩ = ১২০°।','iso'],
+      ['অনুভূমিক রেখার সাথে পাশের ধারগুলো কত ডিগ্রিতে আঁকা হয়?',['৩০°','১৫°','৪৫°','৬০°'],'তাই ৩০° সেট স্কয়ার দিয়েই ধারগুলো টানা যায়।'],
+      ['Isometric drawing-এ বৃত্ত দেখতে কেমন হয়?',['Ellipse','বৃত্ত','বর্গ','Parabola'],'ঢালু তলে বৃত্তকে চাপা, মানে ellipse-এর মতো দেখায়।'],
+      ['ড্রইংয়ের scale ১:৫০। ড্রইংয়ে ৪ সেমি মানে আসলে কত?',['২ মিটার','২০ মিটার','৫০ সেমি','২০ সেমি'],'৪ × ৫০ = ২০০ সেমি, মানে ২ মিটার।'],
+      ['লুকানো (hidden) ধার কোন রেখা দিয়ে দেখানো হয়?',['ছোট ছোট ভাঙা রেখা','মোটা টানা রেখা','সরু টানা রেখা','লম্বা ও ছোট মেশানো রেখা'],'লম্বা ও ছোট মেশানো রেখা center line-এর জন্য।']],
+    'Simply supported beam':[
+      ['ছবির বিমে লোডগুলো দুই পাশে সমান দূরে। প্রতিটি support-এ reaction কত?',['2P','P','3P','4P'],'মোট লোড P + 2P + P = 4P। দুই support সমান ভাগ নেয়।','beam'],
+      ['L দৈর্ঘ্যের বিমের ঠিক মাঝখানে P লোড। সর্বোচ্চ bending moment কত?',['PL/4','PL/2','PL/8','PL'],'প্রতিটি reaction P/2, আর মাঝখানের দূরত্ব L/2। গুণ করলে PL/4।'],
+      ['পুরো বিমে সমানভাবে ছড়ানো w লোড (UDL) থাকলে সর্বোচ্চ bending moment কত?',['wL²/8','wL²/2','wL²/4','wL²/12'],'এই মানটা বিমের মাঝখানে পাওয়া যায়।'],
+      ['লোড দেওয়া simply supported beam-এর দুই প্রান্তে bending moment কত?',['শূন্য','সর্বোচ্চ','PL/4','reaction-এর সমান'],'প্রান্ত ঘুরতে পারে, তাই সেখানে moment তৈরি হয় না।'],
+      ['Shear force যেখানে শূন্য হয়ে চিহ্ন বদলায়, সেখানে bending moment কেমন?',['সর্বোচ্চ','শূন্য','সর্বনিম্ন','reaction-এর সমান'],'তাই shear force diagram দেখেই সর্বোচ্চ moment-এর জায়গা বের করা যায়।']],
+    'for loop':[
+      ['ছবির কোডে লুপটা কতবার চলবে?',['৩ বার','১ বার','২ বার','২২১ বার'],'marks-এ ৩টি সংখ্যা আছে, তাই লুপ ৩ বার চলে।','code'],
+      ['range(5) কোন সংখ্যাগুলো দেয়?',['0, 1, 2, 3, 4','1, 2, 3, 4, 5','0, 1, 2, 3, 4, 5','শুধু 5'],'শুরু 0 থেকে, আর শেষ সংখ্যাটা বাদ থাকে।'],
+      ['range(2, 10, 3) কোন সংখ্যাগুলো দেয়?',['2, 5, 8','2, 5, 8, 11','3, 6, 9','2, 3, 10'],'2 থেকে শুরু, 3 করে বাড়ে, আর 10-এর আগেই থামে।'],
+      ['লুপ মাঝপথে পুরোপুরি থামাতে কোনটা লাগে?',['break','continue','pass','stop'],'continue শুধু ওই বারটা বাদ দেয়। break পুরো লুপ থামায়।'],
+      ['কোন লাইনগুলো লুপের ভেতরে, Python সেটা কীভাবে বোঝে?',['Indentation দেখে','{ } দেখে','; দেখে','end লেখা দেখে'],'সাধারণত ৪টা space দিয়ে লাইন ভেতরে সরানো হয়।']],
+    "Ohm's law":[
+      ['ছবিতে V = ১২ V আর R = ৬ Ω। I কত?',['২ A','০.৫ A','১৮ A','৭২ A'],'I = V ÷ R = ১২ ÷ ৬ = ২ A।','loop'],
+      ['Resistance-এর একক কোনটি?',['Ohm','Volt','Ampere','Watt'],'Volt হলো voltage-এর, Ampere current-এর আর Watt power-এর একক।'],
+      ['Voltage একই রেখে resistance দ্বিগুণ করলে current কী হবে?',['অর্ধেক','দ্বিগুণ','একই','চার গুণ'],'I = V ÷ R। নিচে R দ্বিগুণ হলে I অর্ধেক হয়।'],
+      ['২ Ω আর ৩ Ω series-এ থাকলে মোট resistance কত?',['৫ Ω','১ Ω','১.২ Ω','৬ Ω'],'Series-এ সরাসরি যোগ হয়। Parallel-এ থাকলে হতো ১.২ Ω।'],
+      ['Ohm\'s law ঠিক থাকতে কোনটা একই থাকতে হয়?',['তাপমাত্রা','Voltage','Current','Power'],'তাপমাত্রা বদলালে resistance-ও বদলে যায়।']],
+    'Diode circuit':[
+      ['Diode কোন দিকে current যেতে দেয়?',['Anode থেকে cathode','Cathode থেকে anode','দুই দিকেই','কোনো দিকেই না'],'তাই একে একমুখী রাস্তা বলা যায়।'],
+      ['Silicon diode চালু হতে প্রায় কত voltage লাগে?',['০.৭ V','০.৩ V','৫ V','১২ V'],'০.৩ V লাগে germanium diode-এ।'],
+      ['Forward bias-এ anode ব্যাটারির কোন প্রান্তে থাকে?',['ধনাত্মক (+)','ঋণাত্মক (−)','যেকোনোটা','কোনোটাই না'],'উল্টো লাগালে reverse bias হয়, তখন current প্রায় যায় না।'],
+      ['AC-কে DC বানানোর কাজটার নাম কী?',['Rectification','Amplification','Oscillation','Modulation'],'এই কাজে diode দিয়ে rectifier বানানো হয়।'],
+      ['Voltage একটা মানে স্থির রাখতে কোন diode ব্যবহার হয়?',['Zener diode','LED','Photodiode','Varactor diode'],'Zener diode reverse bias-এ একটা নির্দিষ্ট voltage ধরে রাখে।']],
+    'Carnot cycle':[
+      ['ছবিতে 1 থেকে 2 কোন process?',['Isothermal expansion','Adiabatic expansion','Isothermal compression','Adiabatic compression'],'তাপমাত্রা একই রেখে gas-এর আয়তন বাড়ছে।','pv'],
+      ['Carnot cycle-এ মোট কয়টি process?',['৪টি','২টি','৩টি','৬টি'],'২টি isothermal আর ২টি adiabatic।'],
+      ['গরম উৎস ৬০০ K, ঠান্ডা দিক ৩০০ K। Carnot engine-এর efficiency কত?',['৫০%','২৫%','৭৫%','১০০%'],'১ − ৩০০/৬০০ = ০.৫, মানে ৫০%।'],
+      ['এই সূত্রে তাপমাত্রা কোন এককে বসাতে হয়?',['Kelvin','Celsius','Fahrenheit','যেকোনোটা'],'Celsius থেকে Kelvin পেতে ২৭৩ যোগ করো।'],
+      ['Adiabatic process-এ কী হয়?',['তাপ ঢোকে না, বেরোয়ও না','তাপমাত্রা একই থাকে','চাপ একই থাকে','আয়তন একই থাকে'],'তাপ না ঢুকলেও কাজ হয়, তাই তাপমাত্রা বদলায়।']]
+  };
+  // Model test: one fifth of the real one (70 marks, 60 minutes), with the same share for each subject
+  var TEST={min:12,parts:[
+    ['বাংলা',[
+      ['‘বিদ্যালয়’ শব্দের সন্ধি বিচ্ছেদ কোনটি?',['বিদ্যা + আলয়','বিদ্য + আলয়','বিদ্যা + লয়','বিদ + আলয়'],'‘বিদ্যা’-র শেষের আ আর ‘আলয়’-এর শুরুর আ মিলে একটা আ হয়েছে।'],
+      ['‘সূর্য’ শব্দের সমার্থক কোনটি?',['রবি','শশী','সলিল','পবন'],'শশী মানে চাঁদ, সলিল মানে পানি আর পবন মানে বাতাস।']]],
+    ['English',[
+      ['She ___ to school every day.',['goes','go','going','gone'],'She একজন, আর কাজটা রোজ হয়। তাই go-র সাথে es বসে।'],
+      ['Choose the correct spelling.',['Necessary','Neccessary','Necesary','Neccesary'],'একটা c, দুটো s।']]],
+    ['Math',[
+      ['সমকোণী ত্রিভুজের ভূমি ৬ মিটার, লম্ব ৮ মিটার। অতিভুজ কত?',['১০ মিটার','৭ মিটার','১২ মিটার','১৪ মিটার'],'৬² + ৮² = ১০০, আর ১০০-র বর্গমূল ১০।'],
+      ['৫০০ টাকার ১৫% কত?',['৭৫ টাকা','১৫ টাকা','৫০ টাকা','৬৫ টাকা'],'৫০০ × ১৫ ÷ ১০০ = ৭৫।'],
+      ['x + 1/x = 3 হলে x² + 1/x² কত?',['7','5','9','11'],'(x + 1/x)² থেকে 2 বাদ দাও। 9 − 2 = 7।'],
+      ['বৃত্তের ব্যাসার্ধ ৭ সেমি হলে পরিধি প্রায় কত?',['৪৪ সেমি','২২ সেমি','৪৯ সেমি','১৫৪ সেমি'],'২ × ২২/৭ × ৭ = ৪৪। ১৫৪ হলো ক্ষেত্রফল, বর্গ সেমিতে।']]],
+    ['সাধারণ বিজ্ঞান',[
+      ['বলের একক কোনটি?',['নিউটন','জুল','ওয়াট','প্যাসকেল'],'জুল কাজের, ওয়াট ক্ষমতার আর প্যাসকেল চাপের একক।'],
+      ['পানির রাসায়নিক সংকেত কোনটি?',['H₂O','CO₂','O₂','NaCl'],'দুটি হাইড্রোজেন আর একটি অক্সিজেন পরমাণু।'],
+      ['কোনটি বিদ্যুৎ সুপরিবাহী?',['তামা','রাবার','কাচ','শুকনো কাঠ'],'তাই বিদ্যুতের তার তামা দিয়ে বানানো হয়।'],
+      ['সালোকসংশ্লেষণে গাছ বাতাস থেকে কোন গ্যাস নেয়?',['কার্বন ডাই-অক্সাইড','অক্সিজেন','নাইট্রোজেন','হাইড্রোজেন'],'আর বাতাসে অক্সিজেন ছাড়ে।']]],
+    ['Aptitude',[
+      ['২, ৬, ১২, ২০, ... এর পরের সংখ্যা কত?',['৩০','২৪','২৮','৩২'],'পার্থক্য ৪, ৬, ৮ করে বাড়ছে। তাই পরের পার্থক্য ১০।'],
+      ['ঠিক ৩টা বাজলে ঘড়ির দুই কাঁটার মধ্যে কোণ কত?',['৯০°','৪৫°','৬০°','১২০°'],'প্রতি ঘণ্টার ঘর ৩০°। ৩ × ৩০ = ৯০°।']]]
+  ]};
+  var LESSONS={
+    'Technical Drawing':['Plan ও Section-এর ধারণা','Isometric drawing','Dimension দেওয়ার নিয়ম','Elevation আঁকা'],
+    'Architectural Design':['Site ও Space বোঝা','Furniture layout','ছোট বাড়ির Plan','Design উপস্থাপন'],
+    'Structural Mechanics':['Load ও Support-এর ধরন','Simply supported beam','Shear force diagram','Bending moment diagram'],
+    'Surveying':['Survey-এর প্রাথমিক ধারণা','Chain survey','Levelling','Contour আঁকা'],
+    'Python Programming':['Variable ও Data type','for loop','Function','List ও Dictionary'],
+    'Digital Electronics-1':['Number system','Logic gate','Boolean algebra','Flip-flop'],
+    'Electrical Circuits':['Voltage ও Current','Ohm\'s law','Series ও Parallel circuit','Kirchhoff-এর সূত্র'],
+    'Electronic Device and Circuit':['Semiconductor','Diode','Rectifier','Transistor'],
+    'Basic Electronics':['Semiconductor','Diode circuit','Rectifier','Transistor-এর ব্যবহার'],
+    'Thermodynamics':['System ও Process','Carnot cycle','First law','Steam ও তার ব্যবহার'],
+    'Refrigeration & AC':['Refrigeration-এর ধারণা','Compression cycle','Compressor','Cooling load'],
+    'Power Plant':['Power plant-এর ধরন','Boiler','Turbine','Generator'],
+    'Automobile Engine':['Engine-এর অংশ','Four-stroke cycle','Fuel system','Cooling system'],
+    'Mathematics-3':['Function ও Limit','Differentiation','Integration','Differential equation'],
+    'Physics-2':['তাপ ও তাপমাত্রা','আলোর প্রতিফলন','চুম্বকত্ব','আধুনিক পদার্থবিজ্ঞান']
+  };
+  var COMMON=['Mathematics-3','Physics-2'];
+  var DEPTS={
+    architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
+    civil:['Civil','beam','Structural Mechanics','Surveying'],
+    computer:['Computer','code','Python Programming','Digital Electronics-1'],
+    electrical:['Electrical','circuit','Electrical Circuits','Electronic Device and Circuit'],
+    electronics:['Electronics','circuit','Basic Electronics','Digital Electronics-1'],
+    mechanical:['Mechanical','pv','Thermodynamics','Refrigeration & AC'],
+    power:['Power','pv','Thermodynamics','Power Plant'],
+    automobile:['Automobile','pv','Thermodynamics','Automobile Engine']
+  };
+
+  var MIX=[[1,0,3,2],[2,1,0,3],[0,2,1,3],[3,1,2,0],[1,2,0,3]],LET=['ক','খ','গ','ঘ'];
+  var q=new URLSearchParams(location.search),test=q.get('test')==='admission',Q=[],A=[];
+  function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function btn(c,x,f){var b=el(f instanceof Function?'button':'a','btn '+c,x);if(f instanceof Function){b.type='button';b.addEventListener('click',f)}else b.href=f;return b}
+  function get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  function put(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  // One question. In a quiz each option is a button that answers at once; in a test it can be changed until the end
+  function card(x,i){
+    var f=el('fieldset','q'),o=el('div','opts');f.id='q'+i;f.appendChild(el('legend',null,bn(i+1)+'. '+x[0]));
+    if(x[3]){var g=el('div','fig');g.innerHTML='<svg viewBox="0 0 640 360" role="img" aria-label="প্রশ্নের ছবি">'+FIG[x[3]]+'</svg>';f.appendChild(g)}
+    MIX[(i*3+1)%5].forEach(function(n,p){
+      var a=el(test?'label':'button','op');a.dataset.n=n;
+      if(test){var r=el('input');r.type='radio';r.name='q'+i;r.value=n;r.checked=A[i]===n;r.addEventListener('change',function(){A[i]=n;keep();count()});a.appendChild(r)}
+      else{a.type='button';a.addEventListener('click',function(){if(A[i]!=null)return;A[i]=n;mark(i);if(answered()===Q.length)quizEnd()})}
+      a.appendChild(el('i',null,LET[p]));a.appendChild(el('span',null,x[1][n]));o.appendChild(a)});
+    f.appendChild(o);var w=el('p','why');if(!test)w.setAttribute('role','status');f.appendChild(w);return f;
+  }
+  function mark(i){
+    var f=$('#q'+i),w=$('.why',f),ok=A[i]===0;f.classList.add('marked');f.classList.toggle('miss',!ok);
+    f.querySelectorAll('.op').forEach(function(a){var n=+a.dataset.n,r=$('input',a);if(r)r.disabled=true;else a.setAttribute('aria-disabled','true');
+      if(n===0){a.classList.add('yes');a.appendChild(el('small',null,'ঠিক'))}
+      else if(n===A[i]){a.classList.add('no');a.appendChild(el('small',null,'ভুল'))}});
+    w.append(el('b',null,ok?'ঠিক হয়েছে। ':A[i]==null?'উত্তর দাওনি। ':'হয়নি। '),Q[i][2]);
+  }
+  function answered(){return A.filter(function(x){return x!=null}).length}
+  function right(){return A.filter(function(x){return x===0}).length}
+  function result(big,line){var s=el('section','res'),h=el('h2');s.id='res';h.tabIndex=-1;h.append(el('strong',null,big),'তোমার নম্বর');s.append(h,el('p',null,line));return s}
+
+  if(test){
+    // ------------------------------------------------------------ model test
+    var KEY='adci-test-admission',end=0,tick=null,told=0,MS=TEST.min*6e4;
+    TEST.parts.forEach(function(p){p.from=Q.length;Q=Q.concat(p[1])});
+    var inClass=q.get('from')==='class';$('#back').href=inClass?'admission-class.html':'admission.html';$('#back').textContent=inClass?'ক্লাসে ফিরে যাও':'ভর্তি কোর্সে ফিরে যাও';
+    $('#h1').textContent='ভর্তি মডেল টেস্ট';document.title='ভর্তি মডেল টেস্ট | Aesthetic Diploma Care & IT';
+    $('.time').style.setProperty('--m',TEST.min);
+    var keep=function(){put(KEY,{end:end,a:A})};
+    var count=function(){$('#cnt').textContent=bn(Q.length)+'টির '+bn(answered())+'টি দিয়েছ'};
+    var paper=function(){TEST.parts.forEach(function(p){$('#paper').appendChild(el('h2',null,p[0]));p[1].forEach(function(x,j){$('#paper').appendChild(card(x,p.from+j))})})};
+    // The clock runs from a fixed end time, so closing the page doesn't stop it
+    var clock=function(){
+      var ms=Math.max(0,end-Date.now()),s=Math.ceil(ms/1000);$('#left').textContent=bn(('0'+Math.floor(s/60)).slice(-2)+':'+('0'+s%60).slice(-2));
+      $('#used').style.width=(1-ms/MS)*100+'%';$('#bar').classList.toggle('late',s<=60);
+      if(s<=60&&told<1&&s>0){told=1;$('#say').textContent='আর ১ মিনিট বাকি'}
+      if(!ms)finish(true)};
+    var run=function(){$('#panel').hidden=true;$('#bar').hidden=false;$('#lead').textContent='উত্তর জমা দেওয়ার আগ পর্যন্ত বদলানো যাবে।';paper();count();tick=setInterval(clock,500);clock()};
+    var finish=function(late){
+      clearInterval(tick);if($('#ask').open)$('#ask').close();put(KEY,{a:A,done:true,late:late});$('#bar').hidden=true;
+      $('#lead').textContent=late?'সময় শেষ, তাই উত্তরগুলো নিজে থেকেই জমা হয়ে গেছে।':'উত্তর জমা হয়েছে।';
+      Q.forEach(function(x,i){mark(i)});
+      var got=TEST.parts.map(function(p){return p[1].filter(function(x,j){return A[p.from+j]===0}).length}),low=-1,gap=0;
+      TEST.parts.forEach(function(p,i){var g=p[1].length-got[i];if(g>gap){gap=g;low=i}});
+      var s=result(bn(right()+'/'+Q.length),low<0?'সব ঠিক! দারুণ প্রস্তুতি।':'সবচেয়ে বেশি নম্বর গেছে '+TEST.parts[low][0]+' অংশে। আগে ওখানে সময় দাও।'),d=el('div','subs');
+      TEST.parts.forEach(function(p,i){var r=el('div'),t=el('p',null,p[0]),w=got[i]/p[1].length*100+'%';t.appendChild(el('span',null,bn(got[i]+'/'+p[1].length)));r.appendChild(t);
+        r.insertAdjacentHTML('beforeend','<div class="rule" aria-hidden="true"><i style="width:'+w+'"></i><s></s><s style="left:'+w+'"></s><s></s></div>');d.appendChild(r)});
+      s.appendChild(d);
+      if(low>-1){var lab=el('label','only','শুধু ভুলগুলো দেখাও'),c=el('input');c.type='checkbox';lab.prepend(c);c.addEventListener('change',function(){$('#col').classList.toggle('wrong-only',c.checked);$('#main').classList.toggle('wrong-only',c.checked)});s.appendChild(lab)}
+      var b=el('div','btns');b.append(inClass?btn('btn-main','ক্লাসে ফিরে যাও','admission-class.html'):btn('btn-main','ভর্তি কোর্স দেখো','admission.html'),btn('btn-line','আবার দাও',function(){put(KEY,null);location.reload()}));s.appendChild(b);
+      $('#bar').after(s);scrollTo(0,0);$('h2',s).focus({preventScroll:true})};
+    var old=get(KEY);
+    if(old&&old.a){A=old.a;if(old.done){paper();finish(old.late)}else{end=old.end;run()}}
+    else{
+      $('#lead').textContent='আসল মডেল টেস্টের ছোট নমুনা';
+      var pn=$('#panel');pn.hidden=false;
+      pn.innerHTML='<dl><div><dt>প্রশ্ন</dt><dd>'+bn(Q.length)+'টি, প্রতিটিতে ১ নম্বর</dd></div><div><dt>সময়</dt><dd>'+bn(TEST.min)+' মিনিট। শুরু করলে পাতা বন্ধ করলেও সময় চলতে থাকবে।</dd></div><div><dt>ভুল উত্তর</dt><dd>এই টেস্টে নম্বর কাটা যায় না। আসল পরীক্ষায় কাটা হয় কি না, নীতিমালায় লেখা নেই।</dd></div><div><dt>ফলাফল</dt><dd>জমা দিলেই নম্বর আর প্রতিটি উত্তরের ব্যাখ্যা</dd></div></dl>';
+      pn.appendChild(btn('btn-main','পরীক্ষা শুরু করো',function(){end=Date.now()+(+q.get('left')*1000||MS);A=Q.map(function(){return null});keep();run();scrollTo(0,0);$('#h1').focus({preventScroll:true})})); // &left=70 starts with 70 seconds
+    }
+    $('#send').addEventListener('click',function(){var z=Q.length-answered();
+      $('#ask-h').textContent=z?bn(z)+'টি প্রশ্নের উত্তর দাওনি':'সব উত্তর দিয়েছ';$('#ask-p').textContent='জমা দিলে আর বদলানো যাবে না।';
+      $('#yes').className='btn '+(z?'btn-line':'btn-main');$('#no').className='btn '+(z?'btn-main':'btn-line');$('#ask').showModal();$(z?'#no':'#yes').focus()});
+    $('#yes').addEventListener('click',function(){finish(false)});
+    $('#no').addEventListener('click',function(){$('#ask').close();var i=A.indexOf(null),r=i>-1&&$('#q'+i);if(r){r.scrollIntoView({block:'start'});$('input',r).focus({preventScroll:true})}});
+  }else{
+    // ------------------------------------------------------------ class quiz
+    var id=ADCI.dept||'architecture',n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
+    var all=DEPTS[id].slice(2).concat(COMMON),m=/^(\d)-(\d)$/.exec(q.get('lesson')||'')||[0,0,1],s=+m[1]<all.length?+m[1]:0,j=+m[2]<4?+m[2]:1;
+    var k=parseInt(q.get('subject'),10),base='?dept='+id+'&sem='+n+(k>=0&&k<all.length?'&subject='+k:'')+'&lesson=',name=LESSONS[all[s]][j],home='class.html'+base+s+'-'+j;
+    $('#back').href=home;$('.brand').href='homepage.html?dept='+id;
+    $('#h1').textContent=name;document.title='কুইজ: '+name+' | Aesthetic Diploma Care & IT';
+    Q=SETS[name]||[];
+    if(!Q.length){
+      // Teachers will add quizzes over time, so some lessons won't have one yet
+      $('#lead').textContent=all[s];var e=$('#panel');e.hidden=false;
+      e.append(el('p',null,'এই ক্লাসের কুইজ এখনো তৈরি হয়নি। তৈরি হলে এখানেই পাবে।'));var bb=el('div','btns');bb.style.marginTop='18px';bb.append(btn('btn-main','ক্লাসে ফিরে যাও',home));e.append(bb);
+    }else{
+      $('#lead').textContent=all[s]+'। '+bn(Q.length)+'টি প্রশ্ন, উত্তর দিলেই ফলাফল।';
+      var draw=function(){A=Q.map(function(){return null});$('#paper').textContent='';Q.forEach(function(x,i){$('#paper').appendChild(card(x,i))})};
+      var quizEnd=function(){
+        var r=right(),z=Q.length;put('adci-quiz-'+id+'-'+n+'-'+s+'-'+j,r);
+        var x=result(bn(r+'/'+z),r===z?'সব ঠিক! এই ক্লাস ভালোভাবে বুঝেছ।':r*2>z?'ভালো হয়েছে। ভুল উত্তরের ব্যাখ্যাটা আরেকবার পড়ে নাও।':'ক্লাসটা আরেকবার দেখে নাও, তারপর আবার চেষ্টা করো।'),b=el('div','btns');
+        b.append(btn('btn-main',r*2>z?'ক্লাসে ফিরে যাও':'ক্লাসটা আবার দেখো',home),btn('btn-line','আবার দাও',function(){x.remove();draw();scrollTo(0,0);$('#h1').focus({preventScroll:true})}));
+        x.appendChild(b);$('#paper').after(x);$('#say').textContent='কুইজ শেষ। '+bn(z)+'টির মধ্যে '+bn(r)+'টি ঠিক।'};
+      draw();
+    }
+  }
+})();
+</script>
+</body>
+</html>

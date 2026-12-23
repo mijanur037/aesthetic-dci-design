@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="plan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="সরকারি পলিটেকনিক ভর্তি পরীক্ষার কোর্স: রেকর্ডেড ও লাইভ ক্লাস, ৭০ নম্বরের মডেল টেস্ট, পছন্দক্রম আর আবেদনে সাহায্য।">
+<title>পলিটেকনিক ভর্তি কোর্স | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+.menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:none;border:1.5px solid var(--deep);border-radius:2px;
+  font:600 16px/1 var(--display);color:var(--deep);cursor:pointer}
+.nav{display:none}
+.nav.open{display:block;position:absolute;inset:100% 0 auto 0;background:var(--sheet);border-bottom:1.5px solid var(--ink);padding:8px var(--gut) 16px}
+.nav a{display:flex;align-items:center;min-height:48px;font:500 18px/1.3 var(--display);text-decoration:none;border-bottom:1px solid var(--line)}
+.nav a:hover{color:var(--eraser)}
+.nav .btn{margin-top:14px;border-bottom:0}
+.nav .btn:hover{color:var(--ink)}
+/* ---------- Shared pieces ---------- */
+.sec{padding:64px 0}
+.steps{margin-top:28px;border-left:1.6px solid var(--eraser);margin-left:8px}
+.steps li{position:relative;padding:0 0 28px 28px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-9px;top:14px;width:16px;height:1.8px;background:var(--eraser);transform:rotate(-45deg)}
+.steps em{display:block;font:600 15px/1.5 var(--display);color:var(--eraser);font-style:normal}
+.steps h3{font-size:22px}
+.steps p{color:var(--graphite);max-width:34em}
+.folds{border-top:1.5px solid var(--ink)}
+.folds details{border-bottom:1.5px solid var(--ink)}
+.folds summary{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;cursor:pointer;list-style:none;font:600 20px/1.4 var(--display)}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::after{content:"";flex:none;width:12px;height:12px;margin:0 6px 5px auto;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .18s}
+.folds details[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+.folds summary:hover{color:var(--deep)}
+.folds .in{padding:0 0 18px}
+.folds p.in{max-width:40em}
+.hint{margin-top:10px;font-size:15px;color:var(--graphite)}
+.dock{position:fixed;inset:auto 0 0 0;z-index:19;display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom));
+  background:var(--sheet);border-top:1.5px solid var(--ink);transition:transform .22s}
+.dock.away{transform:translateY(110%);visibility:hidden}
+.dock .btn{min-height:48px;padding:6px 18px}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.foot-grid>div{grid-column:1/-1}
+.foot-go{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+
+/* ---------- Admission course ---------- */
+body{padding-bottom:80px}
+.nav [aria-current]{color:var(--deep);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:7px}
+section{padding-top:64px;scroll-margin-top:8px}
+section>h2,.split h2{font-size:clamp(27px,3.4vw,40px)}
+main{padding-bottom:72px}
+.hero{display:grid;gap:28px;padding-top:28px}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;line-height:1.16}
+.enrol{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px}
+.enrol strong{font:800 34px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.enrol p{flex-basis:100%;font-size:16px;color:var(--graphite)}
+
+/* the 100 marks to scale; each exam subject opens a question */
+.ruler{display:flex;flex-direction:column;height:560px;background:var(--sheet);border:1.5px solid var(--ink);position:relative;padding-left:34px}
+.ruler::before{content:"";position:absolute;left:0;top:0;bottom:0;width:34px;border-right:1.5px solid var(--ink);
+  background:
+   repeating-linear-gradient(to bottom,var(--ink) 0 1.5px,transparent 1.5px 10%) right/24px 100% no-repeat,
+   repeating-linear-gradient(to bottom,var(--deep) 0 1px,transparent 1px 2%) right/12px 100% no-repeat,var(--wash)}
+.seg{flex:0 0 calc(var(--n)*1%);min-height:0;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid var(--line);font:600 17px/1.2 var(--display)}
+.seg:last-child{border:0}
+.seg b{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.seg.gpa{background:var(--tint);background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.seg.math{background:#FDE7C1}
+.ruler{height:480px}
+.seg small{display:block;font:400 15px/1.4 var(--body)}
+label.seg{cursor:pointer;transition:background-color .18s}
+label.seg:hover{background:var(--film)}
+label.seg:has(input:checked){background:#FDE7C1}
+label.seg:has(:focus-visible){outline:3px solid var(--pencil);outline-offset:-3px}
+.seg input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--deep);cursor:pointer}
+.seg input:focus-visible{outline:0}
+
+.try{border-top:1.5px solid var(--ink);padding-top:16px;scroll-margin:84px 0}
+.try>p:first-child{font:600 17px/1.5 var(--display);color:var(--deep)}
+.try h2{font-size:clamp(22px,2.2vw,27px);margin:2px 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:8px 14px;border:1.5px solid var(--deep);border-radius:2px;background:var(--sheet);color:var(--ink);font:600 18px/1.35 var(--display);text-align:left;cursor:pointer;transition:background-color .18s}
+.opts button:hover:enabled{background:var(--wash)}
+.opts button:disabled{cursor:default;border-color:var(--line);color:var(--graphite)}
+.opts .yes:disabled{background:var(--wash);border-color:var(--deep);color:var(--ink)}
+.opts .no:disabled{border-color:var(--eraser);color:var(--eraser)}
+.opts small{font:600 15px/1 var(--display)}
+.said{min-height:92px;padding-top:12px}
+.said b{font:700 18px/1.5 var(--display)}
+.said button[hidden]{display:none}
+.said button{min-height:44px;padding:0;border:0;background:none;color:var(--deep);font:600 18px/1.3 var(--display);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px;cursor:pointer}
+
+.gets{border-top:1.5px solid var(--ink);margin-top:20px}
+.gets div{padding:14px 0;border-bottom:1px solid var(--line)}
+.gets dt{font:700 21px/1.4 var(--display)}
+.gets dd{color:var(--graphite)}
+.try-link{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.split .btn{display:none}
+.folds{margin-top:20px}
+.dock b{font:800 24px/1.1 var(--display);align-self:center}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){
+  :root{--gut:28px}
+  .gets div{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:baseline}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+  .foot-grid>div{grid-column:auto}
+}
+@media (min-width:1024px){
+  body{padding-bottom:0}
+  html{scroll-padding-top:72px}
+  .menu-btn,.dock{display:none}
+  .top .wrap{min-height:72px}
+  .nav,.nav.open{display:flex;position:static;align-items:center;gap:26px;padding:0;border:0}
+  .nav a{border:0;font-size:17px;min-height:44px}
+  .nav .btn{margin:0;min-height:44px;padding:6px 18px}
+  .hero{grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:auto 1fr;gap:36px 64px;padding-top:52px}
+  .hero .scale{grid-column:2;grid-row:1/3}
+  .ruler{height:560px}
+  section{padding-top:88px}
+  .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+  .split .btn{display:inline-flex;margin-top:20px}
+  .split .gets,.split .steps,.split .folds{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">মেনু</button>
+    <nav class="nav" id="nav" aria-label="প্রধান মেনু">
+      <a href="homepage.html#finder">সেমিস্টার কোর্স</a>
+      <a href="autocad.html">AutoCAD & Design</a>
+      <a href="admission.html" aria-current="page">ভর্তি কোর্স</a>
+      <a href="people.html">শিক্ষক ও ফলাফল</a>
+      <a href="login.html">লগইন</a>
+      <a class="btn btn-main" href="homepage.html#free">ফ্রি ক্লাস দেখো</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-label="পলিটেকনিক ভর্তি কোর্স">
+    <div><h1>পলিটেকনিক ভর্তি কোর্স</h1>
+      <p class="lead">সরকারি পলিটেকনিকে ভর্তির ১০০ নম্বরের ৩০ আসে SSC-র GPA থেকে। বাকি ৭০ নম্বরের প্রস্তুতি এই কোর্সে।</p>
+      <div class="enrol" id="enrol"><strong>৳২,৯৯৯</strong><a class="btn btn-main" href="checkout.html?course=admission">ভর্তি হও</a>
+        <p>২০২৭ সালের ভর্তি শেষ হওয়া পর্যন্ত দেখতে পারবে</p></div></div>
+    <div class="scale">
+      <div class="ruler" role="radiogroup" aria-label="বিষয় বেছে প্রশ্ন দেখো">
+        <div class="seg gpa" style="--n:30"><span>SSC-র GPA<small>চতুর্থ বিষয় বাদে</small></span> <b>৩০</b></div>
+        <label class="seg" style="--n:20"><input type="radio" name="sub" value="0" checked>Math <b>২০</b></label>
+        <label class="seg" style="--n:20"><input type="radio" name="sub" value="1">সাধারণ বিজ্ঞান <b>২০</b></label>
+        <label class="seg" style="--n:10"><input type="radio" name="sub" value="2">বাংলা <b>১০</b></label>
+        <label class="seg" style="--n:10"><input type="radio" name="sub" value="3">English <b>১০</b></label>
+        <label class="seg" style="--n:10"><input type="radio" name="sub" value="4">Aptitude <b>১০</b></label>
+      </div>
+      <p class="hint">নম্বর বণ্টন <a href="https://bteb.gov.bd/pages/static-pages/6a91b5b9cb81efaf5dd0b863">BTEB-এর ভর্তি নীতিমালা-২০২৬</a> থেকে</p>
+    </div>
+    <div class="try" id="try">
+      <p id="q-sub"></p>
+      <h2 id="q-text"></h2>
+      <div class="opts" id="opts" role="group" aria-labelledby="q-text"></div>
+      <div class="said"><p id="said" role="status"></p><button type="button" id="next" hidden></button></div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div><h2>কোর্সে যা থাকছে</h2><a class="btn btn-main" href="checkout.html?course=admission">৳২,৯৯৯ দিয়ে ভর্তি হও</a></div>
+    <dl class="gets">
+      <div><dt>রেকর্ডেড ক্লাস</dt><dd>পাঁচটি বিষয়ই, SSC-র সিলেবাস ধরে</dd></div>
+      <div><dt>লাইভ ক্লাস</dt><dd>প্রতি সপ্তাহে Zoom-এ, প্রশ্ন করার সময়সহ</dd></div>
+      <div><dt>মডেল টেস্ট</dt><dd>৭০ নম্বর, ১ ঘণ্টা। শেষ করলেই ফলাফল<br><a class="try-link" href="quiz.html?test=admission">ছোট একটা নমুনা দিয়ে দেখো</a></dd></div>
+      <div><dt>পছন্দক্রম</dt><dd>কোন ইনস্টিটিউট ও ডিপার্টমেন্ট আগে দেবে, শিক্ষকের পরামর্শ নিয়ে ঠিক করো</dd></div>
+      <div><dt>আবেদনে সাহায্য</dt><dd>ফরম পূরণ থেকে ভর্তি নিশ্চায়ন পর্যন্ত, WhatsApp-এ</dd></div>
+    </dl>
+  </section>
+
+  <section class="split" id="dates">
+    <div><h2>গতবার আবেদন শেষের ৬ দিন পরেই ছিল পরীক্ষা</h2>
+      <p class="lead">তাই প্রস্তুতি আগেই শুরু করো। তারিখগুলো ২০২৬ সালের। BTEB নতুন তারিখ দিলে এখানে জানাব।</p></div>
+    <ol class="steps">
+      <li><em>২৯ আগস্ট থেকে ২০ সেপ্টেম্বর</em><h3>অনলাইনে আবেদন</h3><p>সর্বোচ্চ ১০টি পছন্দ দেওয়া যেত। আবেদন ফি ৳২২০, পরীক্ষার ফি ৳৩০০।</p></li>
+      <li><em>২১ থেকে ২৫ সেপ্টেম্বর</em><h3>প্রবেশপত্র ডাউনলোড</h3></li>
+      <li><em>২৬ সেপ্টেম্বর, সকাল ১০টা থেকে ১১টা</em><h3>ভর্তি পরীক্ষা</h3></li>
+      <li><em>২৯ সেপ্টেম্বর থেকে</em><h3>ফলাফল ও নিশ্চায়ন</h3><p>সুযোগ পেয়ে সময়মতো নিশ্চায়ন না করলে আবেদন বাতিল হয়ে যায়।</p></li>
+      <li><em>১০ থেকে ১১ অক্টোবর</em><h3>ইনস্টিটিউটে গিয়ে ভর্তি</h3><p>SSC-র মূল নম্বরপত্র সাথে নিতে হয়।</p></li>
+    </ol>
+  </section>
+
+  <section class="split" id="faq">
+    <h2>জেনে নাও</h2>
+    <div class="folds">
+      <details><summary>কারা ভর্তি পরীক্ষা দিতে পারবে?</summary><p class="in">২০২৬ সালে সরকারি পলিটেকনিকের জন্য লাগত SSC-তে অন্তত GPA ৩.০০, আর সাধারণ বা উচ্চতর গণিতে GP ২.০০। SSC পাসের সাল হতে হতো ২০২৩ থেকে ২০২৬। নতুন বছরের নিয়ম BTEB-এর বিজ্ঞপ্তিতে মিলিয়ে নিও।</p></details>
+      <details><summary>বেসরকারি পলিটেকনিকেও কি পরীক্ষা লাগে?</summary><p class="in">না। ২০২৬ সালের নিয়মে বেসরকারি পলিটেকনিকে GPA দেখে ভর্তি নেওয়া হয়, অন্তত ২.০০ লাগে। শুধু বেসরকারিতে পড়তে চাইলে পরীক্ষার প্রস্তুতি লাগবে না।</p></details>
+      <details><summary>SSC-র ফল বের হওয়ার আগেই শুরু করা যাবে?</summary><p class="in">হ্যাঁ। ভর্তি পরীক্ষা হয় SSC-র সিলেবাস থেকেই, তাই ফলের জন্য বসে থাকার দরকার নেই।</p></details>
+      <details><summary>টাকা ফেরত পাওয়া যায়?</summary><p class="in">ভর্তির ৭ দিনের মধ্যে WhatsApp-এ জানাও। কোর্সের ২০%-এর কম দেখে থাকলে পুরো টাকা ফেরত পাবে।</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
+    <ul><li><a href="homepage.html#finder">সেমিস্টার কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
+    <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
+  </div>
+</footer>
+
+<div class="dock away" id="dock"><b>৳২,৯৯৯</b><a class="btn btn-main" href="checkout.html?course=admission">ভর্তি হও</a></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  // One question per subject. The first option is the right one; the order is mixed when shown.
+  var Q=[
+    ['Math','একটি সমকোণী ত্রিভুজের ভূমি ৩ মিটার, লম্ব ৪ মিটার। অতিভুজ কত?',['৫ মিটার','৬ মিটার','৭ মিটার','১২ মিটার'],'৩² + ৪² = ২৫, আর ২৫-এর বর্গমূল ৫।'],
+    ['সাধারণ বিজ্ঞান','বলের একক কোনটি?',['নিউটন','জুল','ওয়াট','প্যাসকেল'],'জুল কাজের, ওয়াট ক্ষমতার আর প্যাসকেল চাপের একক।'],
+    ['বাংলা','‘বিদ্যালয়’ শব্দের সন্ধি বিচ্ছেদ কোনটি?',['বিদ্যা + আলয়','বিদ্য + আলয়','বিদ্যা + লয়','বিদ + আলয়'],'‘বিদ্যা’-র শেষের আ আর ‘আলয়’-এর শুরুর আ মিলে একটা আ হয়েছে।'],
+    ['English','She ___ to school every day.',['goes','go','going','gone'],'She একজন, আর কাজটা রোজ হয়। তাই go-র সাথে es বসে।'],
+    ['Aptitude','২, ৬, ১২, ২০, ... এর পরের সংখ্যা কত?',['৩০','২৪','২৮','৩২'],'পার্থক্য ৪, ৬, ৮ করে বাড়ছে। তাই পরের পার্থক্য ১০।']
+  ],MIX=[[1,0,3,2],[1,2,0,3],[1,3,0,2],[1,0,2,3],[1,2,3,0]],radios=document.querySelectorAll('input[name=sub]'),now=0;
+  function show(n){
+    now=n;var q=Q[n],box=$('#opts');radios[n].checked=true;
+    $('#q-sub').textContent=q[0]+' থেকে একটা প্রশ্ন';$('#q-text').textContent=q[1];$('#said').textContent='';$('#next').hidden=true;box.textContent='';
+    MIX[n].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=q[2][o];b.dataset.o=o;box.appendChild(b)});
+  }
+  function mark(b,cls,word){b.classList.add(cls);var s=document.createElement('small');s.textContent=word;b.appendChild(s)}
+  $('#opts').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.disabled)return;
+    var ok=b.dataset.o==='0',right=$('#opts [data-o="0"]'),said=$('#said'),t=document.createElement('b');
+    document.querySelectorAll('#opts button').forEach(function(x){x.disabled=true});
+    mark(right,'yes','ঠিক');if(!ok)mark(b,'no','ভুল');
+    t.textContent=ok?'ঠিক হয়েছে। ':'হয়নি। ';said.textContent='';said.append(t,Q[now][3]);
+    var n=$('#next');n.textContent='পরের প্রশ্ন: '+Q[(now+1)%Q.length][0];n.hidden=false;n.focus({preventScroll:true});
+  });
+  $('#next').addEventListener('click',function(){show((now+1)%Q.length);$('#opts button').focus({preventScroll:true})});
+  radios.forEach(function(r){r.addEventListener('change',function(){show(+r.value);$('#try').scrollIntoView({block:'nearest'})})});
+  show(0);
+
+  // Phone: price and button stay in view once the ones at the top are gone
+  new IntersectionObserver(function(e){$('#dock').classList.toggle('away',e[0].isIntersecting)}).observe($('#enrol .btn'));
+
+  var mb=$('.menu-btn'),nav=$('#nav');
+  function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'বন্ধ':'মেনু'}
+  mb.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}});
+})();
+</script>
+</body>
+</html>

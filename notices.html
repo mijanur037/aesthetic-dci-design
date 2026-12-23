@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="plan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="লাইভ ক্লাস, পরীক্ষা ও ছুটির নোটিশ।">
+<title>নোটিশ | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+.menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:none;border:1.5px solid var(--deep);border-radius:2px;
+  font:600 16px/1 var(--display);color:var(--deep);cursor:pointer}
+.nav{display:none}
+.nav.open{display:block;position:absolute;inset:100% 0 auto 0;background:var(--sheet);border-bottom:1.5px solid var(--ink);padding:8px var(--gut) 16px}
+.nav a{display:flex;align-items:center;min-height:48px;font:500 18px/1.3 var(--display);text-decoration:none;border-bottom:1px solid var(--line)}
+.nav a:hover{color:var(--eraser)}
+.nav .btn{margin-top:14px;border-bottom:0}
+.nav .btn:hover{color:var(--ink)}
+/* ---------- Shared pieces ---------- */
+.sec{padding:64px 0}
+.steps{margin-top:28px;border-left:1.6px solid var(--eraser);margin-left:8px}
+.steps li{position:relative;padding:0 0 28px 28px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-9px;top:14px;width:16px;height:1.8px;background:var(--eraser);transform:rotate(-45deg)}
+.steps em{display:block;font:600 15px/1.5 var(--display);color:var(--eraser);font-style:normal}
+.steps h3{font-size:22px}
+.steps p{color:var(--graphite);max-width:34em}
+.folds{border-top:1.5px solid var(--ink)}
+.folds details{border-bottom:1.5px solid var(--ink)}
+.folds summary{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;cursor:pointer;list-style:none;font:600 20px/1.4 var(--display)}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::after{content:"";flex:none;width:12px;height:12px;margin:0 6px 5px auto;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .18s}
+.folds details[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+.folds summary:hover{color:var(--deep)}
+.folds .in{padding:0 0 18px}
+.folds p.in{max-width:40em}
+.hint{margin-top:10px;font-size:15px;color:var(--graphite)}
+.dock{position:fixed;inset:auto 0 0 0;z-index:19;display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom));
+  background:var(--sheet);border-top:1.5px solid var(--ink);transition:transform .22s}
+.dock.away{transform:translateY(110%);visibility:hidden}
+.dock .btn{min-height:48px;padding:6px 18px}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.foot-grid>div{grid-column:1/-1}
+.foot-go{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+
+/* ---------- Information pages: one column of facts next to its heading ---------- */
+body{padding-bottom:0}
+.nav [aria-current]{color:var(--deep);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:7px}
+main{padding-top:28px;padding-bottom:72px}
+h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;line-height:1.16}
+section{padding-top:52px;scroll-margin-top:8px}
+.split h2{font-size:clamp(27px,3.4vw,40px)}
+.split>*{min-width:0}
+.do{display:inline-flex;align-items:center;min-height:44px;font:600 18px/1.3 var(--display);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.do:hover{color:var(--deep)}
+.rows{border-top:1.5px solid var(--ink);margin-top:20px}
+.rows>*{padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b,.rows dt{display:block;font:700 20px/1.4 var(--display)}
+.rows p,.rows dd{color:var(--graphite);max-width:40em}
+.rows time{display:block;font:600 16px/1.5 var(--display);color:var(--eraser)}
+.void{margin:0}
+section{padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){
+  :root{--gut:28px}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+  .foot-grid>div{grid-column:auto}
+  .rows>:is(div,li){display:grid;grid-template-columns:200px 1fr;gap:4px 20px;align-items:baseline}
+  section{padding-top:28px}
+}
+@media (min-width:1024px){
+  html{scroll-padding-top:72px}
+  .menu-btn{display:none}
+  .top .wrap{min-height:72px}
+  .nav,.nav.open{display:flex;position:static;align-items:center;gap:26px;padding:0;border:0}
+  .nav a{border:0;font-size:17px;min-height:44px}
+  .nav .btn{margin:0;min-height:44px;padding:6px 18px}
+  main{padding-top:52px}
+  section{padding-top:72px}
+  .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+  .split .rows{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">মেনু</button>
+    <nav class="nav" id="nav" aria-label="প্রধান মেনু">
+      <a href="homepage.html#finder">সেমিস্টার কোর্স</a>
+      <a href="autocad.html">AutoCAD & Design</a>
+      <a href="admission.html">ভর্তি কোর্স</a>
+      <a href="people.html">শিক্ষক ও ফলাফল</a>
+      <a href="login.html">লগইন</a>
+      <a class="btn btn-main" href="homepage.html#free">ফ্রি ক্লাস দেখো</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>নোটিশ</h1>
+  <p class="lead">ক্লাস, পরীক্ষা আর ছুটির খবর। নতুনটা সবার আগে।</p>
+  <section>
+    <ul class="rows">
+      <li><time datetime="2026-12-24">২৪ ডিসেম্বর ২০২৬</time><div><b>শনিবারের লাইভ ক্লাস রাত ৮টায়</b><p>শুরুর ১০ মিনিট আগে ক্লাস পাতায় জয়েন বাটন আসবে।</p></div></li>
+      <li><time datetime="2026-12-20">২০ ডিসেম্বর ২০২৬</time><div><b>Civil ৫ম সেমিস্টারের সাজেশন এসেছে</b><p>ক্লাস পাতার “সাজেশন” থেকে খোলো।</p></div></li>
+      <li><time datetime="2026-12-15">১৫ ডিসেম্বর ২০২৬</time><div><b>১৬ ডিসেম্বর সেন্টার বন্ধ</b><p>অনলাইন ক্লাস আর নোট আগের মতোই চলবে।</p></div></li>
+      <li><time datetime="2026-12-10">১০ ডিসেম্বর ২০২৬</time><div><b>ভর্তি পরীক্ষার তারিখ</b><p>BTEB তারিখ দিলে এখানে জানাব।</p></div></li>
+    </ul>
+    <p class="hint">নোটিশগুলো নমুনা।</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
+    <ul><li><a href="homepage.html#finder">সেমিস্টার কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
+    <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var mb=document.querySelector('.menu-btn'),nav=document.querySelector('#nav');
+  function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'বন্ধ':'মেনু'}
+  mb.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}});
+})();
+</script>
+</body>
+</html>

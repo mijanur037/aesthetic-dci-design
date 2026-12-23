@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="plan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="মোবাইল নম্বর আর পাসওয়ার্ড দিয়ে তোমার ক্লাসে ঢোকো।">
+<title>লগইন | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Chosen department: ?dept=computer in the link wins, then the last visit, then Architecture */
+(function(){
+  var t={architecture:'plan',civil:'frame',computer:'board',electronics:'loop',electrical:'wiring',mechanical:'gears',power:'pistons',automobile:'wheels'},d=null;
+  try{d=localStorage.getItem('adci-dept')}catch(e){}
+  d=new URLSearchParams(location.search).get('dept')||d;
+  if(t[d])try{localStorage.setItem('adci-dept',d)}catch(e){} // a link's department is remembered too
+  window.ADCI={themeOf:t,dept:t[d]?d:null};
+  document.documentElement.dataset.theme=t[d]||'plan';
+})();
+</script>
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+/* ---------- Shared pieces ---------- */
+.field label{display:block;font:600 16px/1.5 var(--display);margin-bottom:4px}
+.field input,.field select{width:100%;min-height:50px;padding:8px 12px;border:1.5px solid var(--deep);border-radius:2px;background:#fff;color:var(--ink);font:500 17px/1.4 var(--body)}
+.field input[aria-invalid=true]{border-color:var(--eraser)}
+.err{color:var(--eraser);font-size:15px;min-height:0}
+.err:empty{display:none}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;gap:28px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+.foot{padding:20px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+
+/* ---------- Login: the form is a room, and the way in is its door ---------- */
+body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+[hidden]{display:none!important}
+.help{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-underline-offset:5px}
+.page{flex:1;width:100%;max-width:520px;margin-inline:auto;padding:28px var(--gut) 64px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:12px;align-items:end;padding-right:24px}
+.head>div{padding-bottom:14px}
+.head h1{font-size:clamp(28px,8vw,40px);font-weight:800;line-height:1.2;outline-offset:6px}
+.head p{margin-top:4px;color:var(--graphite);line-height:1.55}
+.head p:empty{display:none}
+.door{position:relative;z-index:1;width:92px;height:106px;margin-bottom:-16px}
+.door .leaf{fill:var(--pencil);stroke:var(--ink);stroke-width:1.5;transform-box:view-box;transform-origin:2px 90px;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
+.open .leaf{transform:rotate(-90deg)}
+.room{border:1.5px solid var(--ink);padding:13px;background-color:var(--tint);background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.room form{border:1.5px solid var(--ink);background:var(--sheet);padding:22px clamp(14px,5vw,26px) 18px;display:grid;gap:16px}
+.room .btn{width:100%;min-height:56px;font-size:20px}
+.room .btn[disabled]{cursor:progress;background:var(--wash);color:var(--ink)}
+.err{font-weight:500;line-height:1.5}
+.tip{font-size:16px;line-height:1.5;color:var(--graphite)}
+.pw{position:relative}
+.pw input{padding-right:84px}
+.pw button{position:absolute;right:0;top:0;min-width:76px;height:50px;border:0;background:none;color:var(--deep);font:600 16px/1 var(--display);cursor:pointer}
+#code{font:700 24px/1.2 var(--display);letter-spacing:.3em}
+.text{justify-self:start;text-align:left;min-height:44px;padding:0;display:inline-flex;align-items:center;border:0;background:none;color:var(--deep);font:600 17px/1.3 var(--display);text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.text[disabled]{color:var(--graphite);text-decoration:none;cursor:default}
+.pick2 label{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:center;min-height:64px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pick2 label:first-of-type{border-top:1px solid var(--line)}
+.pick2 input{width:22px;height:22px;margin:0;accent-color:var(--deep);cursor:pointer}
+.pick2 b{display:block;font:600 18px/1.4 var(--display)}
+.pick2 small{display:block;font-size:16px;line-height:1.45;color:var(--graphite)}
+.new{margin-top:18px;text-align:center;font-size:17px}
+.new a{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-underline-offset:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (min-width:700px){:root{--gut:28px}.page{padding-top:52px}}
+@media (min-width:1024px){.top .wrap{min-height:72px}}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#h1">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <a class="help" href="https://wa.me/8801306770034">সাহায্য</a>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="head">
+    <div><h1 id="h1" tabindex="-1">লগইন করো</h1><p id="lead"></p></div>
+    <!-- a door as drawn on a floor plan; it opens when the student gets in -->
+    <svg class="door" id="door" viewBox="0 0 92 106" aria-hidden="true"><path d="M2 89H90V107H2Z" fill="var(--film)"/><path d="M2 90V106M90 90V106" stroke="var(--ink)" stroke-width="1.5"/><path d="M90 90A88 88 0 0 0 2 2" fill="none" stroke="var(--deep)" stroke-width="1.3" stroke-dasharray="5 4"/><rect class="leaf" x="2" y="87" width="88" height="6"/></svg>
+  </div>
+  <div class="room">
+    <form id="v-login" novalidate>
+      <div class="field"><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" inputmode="numeric" autocomplete="username" placeholder="01XXXXXXXXX" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+      <div class="field"><label for="pass">পাসওয়ার্ড</label><div class="pw"><input id="pass" type="password" autocomplete="current-password" aria-describedby="e-pass"><button type="button" data-show="pass" aria-pressed="false" aria-label="পাসওয়ার্ড দেখাও">দেখাও</button></div><p class="err" id="e-pass"></p></div>
+      <p class="err" id="e-login" role="alert"></p>
+      <button class="btn btn-main" type="submit">লগইন করো</button>
+      <a class="text" href="#reset">পাসওয়ার্ড ভুলে গেছ?</a>
+    </form>
+
+    <form id="v-reset" novalidate hidden>
+      <div class="field"><label for="phone2">মোবাইল নম্বর</label><input id="phone2" type="tel" inputmode="numeric" autocomplete="username" placeholder="01XXXXXXXXX" aria-describedby="e-phone2"><p class="err" id="e-phone2"></p></div>
+      <button class="btn btn-main" type="submit">কোড পাঠাও</button>
+      <a class="text" href="#">লগইনে ফিরে যাও</a>
+    </form>
+
+    <form id="v-code" novalidate hidden>
+      <div class="field" id="code-box"><label for="code">SMS-এর কোড</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" aria-describedby="e-code"><p class="err" id="e-code"></p>
+        <button class="text" type="button" id="again" disabled></button></div>
+      <div class="field"><label for="pass2">নতুন পাসওয়ার্ড</label><div class="pw"><input id="pass2" type="password" autocomplete="new-password" aria-describedby="t-pass2 e-pass2"><button type="button" data-show="pass2" aria-pressed="false" aria-label="পাসওয়ার্ড দেখাও">দেখাও</button></div><p class="err" id="e-pass2"></p><p class="tip" id="t-pass2">অন্তত ৮ অক্ষর</p></div>
+      <button class="btn btn-main" type="submit" id="code-go"></button>
+    </form>
+
+    <form id="v-devices" hidden>
+      <fieldset class="pick2"><legend class="sr">কোনটা থেকে লগআউট করবে?</legend>
+        <label><input type="radio" name="dev" checked><span><b>Android ফোন, Chrome</b><small>শেষ ব্যবহার আজ সকাল ১০টায়</small></span></label>
+        <label><input type="radio" name="dev"><span><b>Windows কম্পিউটার, Chrome</b><small>শেষ ব্যবহার ২০ ডিসেম্বর</small></span></label>
+      </fieldset>
+      <button class="btn btn-main" type="submit">লগআউট করে ঢোকো</button>
+      <p class="tip">ডিভাইসটা চিনতে পারছ না? <a class="text" href="#reset">পাসওয়ার্ড বদলাও</a></p>
+    </form>
+  </div>
+  <p class="new" id="new">অ্যাকাউন্ট নেই? <a href="homepage.html#free">ফ্রি ক্লাস দিয়ে শুরু করো</a></p>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Aesthetic Diploma Care & IT</span><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a></div></footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
+  function latin(x){return x.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c)})}
+  function tel(x){return latin(x).replace(/[\s-]/g,'').replace(/^\+?88/,'')}
+  function get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+  function put(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
+
+  // Where to go afterwards. Only this site's own pages are allowed, so a link can't send a student elsewhere
+  var want=new URLSearchParams(location.search).get('next');
+  if(want)put('adci-next',want);else if(location.hash!=='#signup')put('adci-next',null); // forget an old, unfinished visit
+  function next(){var n=get('adci-next')||'';return /^(account|class|autocad-class|admission-class|notes|certificate|support|course|checkout|admission|quiz|drawing|teacher|payments)\.html(\?[\w=&-]*)?(#[\w-]*)?$/.test(n)?n:'account.html'}
+
+  var who=get('adci-phone')||'',wait=null,first=true;
+  function sent(){return (who?who+' নম্বরে':'তোমার মোবাইলে')+' ৬ সংখ্যার কোড পাঠিয়েছি।'}
+  // address ending -> [form, heading, line under it, button]
+  var V={
+    login:['login','লগইন করো',''],
+    reset:['reset','পাসওয়ার্ড বদলাও','মোবাইল নম্বর দাও। SMS-এ একটা কোড পাঠাব।'],
+    code:['code','নতুন পাসওয়ার্ড',sent,'পাসওয়ার্ড সেভ করো'],
+    signup:['code','অ্যাকাউন্ট খোলো',sent,'অ্যাকাউন্ট খোলো'],       // from a free class form
+    start:['code','তোমার কোর্স খুলে গেছে','একটা পাসওয়ার্ড ঠিক করে ক্লাস শুরু করো।','ক্লাস শুরু করো'], // from the SMS after payment is approved
+    devices:['devices','দুটি ডিভাইসে লগইন করা আছে','একটা থেকে লগআউট করলে এখানে ঢুকতে পারবে।']
+  },now;
+  function show(){
+    var h=location.hash.slice(1);now=V[h]?h:'login';var v=V[now];
+    ['login','reset','code','devices'].forEach(function(f){$('#v-'+f).hidden=f!==v[0]});
+    $('#h1').textContent=v[1];$('#lead').textContent=typeof v[2]==='function'?v[2]():v[2];
+    document.title=v[1]+' | Aesthetic Diploma Care & IT';$('#new').hidden=now!=='login';
+    if(v[3]){$('#code-go').textContent=v[3];$('#code-box').hidden=now==='start'}
+    if(now==='code'||now==='signup')timer();
+    if(who){$('#phone').value=$('#phone').value||who;$('#phone2').value=$('#phone2').value||who}
+    if(!first){scrollTo(0,0);$('#h1').focus({preventScroll:true})}first=false;
+  }
+  addEventListener('hashchange',show);
+
+  // Each SMS costs money, so a new code can be asked for once a minute
+  function timer(){var t=60,b=$('#again');clearInterval(wait);b.disabled=true;
+    function tick(){if(t>0)b.textContent='কোড না এলে '+bn(t)+' সেকেন্ড পর আবার চাও';else{clearInterval(wait);b.disabled=false;b.textContent='আবার কোড পাঠাও'}t--}
+    tick();wait=setInterval(tick,1000)}
+  $('#again').addEventListener('click',function(){timer();$('#code').focus()});
+
+  document.querySelectorAll('[data-show]').forEach(function(b){b.addEventListener('click',function(){
+    var i=$('#'+b.dataset.show),on=i.type==='password';i.type=on?'text':'password';
+    b.textContent=on?'লুকাও':'দেখাও';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','পাসওয়ার্ড '+b.textContent)})});
+
+  var mob=function(v){return /^01[3-9]\d{8}$/.test(tel(v))?'':'১১ সংখ্যার মোবাইল নম্বর দাও।'};
+  var F={phone:mob,phone2:mob,
+    pass:function(v){return v?'':'পাসওয়ার্ড লেখো।'},
+    code:function(v){v=latin(v).replace(/\s/g,'');return !/^\d{6}$/.test(v)?'SMS-এ আসা ৬ সংখ্যার কোড লেখো।':v==='000000'?'কোডটা মিলছে না। SMS দেখে আবার লেখো।':''},
+    pass2:function(v){return v.length<8?'পাসওয়ার্ড অন্তত ৮ অক্ষরের হতে হবে।':''}};
+  function check(f){var el=$('#'+f),x=F[f](el.value);$('#e-'+f).textContent=x;el.setAttribute('aria-invalid',!!x);return !x}
+  function all(list){var bad=list.filter(function(f){return !check(f)});if(bad.length)$('#'+bad[0]).focus();return !bad.length}
+  Object.keys(F).forEach(function(f){var el=$('#'+f);
+    el.addEventListener('blur',function(){if(el.value&&f!=='pass2')check(f)});
+    el.addEventListener('input',function(){$('#e-login').textContent='';if(el.getAttribute('aria-invalid')==='true')check(f)})});
+
+  // Design sample: nothing is sent, and any phone number and password work
+  function enter(b){
+    b.disabled=true;b.textContent='ঢুকছ…';$('#door').classList.add('open');
+    var to=now==='start'&&!get('adci-next')?'class.html':next();put('adci-in','1');put('adci-next',null);put('adci-phone',null);
+    if(/^checkout/.test(to)&&who){var s={};try{s=JSON.parse(get('adci-checkout')||'{}')}catch(e){}s.phone=who;s.from=s.from||who;put('adci-checkout',JSON.stringify(s))}
+    setTimeout(function(){location.href=to},matchMedia('(prefers-reduced-motion:reduce)').matches?0:750);
+  }
+  $('#v-login').addEventListener('submit',function(e){e.preventDefault();$('#e-login').textContent='';
+    if(!all(['phone','pass']))return;
+    if($('#pass').value==='wrong123'){$('#e-login').textContent='মোবাইল নম্বর বা পাসওয়ার্ড মিলছে না।';$('#pass').focus();return} // type this to see the message
+    who=tel($('#phone').value);enter(e.submitter||$('#v-login .btn'))});
+  $('#v-reset').addEventListener('submit',function(e){e.preventDefault();if(!all(['phone2']))return;who=tel($('#phone2').value);put('adci-phone',who);location.hash='code'});
+  $('#v-code').addEventListener('submit',function(e){e.preventDefault();if(all(now==='start'?['pass2']:['code','pass2']))enter($('#code-go'))});
+  $('#v-devices').addEventListener('submit',function(e){e.preventDefault();enter($('#v-devices .btn'))});
+  addEventListener('pageshow',function(e){if(e.persisted)location.reload()}); // coming back: close the door again
+
+  if(ADCI.dept)$('.brand').href='homepage.html?dept='+ADCI.dept;
+  show();
+})();
+</script>
+</body>
+</html>

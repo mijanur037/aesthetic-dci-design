@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ভর্তি হও | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Chosen department: ?dept=computer in the link wins, then the last visit, then Architecture */
+(function(){
+  var t={architecture:'plan',civil:'frame',computer:'board',electronics:'loop',electrical:'wiring',mechanical:'gears',power:'pistons',automobile:'wheels'},d=null;
+  try{d=localStorage.getItem('adci-dept')}catch(e){}
+  d=new URLSearchParams(location.search).get('dept')||d;
+  if(t[d])try{localStorage.setItem('adci-dept',d)}catch(e){} // a link's department is remembered too
+  window.ADCI={themeOf:t,dept:t[d]?d:null};
+  document.documentElement.dataset.theme=/[?&](skill|course)=/.test(location.search)?'plan':t[d]||'plan';
+})();
+</script>
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+/* ---------- Drawing strokes ---------- */
+.wall-a{fill:none;stroke:var(--ink);stroke-width:11}
+.wall-b{fill:none;stroke:var(--sheet);stroke-width:6}
+.thin{fill:none;stroke:var(--deep);stroke-width:1.6}
+.solid{fill:none;stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
+.dash{stroke-dasharray:7 5}
+.fillt{fill:var(--tint)}
+.fillp{fill:var(--pencil);stroke:var(--ink);stroke-width:1.2}
+.desk{fill:none;stroke:var(--tint);stroke-width:1.6}
+.glass{fill:var(--sheet);stroke:var(--ink);stroke-width:1.8}
+.dim{fill:none;stroke:var(--eraser);stroke-width:1.6}
+/* ---------- Shared pieces ---------- */
+.steps{margin-top:28px;border-left:1.6px solid var(--eraser);margin-left:8px}
+.steps li{position:relative;padding:0 0 28px 28px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-9px;top:14px;width:16px;height:1.8px;background:var(--eraser);transform:rotate(-45deg)}
+.steps em{display:block;font:600 15px/1.5 var(--display);color:var(--eraser);font-style:normal}
+.steps h3{font-size:22px}
+.steps p{color:var(--graphite);max-width:34em}
+.field label{display:block;font:600 16px/1.5 var(--display);margin-bottom:4px}
+.field input,.field select{width:100%;min-height:50px;padding:8px 12px;border:1.5px solid var(--deep);border-radius:2px;background:#fff;color:var(--ink);font:500 17px/1.4 var(--body)}
+.field input[aria-invalid=true]{border-color:var(--eraser)}
+.err{color:var(--eraser);font-size:15px;min-height:0}
+.err:empty{display:none}
+.detail{position:relative;aspect-ratio:204/194;background:var(--sheet);border:1.5px solid var(--ink);overflow:hidden}
+.detail svg{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.zone{position:absolute;left:5.88%;top:6.19%;width:88.24%;height:87.63%}
+.zone span{position:absolute;inset:var(--pick);border-radius:var(--pick-r);display:flex;align-items:center;justify-content:var(--lab);padding-left:var(--lab-pad);
+  font:800 22px/1 var(--display);background-color:var(--tint);background-image:repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 8px)}
+.back{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-underline-offset:5px}
+.zone.low span{inset:var(--pick-b)}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;gap:28px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+
+/* ---------- Checkout ---------- */
+body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.page{flex:1}
+[hidden]{display:none!important}
+.help{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-underline-offset:5px}
+.page{display:grid;align-content:start;gap:28px;padding-top:20px;padding-bottom:72px}
+.page>*{min-width:0}
+.page h1{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.2;outline-offset:6px}
+.page .lead{margin-top:6px}
+
+/* what they are buying: the drawing's title block again */
+.order{background:var(--sheet);border:1.5px solid var(--ink)}
+.what{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:14px 16px}
+.what b{display:block;font:700 20px/1.35 var(--display)}
+.what small{display:block;font-size:16px;line-height:1.45;color:var(--graphite)}
+.order dl div{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:baseline;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--line)}
+.order dt{font:500 16px/1.4 var(--display);color:var(--graphite)}
+.order dd{font:600 17px/1.45 var(--display)}
+.order .sum{border-top:1.5px solid var(--ink);background:var(--wash)}
+.order .sum dt{color:var(--ink)}
+.order .sum dd{font:800 28px/1.2 var(--display)}
+
+/* three steps along one dimension line */
+.go{margin-top:0;margin-left:8px}
+.go>li{padding:0 0 44px 22px}
+.go h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:12px}
+.go .field+.field{margin-top:16px}
+.tip{margin-top:4px;font-size:16px;line-height:1.55;color:var(--graphite)}
+.steps .tip{max-width:36em}
+.go .err{color:var(--eraser);font-weight:500}
+[data-theme=wiring] .what .zone span{font-size:16px;padding-left:4px}
+.field input{scroll-margin-top:110px}
+#trx{text-transform:uppercase;letter-spacing:.04em}
+#trx::placeholder{text-transform:none;letter-spacing:0}
+
+.ways{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);background:var(--sheet)}
+.ways label{display:flex;align-items:center;gap:clamp(8px,3vw,12px);min-height:56px;padding:8px clamp(10px,4vw,16px);cursor:pointer;font:700 20px/1.3 var(--display);transition:background-color .18s}
+.ways label+label{border-left:1.5px solid var(--ink)}
+.ways label:hover{background:var(--film)}
+.ways label:has(input:checked){background:var(--wash)}
+.ways input{width:22px;height:22px;margin:0;accent-color:var(--deep)}
+.pay{border:1.5px solid var(--ink);border-top:0;background:var(--sheet)}
+.pay p{padding:12px 16px;max-width:none;color:var(--ink)}
+.pay dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.pay dt{grid-column:1;font:500 15px/1.4 var(--display);color:var(--graphite)}
+.pay dd{grid-column:1;font:800 clamp(18px,5.9vw,25px)/1.25 var(--display);font-variant-numeric:tabular-nums}
+.copy{grid-column:2;grid-row:1/3;min-width:84px;min-height:44px;padding:6px 12px;background:none;border:1.5px solid var(--deep);border-radius:2px;color:var(--deep);font:600 16px/1.2 var(--display);cursor:pointer;transition:background-color .18s,color .18s}
+.copy:hover,.copy.ok{background:var(--deep);color:#fff}
+.safe{margin-top:12px;font:600 17px/1.5 var(--display);color:var(--ink)!important}
+
+.send{margin-top:28px;padding-left:31.6px}
+.send .btn{width:100%;min-height:60px;font-size:20px}
+.send .btn[disabled]{cursor:progress;background:var(--wash);color:var(--graphite)}
+.after .go{margin-top:4px}
+.after .go>li{padding-bottom:26px}
+.after h2{font-size:22px;margin-bottom:2px}
+.after .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hint{margin-top:12px;font-size:15px;color:var(--graphite)}
+.foot{padding:20px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){
+  :root{--gut:28px}
+  .go .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .go .two .field+.field{margin-top:0}
+  .go>li{padding-left:32px}
+  .send{padding-left:41.6px}
+  .send .btn{width:auto;min-width:280px}
+}
+@media (min-width:1024px){
+  .top .wrap{min-height:72px}
+  .page{align-content:start;grid-template-columns:minmax(0,1fr) 372px;grid-template-rows:auto 1fr;gap:36px 64px;padding-top:32px;padding-bottom:96px}
+  .order{grid-column:2;grid-row:1/3;position:sticky;top:96px;align-self:start}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<!-- Short header on purpose: nothing here leads away from paying -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <a class="help" href="https://wa.me/8801306770034">সাহায্য লাগবে?</a>
+  </div>
+</header>
+
+<main id="main" class="wrap page">
+  <div>
+    <a class="back" id="back" href="course.html">কোর্সে ফিরে যাও</a>
+    <h1 id="h1" tabindex="-1">ভর্তি হও</h1>
+    <p class="lead" id="lead">টাকা পাঠাও, তারপর Transaction ID দাও। আমরা যাচাই করলেই কোর্স খুলে যাবে।</p>
+  </div>
+
+  <aside class="order" aria-label="তোমার কোর্স">
+    <div class="what">
+      <div class="detail" aria-hidden="true"><svg id="detail"></svg><div class="zone" id="zone"><span id="z-sem"></span></div></div>
+      <p><b id="o-name"></b><small id="o-what"></small></p>
+    </div>
+    <dl>
+      <div><dt>মেয়াদ</dt><dd id="o-access">বোর্ড পরীক্ষা পর্যন্ত</dd></div>
+      <div><dt>টাকা ফেরত</dt><dd>৭ দিন, ২০%-এর কম দেখলে</dd></div>
+      <div id="o-got" hidden><dt>এসেছে</dt><dd id="o-got-n"></dd></div>
+      <div class="sum"><dt id="o-sum">মোট</dt><dd id="o-price"></dd></div>
+    </dl>
+  </aside>
+
+  <form id="form" novalidate>
+    <ol class="steps go">
+      <li id="s1">
+        <h2>১. তোমার তথ্য</h2>
+        <div class="two">
+          <div class="field"><label for="name">নাম</label><input id="name" autocomplete="name" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+          <div class="field"><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" aria-describedby="t-phone e-phone"><p class="err" id="e-phone"></p><p class="tip" id="t-phone">এই নম্বর দিয়েই পরে লগইন করবে।</p></div>
+        </div>
+        <p class="tip" id="have">আগে থেকে অ্যাকাউন্ট আছে? <a class="help" id="have-a" href="login.html">লগইন করো</a></p>
+      </li>
+      <li id="s2">
+        <h2 id="s2-h">২. টাকা পাঠাও</h2>
+        <fieldset class="ways"><legend class="sr">কোনটা দিয়ে পাঠাবে?</legend>
+          <label><input type="radio" name="way" value="bkash" checked>bKash</label>
+          <label><input type="radio" name="way" value="nagad">Nagad</label>
+        </fieldset>
+        <div class="pay" id="s2-pay">
+          <p id="how"></p>
+          <dl>
+            <div><dt id="l-num"></dt><dd id="num"></dd><button class="copy" type="button" data-copy="num" aria-label="নম্বর কপি করো">কপি</button></div>
+            <div><dt>টাকার পরিমাণ</dt><dd id="amt"></dd><button class="copy" type="button" data-copy="amt" aria-label="টাকার পরিমাণ কপি করো">কপি</button></div>
+          </dl>
+        </div>
+        <p class="safe" id="safe">আমরা কখনো তোমার PIN বা OTP চাইব না।</p>
+        <p class="sr" role="status" id="copied"></p>
+      </li>
+      <li>
+        <h2 id="s3-h">৩. Transaction ID দাও</h2>
+        <div class="two">
+          <div class="field"><label for="from">যে নম্বর থেকে পাঠিয়েছ</label><input id="from" type="tel" inputmode="numeric" autocomplete="off" placeholder="01XXXXXXXXX" aria-describedby="e-from"><p class="err" id="e-from"></p></div>
+          <div class="field"><label for="trx">Transaction ID</label><input id="trx" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" aria-describedby="t-trx e-trx"><p class="err" id="e-trx"></p><p class="tip" id="t-trx"></p></div>
+        </div>
+        <p class="tip" id="stuck" hidden>সব মিলছে, তবু হচ্ছে না? <a class="help" href="https://wa.me/8801306770034">WhatsApp-এ SMS-এর ছবি পাঠাও</a></p>
+      </li>
+    </ol>
+    <div class="send">
+      <button class="btn btn-main" type="submit" id="send">পেমেন্ট জমা দাও</button>
+      <p class="tip">সকাল ৯টা থেকে রাত ১০টার মধ্যে জমা দিলে ১ ঘণ্টার মধ্যে কোর্স খুলে যাবে।</p>
+      <p class="tip">জমা দিলে আমাদের <a class="help" href="rules.html#terms">শর্ত</a> মেনে নিচ্ছ।</p>
+      <p class="hint">পেমেন্ট নম্বর, দাম ও সময় নমুনা</p>
+    </div>
+  </form>
+
+  <section class="after" id="after" hidden>
+    <ol class="steps go" id="a-steps">
+      <li><em>এখন</em><h2>পেমেন্টের তথ্য পেয়েছি</h2><p id="a-pay"></p></li>
+      <li><em>১ ঘণ্টার মধ্যে</em><h2>আমরা যাচাই করব</h2><p>রাত ১০টার পরে জমা দিলে পরদিন সকালে যাচাই হবে।</p></li>
+      <li><em>তারপর</em><h2>তোমার কোর্স খুলে যাবে</h2><p id="a-sms"></p></li>
+    </ol>
+    <div class="btns"><a class="btn btn-main" id="a-free" href="course.html#free">ততক্ষণে একটা ফ্রি ক্লাস দেখো</a><a class="btn btn-line" id="a-wa" href="https://wa.me/8801306770034">WhatsApp-এ কথা বলো</a></div>
+    <p class="hint">এটি ডিজাইনের নমুনা, তাই কোনো তথ্য পাঠানো হয়নি।</p>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Aesthetic Diploma Care & IT</span><a href="tel:+8801306770034">01306-770034</a><a href="rules.html#refund">রিফান্ডের নিয়ম</a></div></footer>
+
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  // ---- Sample data. The live site must take the price from the server, never from the link ----
+  var PRICE={full:999,one:350,admission:2999};
+  var WAYS={
+    bkash:{name:'bKash',num:'01XXXXXXXXX',id:'TrxID'},
+    nagad:{name:'Nagad',num:'01XXXXXXXXX',id:'TxnID'}
+  };
+  var USED=['USED123456']; // type this to see the "already used" message
+  var COMMON=['Mathematics-3','Physics-2'];
+  var DEPTS={
+    architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
+    civil:['Civil','beam','Structural Mechanics','Surveying'],
+    computer:['Computer','code','Python Programming','Digital Electronics-1'],
+    electrical:['Electrical','circuit','Electrical Circuits','Electronic Device and Circuit'],
+    electronics:['Electronics','circuit','Basic Electronics','Digital Electronics-1'],
+    mechanical:['Mechanical','pv','Thermodynamics','Refrigeration & AC'],
+    power:['Power','pv','Thermodynamics','Power Plant'],
+    automobile:['Automobile','pv','Thermodynamics','Automobile Engine']
+  };
+  var SEMS=['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম'];
+  var sheets={
+    plan:'<g class="late"><path class="desk" d="M66 214h60v18h-60zM246 214h60v18h-60zM426 214h60v18h-60zM606 214h60v18h-60z"/><path class="desk" d="M70 474h50v18h-50zM250 474h50v18h-50zM430 474h50v18h-50zM610 474h50v18h-50zM128 474h50v18h-50zM308 474h50v18h-50zM488 474h50v18h-50zM668 474h50v18h-50z"/></g><path class="wall-a draw" pathLength="1" d="M40 270V80H760V520H40V330M220 80V250M400 80V250M580 80V250M220 350V520M400 350V520M580 350V520M40 250H150M190 250H330M370 250H510M550 250H690M730 250H760M40 350H150M190 350H330M370 350H510M550 350H690M730 350H760"/><path class="wall-b draw" pathLength="1" d="M40 268V80H760V520H40V332M220 80V250M400 80V250M580 80V250M220 350V520M400 350V520M580 350V520M40 250H148M192 250H328M372 250H508M552 250H688M732 250H760M40 350H148M192 350H328M372 350H508M552 350H688M732 350H760"/><g class="late"><path class="thin" d="M150 250V210A40 40 0 0 1 190 250M330 250V210A40 40 0 0 1 370 250M510 250V210A40 40 0 0 1 550 250M690 250V210A40 40 0 0 1 730 250M150 350V390A40 40 0 0 0 190 350M330 350V390A40 40 0 0 0 370 350M510 350V390A40 40 0 0 0 550 350M690 350V390A40 40 0 0 0 730 350"/><path class="glass" d="M90 75h80v10h-80zM270 75h80v10h-80zM450 75h80v10h-80zM630 75h80v10h-80zM90 515h80v10h-80zM270 515h80v10h-80zM450 515h80v10h-80zM630 515h80v10h-80z"/><path class="thin" d="M90 80h80M270 80h80M450 80h80M630 80h80M90 520h80M270 520h80M450 520h80M630 520h80"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    frame:'<g class="late"><path class="thin" d="M25 503H55L74 520V532H6V520ZM205 503H235L254 520V532H186V520ZM385 503H415L434 520V532H366V520ZM565 503H595L614 520V532H546V520ZM745 503H775L794 520V532H726V520ZM52 264H748M52 336H748M70 264V274M70 326V336M90 264V274M90 326V336M110 264V274M110 326V336M130 264V274M130 326V336M150 264V274M150 326V336M170 264V274M170 326V336M190 264V274M190 326V336M210 264V274M210 326V336M230 264V274M230 326V336M250 264V274M250 326V336M270 264V274M270 326V336M290 264V274M290 326V336M310 264V274M310 326V336M330 264V274M330 326V336M350 264V274M350 326V336M370 264V274M370 326V336M390 264V274M390 326V336M410 264V274M410 326V336M430 264V274M430 326V336M450 264V274M450 326V336M470 264V274M470 326V336M490 264V274M490 326V336M510 264V274M510 326V336M530 264V274M530 326V336M550 264V274M550 326V336M570 264V274M570 326V336M590 264V274M590 326V336M610 264V274M610 326V336M630 264V274M630 326V336M650 264V274M650 326V336M670 264V274M670 326V336M690 264V274M690 326V336M710 264V274M710 326V336M730 264V274M730 326V336"/><path class="desk" d="M51 128 88 91M209 128 172 91M51 398 88 361M209 398 172 361M231 128 268 91M389 128 352 91M231 398 268 361M389 398 352 361M411 128 448 91M569 128 532 91M411 398 448 361M569 398 532 361M591 128 628 91M749 128 712 91M591 398 628 361M749 398 712 361M372 292l7 3-6 5zM398 310l7 3-6 5zM424 288l7 3-6 5zM452 306l7 3-6 5zM478 294l7 3-6 5zM350 312l7 3-6 5zM505 312l7 3-6 5zM84 532 75 541M98 532 89 541M112 532 103 541M126 532 117 541M140 532 131 541M154 532 145 541M168 532 159 541M182 532 173 541M264 532 255 541M278 532 269 541M292 532 283 541M306 532 297 541M320 532 311 541M334 532 325 541M348 532 339 541M362 532 353 541M444 532 435 541M458 532 449 541M472 532 463 541M486 532 477 541M500 532 491 541M514 532 505 541M528 532 519 541M542 532 533 541M624 532 615 541M638 532 629 541M652 532 643 541M666 532 657 541M680 532 671 541M694 532 685 541M708 532 699 541M722 532 713 541M80 532H180M260 532H360M440 532H540M620 532H720"/></g><path class="wall-a draw" pathLength="1" style="stroke-width:23" d="M40 80V250M40 350V496M220 80V250M220 350V496M400 80V250M400 350V496M580 80V250M580 350V496M760 80V250M760 350V496M29 80H771M29 250H771M29 350H771M29 492H771"/><path class="wall-b draw" pathLength="1" style="stroke-width:18" d="M40 80V250M40 350V496M220 80V250M220 350V496M400 80V250M400 350V496M580 80V250M580 350V496M760 80V250M760 350V496M29 80H771M29 250H771M29 350H771M29 492H771"/><g class="late"><path class="desk" d="M36 92V238M44 92V238M36 362V480M44 362V480M216 92V238M224 92V238M216 362V480M224 362V480M396 92V238M404 92V238M396 362V480M404 362V480M576 92V238M584 92V238M576 362V480M584 362V480M756 92V238M764 92V238M756 362V480M764 362V480"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    board:'<path class="solid draw" pathLength="1" d="M54 68H746A14 14 0 0 1 760 82V518A14 14 0 0 1 746 532H54A14 14 0 0 1 40 518V82A14 14 0 0 1 54 68Z"/><path class="solid draw" pathLength="1" d="M62 157V101H198V229H62V173A8 8 0 0 0 62 157M242 157V101H378V229H242V173A8 8 0 0 0 242 157M422 157V101H558V229H422V173A8 8 0 0 0 422 157M602 157V101H738V229H602V173A8 8 0 0 0 602 157M62 427V371H198V499H62V443A8 8 0 0 0 62 427M242 427V371H378V499H242V443A8 8 0 0 0 242 427M422 427V371H558V499H422V443A8 8 0 0 0 422 427M602 427V371H738V499H602V443A8 8 0 0 0 602 427"/><g class="late"><path class="thin" d="M97 239V252M141 239V259M185 239V266M277 239V252M321 239V259M365 239V266M457 239V252M501 239V259M545 239V266M637 239V252M681 239V259M725 239V266M97 361V348M141 361V341M185 361V334M277 361V348M321 361V341M365 361V334M457 361V348M501 361V341M545 361V334M637 361V348M681 361V341M725 361V334M62 252H738M62 259H738M62 266H738M62 334H738M62 341H738M62 348H738M47 80a5 5 0 1 0 10 0a5 5 0 1 0-10 0M47 520a5 5 0 1 0 10 0a5 5 0 1 0-10 0M743 80a5 5 0 1 0 10 0a5 5 0 1 0-10 0M743 520a5 5 0 1 0 10 0a5 5 0 1 0-10 0"/><path class="thin fillt" d="M71 91h8v10h-8zM71 229h8v10h-8zM93 91h8v10h-8zM93 229h8v10h-8zM115 91h8v10h-8zM115 229h8v10h-8zM137 91h8v10h-8zM137 229h8v10h-8zM159 91h8v10h-8zM159 229h8v10h-8zM181 91h8v10h-8zM181 229h8v10h-8zM251 91h8v10h-8zM251 229h8v10h-8zM273 91h8v10h-8zM273 229h8v10h-8zM295 91h8v10h-8zM295 229h8v10h-8zM317 91h8v10h-8zM317 229h8v10h-8zM339 91h8v10h-8zM339 229h8v10h-8zM361 91h8v10h-8zM361 229h8v10h-8zM431 91h8v10h-8zM431 229h8v10h-8zM453 91h8v10h-8zM453 229h8v10h-8zM475 91h8v10h-8zM475 229h8v10h-8zM497 91h8v10h-8zM497 229h8v10h-8zM519 91h8v10h-8zM519 229h8v10h-8zM541 91h8v10h-8zM541 229h8v10h-8zM611 91h8v10h-8zM611 229h8v10h-8zM633 91h8v10h-8zM633 229h8v10h-8zM655 91h8v10h-8zM655 229h8v10h-8zM677 91h8v10h-8zM677 229h8v10h-8zM699 91h8v10h-8zM699 229h8v10h-8zM721 91h8v10h-8zM721 229h8v10h-8zM71 361h8v10h-8zM71 499h8v10h-8zM93 361h8v10h-8zM93 499h8v10h-8zM115 361h8v10h-8zM115 499h8v10h-8zM137 361h8v10h-8zM137 499h8v10h-8zM159 361h8v10h-8zM159 499h8v10h-8zM181 361h8v10h-8zM181 499h8v10h-8zM251 361h8v10h-8zM251 499h8v10h-8zM273 361h8v10h-8zM273 499h8v10h-8zM295 361h8v10h-8zM295 499h8v10h-8zM317 361h8v10h-8zM317 499h8v10h-8zM339 361h8v10h-8zM339 499h8v10h-8zM361 361h8v10h-8zM361 499h8v10h-8zM431 361h8v10h-8zM431 499h8v10h-8zM453 361h8v10h-8zM453 499h8v10h-8zM475 361h8v10h-8zM475 499h8v10h-8zM497 361h8v10h-8zM497 499h8v10h-8zM519 361h8v10h-8zM519 499h8v10h-8zM541 361h8v10h-8zM541 499h8v10h-8zM611 361h8v10h-8zM611 499h8v10h-8zM633 361h8v10h-8zM633 499h8v10h-8zM655 361h8v10h-8zM655 499h8v10h-8zM677 361h8v10h-8zM677 499h8v10h-8zM699 361h8v10h-8zM699 499h8v10h-8zM721 361h8v10h-8zM721 499h8v10h-8z"/><path class="fillp" d="M93.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M137.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M181.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M273.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M317.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M361.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M453.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M497.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M541.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M633.6 252a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M677.6 259a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M721.6 266a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M93.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M137.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M181.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M273.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M317.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M361.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M453.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M497.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M541.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M633.6 348a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M677.6 341a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M721.6 334a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0-6.8 0M40 274h16v7h-16zM40 286h16v7h-16zM40 307h16v7h-16zM40 319h16v7h-16z"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    wiring:'<path class="solid draw" pathLength="1" style="stroke-width:6" d="M56 256H744M56 344H744"/><g class="late"><path class="thin dash" d="M54 94h152v136h-152zM54 370h152v136h-152zM234 94h152v136h-152zM234 370h152v136h-152zM414 94h152v136h-152zM414 370h152v136h-152zM594 94h152v136h-152zM594 370h152v136h-152z"/><path class="thin" d="M56 266H744M56 334H744"/><path class="fillp" d="M176 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M176 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0M356 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M356 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0M536 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M536 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0M716 256a4 4 0 1 0 8 0a4 4 0 1 0-8 0M716 344a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></g><path class="solid draw" pathLength="1" style="stroke-width:2.4" d="M180 146V186M180 212V256M180 212l-11-24M180 344V388M180 414V454M180 414l-11-24M360 146V186M360 212V256M360 212l-11-24M360 344V388M360 414V454M360 414l-11-24M540 146V186M540 212V256M540 212l-11-24M540 344V388M540 414V454M540 414l-11-24M720 146V186M720 212V256M720 212l-11-24M720 344V388M720 414V454M720 414l-11-24M162 128a18 18 0 1 0 36 0a18 18 0 1 0-36 0M167.3 115.3l25.4 25.4M192.7 115.3l-25.4 25.4M350 110h20v36h-20zM522 128a18 18 0 1 0 36 0a18 18 0 1 0-36 0M532 136V120L540 131L548 120V136M720 110a6 6 0 0 1 0 12a6 6 0 0 1 0 12a6 6 0 0 1 0 12M166 468h28M166 476h28M180 454v14M180 476v14M348 465a12 12 0 1 0 24 0a12 12 0 1 0-24 0M348 479a12 12 0 1 0 24 0a12 12 0 1 0-24 0M522 472a18 18 0 1 0 36 0a18 18 0 1 0-36 0M530 472q5-11 10 0t10 0M702 472a18 18 0 1 0 36 0a18 18 0 1 0-36 0M720 472q-4-12 4-15M720 472q12-1 13 7M720 472q-7 10-14 5"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    loop:'<path class="solid draw" pathLength="1" style="stroke-width:3" d="M66 110h128v110h-128zM246 110h128v110h-128zM426 110h128v110h-128zM606 110h128v110h-128zM66 380h128v110h-128zM246 380h128v110h-128zM426 380h128v110h-128zM606 380h128v110h-128z"/><path class="solid draw" pathLength="1" style="stroke-width:2.4" d="M194 165H246M374 165H426M554 165H606M194 435H246M374 435H426M554 435H606M66 165H48V262M66 435H48V338M734 165H752V435H734"/><path class="thin late" d="M42 268a6 6 0 1 0 12 0a6 6 0 1 0-12 0M42 332a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    pistons:'<path class="solid draw" pathLength="1" style="stroke-width:3" d="M64 236V92H196V236M64 364V508H196V364M244 236V92H376V236M244 364V508H376V364M424 236V92H556V236M424 364V508H556V364M604 236V92H736V236M604 364V508H736V364"/><path class="solid draw" pathLength="1" style="stroke-width:3" d="M56 264H744M56 336H744"/><path class="thin late" d="M64 206H196M64 224H196M64 394H196M64 376H196M244 206H376M244 224H376M244 394H376M244 376H376M424 206H556M424 224H556M424 394H556M424 376H556M604 206H736M604 224H736M604 394H736M604 376H736M130 224V258M130 376V342M310 224V258M310 376V342M490 224V258M490 376V342M670 224V258M670 376V342M124 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M124 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0M304 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M304 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0M484 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M484 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0M664 264a6 6 0 1 0 12 0a6 6 0 1 0-12 0M664 336a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    wheels:'<path class="solid draw" pathLength="1" style="stroke-width:3" d="M48 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M228 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M408 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M588 165a82 82 0 1 0 164 0a82 82 0 1 0-164 0M48 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0M228 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0M408 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0M588 435a82 82 0 1 0 164 0a82 82 0 1 0-164 0"/><path class="solid draw" pathLength="1" style="stroke-width:3" d="M56 264H744M56 336H744M130 247V264M310 247V264M490 247V264M670 247V264M130 353V336M310 353V336M490 353V336M670 353V336"/><path class="thin late" d="M64 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M126.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M178.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M158.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M94.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M74.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M244 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M306.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M358.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M338.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M274.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M254.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M424 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M486.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M538.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M518.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M454.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M434.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M604 165a66 66 0 1 0 132 0a66 66 0 1 0-132 0M666.5 110.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M718.8 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M698.8 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M634.2 209.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M614.2 148.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M64 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M126.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M178.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M158.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M94.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M74.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M244 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M306.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M358.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M338.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M274.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M254.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M424 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M486.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M538.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M518.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M454.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M434.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M604 435a66 66 0 1 0 132 0a66 66 0 1 0-132 0M666.5 380.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M718.8 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M698.8 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M634.2 479.5a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0M614.2 418.0a3.5 3.5 0 1 0 7.0 0a3.5 3.5 0 1 0-7.0 0"/><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>',
+    gears:'<path class="solid draw" pathLength="1" d="M58 270H742L752 280V320L742 330H58L48 320V280Z"/><g class="gear" data-dir="1" style="transform-origin:130px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M209.6 156.6L223.8 159.4L223.8 170.6L209.6 173.4L207.6 184.4L220.1 191.9L216.3 202.3L201.9 200.1L196.3 209.7L205.5 221.0L198.3 229.6L185.6 222.5L177.0 229.7L181.7 243.5L172.1 249.1L162.5 238.1L152.1 241.9L151.8 256.4L140.8 258.4L135.6 244.8L124.4 244.8L119.2 258.4L108.2 256.4L107.9 241.9L97.5 238.1L87.9 249.1L78.3 243.5L83.0 229.7L74.4 222.5L61.7 229.6L54.5 221.0L63.7 209.7L58.1 200.1L43.7 202.3L39.9 191.9L52.4 184.4L50.4 173.4L36.2 170.6L36.2 159.4L50.4 156.6L52.4 145.6L39.9 138.1L43.7 127.7L58.1 129.9L63.7 120.3L54.5 109.0L61.7 100.4L74.4 107.5L83.0 100.3L78.3 86.5L87.9 80.9L97.5 91.9L107.9 88.1L108.2 73.6L119.2 71.6L124.4 85.2L135.6 85.2L140.8 71.6L151.8 73.6L152.1 88.1L162.5 91.9L172.1 80.9L181.7 86.5L177.0 100.3L185.6 107.5L198.3 100.4L205.5 109.0L196.3 120.3L201.9 129.9L216.3 127.7L220.1 138.1L207.6 145.6Z"/><path class="thin late" d="M58 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M130 93v14M198.5 142.8l-13.3 4.3M172.3 223.2l-8.2-11.3M87.7 223.2l8.2-11.3M61.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:310px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M389.8 170.6L403.4 175.8L401.4 186.8L386.9 187.1L383.1 197.5L394.1 207.1L388.5 216.7L374.7 212.0L367.5 220.6L374.6 233.3L366.0 240.5L354.7 231.3L345.1 236.9L347.3 251.3L336.9 255.1L329.4 242.6L318.4 244.6L315.6 258.8L304.4 258.8L301.6 244.6L290.6 242.6L283.1 255.1L272.7 251.3L274.9 236.9L265.3 231.3L254.0 240.5L245.4 233.3L252.5 220.6L245.3 212.0L231.5 216.7L225.9 207.1L236.9 197.5L233.1 187.1L218.6 186.8L216.6 175.8L230.2 170.6L230.2 159.4L216.6 154.2L218.6 143.2L233.1 142.9L236.9 132.5L225.9 122.9L231.5 113.3L245.3 118.0L252.5 109.4L245.4 96.7L254.0 89.5L265.3 98.7L274.9 93.1L272.7 78.7L283.1 74.9L290.6 87.4L301.6 85.4L304.4 71.2L315.6 71.2L318.4 85.4L329.4 87.4L336.9 74.9L347.3 78.7L345.1 93.1L354.7 98.7L366.0 89.5L374.6 96.7L367.5 109.4L374.7 118.0L388.5 113.3L394.1 122.9L383.1 132.5L386.9 142.9L401.4 143.2L403.4 154.2L389.8 159.4Z"/><path class="thin late" d="M238 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M310 93v14M378.5 142.8l-13.3 4.3M352.3 223.2l-8.2-11.3M267.7 223.2l8.2-11.3M241.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="1" style="transform-origin:490px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M569.6 156.6L583.8 159.4L583.8 170.6L569.6 173.4L567.6 184.4L580.1 191.9L576.3 202.3L561.9 200.1L556.3 209.7L565.5 221.0L558.3 229.6L545.6 222.5L537.0 229.7L541.7 243.5L532.1 249.1L522.5 238.1L512.1 241.9L511.8 256.4L500.8 258.4L495.6 244.8L484.4 244.8L479.2 258.4L468.2 256.4L467.9 241.9L457.5 238.1L447.9 249.1L438.3 243.5L443.0 229.7L434.4 222.5L421.7 229.6L414.5 221.0L423.7 209.7L418.1 200.1L403.7 202.3L399.9 191.9L412.4 184.4L410.4 173.4L396.2 170.6L396.2 159.4L410.4 156.6L412.4 145.6L399.9 138.1L403.7 127.7L418.1 129.9L423.7 120.3L414.5 109.0L421.7 100.4L434.4 107.5L443.0 100.3L438.3 86.5L447.9 80.9L457.5 91.9L467.9 88.1L468.2 73.6L479.2 71.6L484.4 85.2L495.6 85.2L500.8 71.6L511.8 73.6L512.1 88.1L522.5 91.9L532.1 80.9L541.7 86.5L537.0 100.3L545.6 107.5L558.3 100.4L565.5 109.0L556.3 120.3L561.9 129.9L576.3 127.7L580.1 138.1L567.6 145.6Z"/><path class="thin late" d="M418 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M490 93v14M558.5 142.8l-13.3 4.3M532.3 223.2l-8.2-11.3M447.7 223.2l8.2-11.3M421.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:670px 165px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M749.8 170.6L763.4 175.8L761.4 186.8L746.9 187.1L743.1 197.5L754.1 207.1L748.5 216.7L734.7 212.0L727.5 220.6L734.6 233.3L726.0 240.5L714.7 231.3L705.1 236.9L707.3 251.3L696.9 255.1L689.4 242.6L678.4 244.6L675.6 258.8L664.4 258.8L661.6 244.6L650.6 242.6L643.1 255.1L632.7 251.3L634.9 236.9L625.3 231.3L614.0 240.5L605.4 233.3L612.5 220.6L605.3 212.0L591.5 216.7L585.9 207.1L596.9 197.5L593.1 187.1L578.6 186.8L576.6 175.8L590.2 170.6L590.2 159.4L576.6 154.2L578.6 143.2L593.1 142.9L596.9 132.5L585.9 122.9L591.5 113.3L605.3 118.0L612.5 109.4L605.4 96.7L614.0 89.5L625.3 98.7L634.9 93.1L632.7 78.7L643.1 74.9L650.6 87.4L661.6 85.4L664.4 71.2L675.6 71.2L678.4 85.4L689.4 87.4L696.9 74.9L707.3 78.7L705.1 93.1L714.7 98.7L726.0 89.5L734.6 96.7L727.5 109.4L734.7 118.0L748.5 113.3L754.1 122.9L743.1 132.5L746.9 142.9L761.4 143.2L763.4 154.2L749.8 159.4Z"/><path class="thin late" d="M598 165a72 72 0 1 0 144 0a72 72 0 1 0-144 0M670 93v14M738.5 142.8l-13.3 4.3M712.3 223.2l-8.2-11.3M627.7 223.2l8.2-11.3M601.5 142.8l13.3 4.3"/></g><g class="gear" data-dir="1" style="transform-origin:130px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M209.6 426.6L223.8 429.4L223.8 440.6L209.6 443.4L207.6 454.4L220.1 461.9L216.3 472.3L201.9 470.1L196.3 479.7L205.5 491.0L198.3 499.6L185.6 492.5L177.0 499.7L181.7 513.5L172.1 519.1L162.5 508.1L152.1 511.9L151.8 526.4L140.8 528.4L135.6 514.8L124.4 514.8L119.2 528.4L108.2 526.4L107.9 511.9L97.5 508.1L87.9 519.1L78.3 513.5L83.0 499.7L74.4 492.5L61.7 499.6L54.5 491.0L63.7 479.7L58.1 470.1L43.7 472.3L39.9 461.9L52.4 454.4L50.4 443.4L36.2 440.6L36.2 429.4L50.4 426.6L52.4 415.6L39.9 408.1L43.7 397.7L58.1 399.9L63.7 390.3L54.5 379.0L61.7 370.4L74.4 377.5L83.0 370.3L78.3 356.5L87.9 350.9L97.5 361.9L107.9 358.1L108.2 343.6L119.2 341.6L124.4 355.2L135.6 355.2L140.8 341.6L151.8 343.6L152.1 358.1L162.5 361.9L172.1 350.9L181.7 356.5L177.0 370.3L185.6 377.5L198.3 370.4L205.5 379.0L196.3 390.3L201.9 399.9L216.3 397.7L220.1 408.1L207.6 415.6Z"/><path class="thin late" d="M58 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M130 363v14M198.5 412.8l-13.3 4.3M172.3 493.2l-8.2-11.3M87.7 493.2l8.2-11.3M61.5 412.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:310px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M389.8 440.6L403.4 445.8L401.4 456.8L386.9 457.1L383.1 467.5L394.1 477.1L388.5 486.7L374.7 482.0L367.5 490.6L374.6 503.3L366.0 510.5L354.7 501.3L345.1 506.9L347.3 521.3L336.9 525.1L329.4 512.6L318.4 514.6L315.6 528.8L304.4 528.8L301.6 514.6L290.6 512.6L283.1 525.1L272.7 521.3L274.9 506.9L265.3 501.3L254.0 510.5L245.4 503.3L252.5 490.6L245.3 482.0L231.5 486.7L225.9 477.1L236.9 467.5L233.1 457.1L218.6 456.8L216.6 445.8L230.2 440.6L230.2 429.4L216.6 424.2L218.6 413.2L233.1 412.9L236.9 402.5L225.9 392.9L231.5 383.3L245.3 388.0L252.5 379.4L245.4 366.7L254.0 359.5L265.3 368.7L274.9 363.1L272.7 348.7L283.1 344.9L290.6 357.4L301.6 355.4L304.4 341.2L315.6 341.2L318.4 355.4L329.4 357.4L336.9 344.9L347.3 348.7L345.1 363.1L354.7 368.7L366.0 359.5L374.6 366.7L367.5 379.4L374.7 388.0L388.5 383.3L394.1 392.9L383.1 402.5L386.9 412.9L401.4 413.2L403.4 424.2L389.8 429.4Z"/><path class="thin late" d="M238 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M310 363v14M378.5 412.8l-13.3 4.3M352.3 493.2l-8.2-11.3M267.7 493.2l8.2-11.3M241.5 412.8l13.3 4.3"/></g><g class="gear" data-dir="1" style="transform-origin:490px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M569.6 426.6L583.8 429.4L583.8 440.6L569.6 443.4L567.6 454.4L580.1 461.9L576.3 472.3L561.9 470.1L556.3 479.7L565.5 491.0L558.3 499.6L545.6 492.5L537.0 499.7L541.7 513.5L532.1 519.1L522.5 508.1L512.1 511.9L511.8 526.4L500.8 528.4L495.6 514.8L484.4 514.8L479.2 528.4L468.2 526.4L467.9 511.9L457.5 508.1L447.9 519.1L438.3 513.5L443.0 499.7L434.4 492.5L421.7 499.6L414.5 491.0L423.7 479.7L418.1 470.1L403.7 472.3L399.9 461.9L412.4 454.4L410.4 443.4L396.2 440.6L396.2 429.4L410.4 426.6L412.4 415.6L399.9 408.1L403.7 397.7L418.1 399.9L423.7 390.3L414.5 379.0L421.7 370.4L434.4 377.5L443.0 370.3L438.3 356.5L447.9 350.9L457.5 361.9L467.9 358.1L468.2 343.6L479.2 341.6L484.4 355.2L495.6 355.2L500.8 341.6L511.8 343.6L512.1 358.1L522.5 361.9L532.1 350.9L541.7 356.5L537.0 370.3L545.6 377.5L558.3 370.4L565.5 379.0L556.3 390.3L561.9 399.9L576.3 397.7L580.1 408.1L567.6 415.6Z"/><path class="thin late" d="M418 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M490 363v14M558.5 412.8l-13.3 4.3M532.3 493.2l-8.2-11.3M447.7 493.2l8.2-11.3M421.5 412.8l13.3 4.3"/></g><g class="gear" data-dir="-1" style="transform-origin:670px 435px"><path class="solid draw" pathLength="1" style="stroke-width:2.6" d="M749.8 440.6L763.4 445.8L761.4 456.8L746.9 457.1L743.1 467.5L754.1 477.1L748.5 486.7L734.7 482.0L727.5 490.6L734.6 503.3L726.0 510.5L714.7 501.3L705.1 506.9L707.3 521.3L696.9 525.1L689.4 512.6L678.4 514.6L675.6 528.8L664.4 528.8L661.6 514.6L650.6 512.6L643.1 525.1L632.7 521.3L634.9 506.9L625.3 501.3L614.0 510.5L605.4 503.3L612.5 490.6L605.3 482.0L591.5 486.7L585.9 477.1L596.9 467.5L593.1 457.1L578.6 456.8L576.6 445.8L590.2 440.6L590.2 429.4L576.6 424.2L578.6 413.2L593.1 412.9L596.9 402.5L585.9 392.9L591.5 383.3L605.3 388.0L612.5 379.4L605.4 366.7L614.0 359.5L625.3 368.7L634.9 363.1L632.7 348.7L643.1 344.9L650.6 357.4L661.6 355.4L664.4 341.2L675.6 341.2L678.4 355.4L689.4 357.4L696.9 344.9L707.3 348.7L705.1 363.1L714.7 368.7L726.0 359.5L734.6 366.7L727.5 379.4L734.7 388.0L748.5 383.3L754.1 392.9L743.1 402.5L746.9 412.9L761.4 413.2L763.4 424.2L749.8 429.4Z"/><path class="thin late" d="M598 435a72 72 0 1 0 144 0a72 72 0 1 0-144 0M670 363v14M738.5 412.8l-13.3 4.3M712.3 493.2l-8.2-11.3M627.7 493.2l8.2-11.3M601.5 412.8l13.3 4.3"/></g><g class="late"><path class="thin" d="M58 270V330M742 270V330M560 288H640A12 12 0 0 1 640 312H560" style="opacity:0"/></g><g class="late"><path class="dim" d="M40 40H760M40 28V62M760 28V62M33 47 47 33M753 47 767 33M40 560H760M40 538V572M760 538V572M33 567 47 553M753 567 767 553"/><path class="dim" d="M8 300H56M46 292 56 300 46 308"/></g>'
+  };
+
+  var q=new URLSearchParams(location.search),id=ADCI.dept||'architecture',d=DEPTS[id];
+  var n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
+  var i=n-1,subs=d.slice(2).concat(COMMON),k=parseInt(q.get('subject'),10),one=k>=0&&k<subs.length;
+  var course=d[0]+', '+SEMS[i]+' সেমিস্টার',price=one?PRICE.one:PRICE.full;
+  function bn(x){return String(x).replace(/\B(?=(\d{3})+$)/g,',').replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
+  function tk(x){return x==null?'৳X,XXX':'৳'+bn(x)} // no price decided yet
+  function latin(x){return x.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c)})}
+  function phone(x){return latin(x).replace(/[\s-]/g,'').replace(/^\+?88/,'')}
+
+  // What they are buying
+  var link='course.html?dept='+id+'&sem='+n+(one?'&subject='+k:'');
+  $('#back').href=link;$('#a-free').href=link+'#free';$('.brand').href='homepage.html?dept='+id;
+  $('#o-name').textContent=course;$('#o-what').textContent=one?'শুধু '+subs[k]:'পুরো সেমিস্টার, '+bn(subs.length)+'টি বিষয়';
+  $('#o-price').textContent=$('#amt').textContent=tk(price);$('#z-sem').textContent=SEMS[i];
+  var x=40+180*(i%4),y=i<4?80:350,dt=$('#detail');
+  dt.setAttribute('viewBox',(x-12)+' '+(y-12)+' 204 194');dt.innerHTML=sheets[document.documentElement.dataset.theme];
+  if(i>3)$('#zone').classList.add('low');
+
+  // Courses that aren't semester courses: ?skill=basic (AutoCAD & Design) and ?course=admission
+  var SKILL={basic:'AutoCAD, একদম শুরু থেকে',drawing:'AutoCAD ও Drawing',design:'AutoCAD ও Design Guidance'},sk=SKILL[q.get('skill')],
+    other=sk?{name:sk,what:'AutoCAD & Design কোর্স',access:'১ বছর',price:null,page:'autocad.html',buy:'#courses',next:'#work',nextText:'ততক্ষণে অন্যদের কাজ দেখো',bg:'var(--model)',box:'56 56 320 304',art:'<path fill="none" stroke="#fff" stroke-width="5" d="M70 70H570V370H400M340 370H70V70M80 80H560V360H400M340 360H80V80"/><path fill="none" stroke="#fff" stroke-width="5" d="M300 80V150M310 80V150M300 200V240H80M310 200V250H80M310 240H360M310 250H360M410 240H560M410 250H560M430 80V130M440 80V130M430 180V240M440 180V240M190 250V270M200 250V270M190 320V360M200 320V360"/><path fill="none" stroke="#F5A11C" stroke-width="4" d="M300 200H250A50 50 0 0 1 300 150M430 180H380A50 50 0 0 1 430 130M360 240V290A50 50 0 0 0 410 240M200 320H250A50 50 0 0 0 200 270M340 370V310A60 60 0 0 1 400 370"/>'}
+      :q.get('course')==='admission'?{name:'পলিটেকনিক ভর্তি কোর্স',what:'২০২৭ সালের সরকারি পলিটেকনিক ভর্তি পরীক্ষা',access:'ভর্তি শেষ হওয়া পর্যন্ত',price:PRICE.admission,page:'admission.html',buy:'',next:'#try',nextText:'ততক্ষণে কয়েকটা প্রশ্ন চেষ্টা করো',bg:'var(--sheet)',box:'-2 -3 106 106',art:'<path d="M26 0H96V30H26Z" fill="#AFC3E0" stroke="#14233A" stroke-width="1.4"/><path d="M26 30H96V50H26Z" fill="#FDE7C1" stroke="#14233A" stroke-width="1.4"/><path d="M26 50H96V70H26Z" fill="#FDE7C1" stroke="#14233A" stroke-width="1.4"/><path d="M26 70H96V80H26Z" fill="#fff" stroke="#14233A" stroke-width="1.4"/><path d="M26 80H96V90H26Z" fill="#fff" stroke="#14233A" stroke-width="1.4"/><path d="M26 90H96V100H26Z" fill="#fff" stroke="#14233A" stroke-width="1.4"/><path d="M22 0H8M22 5H14M22 10H14M22 15H14M22 20H14M22 25H14M22 30H14M22 35H14M22 40H14M22 45H14M22 50H8M22 55H14M22 60H14M22 65H14M22 70H14M22 75H14M22 80H14M22 85H14M22 90H14M22 95H14M22 100H8" stroke="#14233A" stroke-width="1.2"/>'}:null;
+  if(other){
+    price=other.price;$('#o-name').textContent=other.name;$('#o-what').textContent=other.what;$('#o-access').textContent=other.access;
+    $('#o-price').textContent=$('#amt').textContent=tk(price);
+    $('#back').href=other.page+other.buy;$('#a-free').href=other.page+other.next;$('#a-free').textContent=other.nextText;
+    $('#zone').hidden=true;dt.parentNode.style.background=other.bg;dt.setAttribute('viewBox',other.box);dt.innerHTML=other.art;
+  }
+
+  // Already logged in, or a link to log in and come straight back here
+  var inside=false;try{inside=sessionStorage.getItem('adci-in')==='1'}catch(e){}
+  $('#have').hidden=inside;$('#have-a').href='login.html?next='+encodeURIComponent('checkout.html'+location.search);
+  if(inside){$('#a-free').href='account.html';$('#a-free').textContent='আমার অ্যাকাউন্ট দেখো'}
+
+  // bKash or Nagad
+  function way(){return WAYS[$('input[name=way]:checked').value]}
+  function showWay(){var w=way();
+    $('#how').textContent=w.name+' অ্যাপ থেকে Send Money করে এই নম্বরে ঠিক '+tk(price)+' পাঠাও।';
+    $('#l-num').textContent=w.name+' নম্বর';$('#num').textContent=w.num;
+    $('#t-trx').textContent='টাকা পাঠানোর পর '+w.name+'-এর SMS-এ '+w.id+' লেখা থাকে।';}
+
+  // After support replies: ?fix=id, ?fix=from or ?fix=amount&got=800, and ?wait=… for the waiting screen
+  function read(k){try{return JSON.parse(sessionStorage.getItem(k)||'null')||{}}catch(e){return {}}}
+  function own(o,k){return k&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:null}
+  var pid=/^\w+$/.test(q.get('pay')||'')?q.get('pay'):'me',mine=own(read('adci-pays'),pid)||{},total=price,had=parseInt(q.get('got'),10)||0,
+    fix=['id','from','amount'].indexOf(q.get('fix'))>-1?q.get('fix'):'';
+  if(!fix||!(had>0&&(total==null||had<total)))had=0;
+  if(fix==='amount'&&!had)fix='';
+  if(fix){
+    $('#s1').hidden=true;$('#s2').hidden=fix==='from';$('#stuck').hidden=fix==='amount';
+    $('#s2-pay').hidden=$('#safe').hidden=fix!=='amount';
+    $('#send').textContent='আবার জমা দাও';
+    if(WAYS[mine.way])$('input[name=way][value='+mine.way+']').checked=true;
+    if(had){price=total==null?null:total-had; // part of the money has already arrived
+      $('#o-got').hidden=false;$('#o-got-n').textContent=tk(had);$('#o-sum').textContent='বাকি';$('#o-price').textContent=$('#amt').textContent=tk(price)}
+    if(fix==='amount'){
+      $('#h1').textContent='আরও '+tk(price)+' লাগবে';$('#lead').textContent=tk(had)+' পেয়েছি। বাকি টাকা পাঠিয়ে নতুন Transaction ID দাও।';
+      $('#s2-h').textContent='১. বাকি টাকা পাঠাও';$('#s3-h').textContent='২. নতুন Transaction ID দাও';
+    }else{
+      $('#h1').textContent='পেমেন্ট মেলেনি';
+      $('#lead').textContent=fix==='id'?'এই Transaction ID দিয়ে টাকা পাইনি। SMS মিলিয়ে আবার দাও।':'টাকাটা অন্য নম্বর থেকে এসেছে। যে নম্বর থেকে পাঠিয়েছ, সেটা দাও।';
+      $('#s2-h').textContent='১. কোনটা দিয়ে পাঠিয়েছ?';$('#s3-h').textContent=fix==='id'?'২. SMS মিলিয়ে ঠিক করো':'নম্বরটা ঠিক করো';
+    }
+    document.title=$('#h1').textContent+' | Aesthetic Diploma Care & IT';
+    $('#from').value=/^01[3-9]\d{8}$/.test(mine.from||'')?mine.from:'';$('#trx').value=fix==='amount'?'':mine.trx||'';
+  }
+
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(function(b){var t;b.addEventListener('click',function(){
+    var v=b.dataset.copy==='num'?way().num:price==null?'':String(price);
+    function ok(){$('#copied').className='sr';b.classList.add('ok');b.textContent='হয়েছে';$('#copied').textContent=(b.dataset.copy==='num'?'নম্বর':'টাকার পরিমাণ')+' কপি হয়েছে';
+      clearTimeout(t);t=setTimeout(function(){b.classList.remove('ok');b.textContent='কপি';$('#copied').textContent=''},2000)}
+    function old(){var a=document.createElement('textarea');a.value=v;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+      var done=false;try{done=document.execCommand('copy')}catch(e){}a.remove();b.focus();if(done){ok();return}
+      // copying is blocked: select the text so it can be copied by hand
+      var g=document.createRange();g.selectNodeContents($('#'+b.dataset.copy));var sel=getSelection();sel.removeAllRanges();sel.addRange(g);
+      $('#copied').className='tip';$('#copied').textContent='কপি করা যায়নি। লেখাটা বেছে দেওয়া হয়েছে, চেপে ধরে কপি করো।'}
+    if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(v).then(ok,old);else old();
+  })});
+
+  // Checks: when a field is left, and again on submit
+  var F={
+    name:function(v){return v.trim()?'':'তোমার নাম লেখো।'},
+    phone:function(v){return /^01[3-9]\d{8}$/.test(phone(v))?'':'১১ সংখ্যার মোবাইল নম্বর দাও।'},
+    from:function(v){return !/^01[3-9]\d{8}$/.test(phone(v))?'যে নম্বর থেকে টাকা পাঠিয়েছ, সেই ১১ সংখ্যার নম্বর দাও।':fix==='from'&&phone(v)===mine.from?'এই নম্বর মেলেনি। টাকাটা যে নম্বর থেকে গেছে, সেটা দাও।':''},
+    trx:function(v){v=trx(v);
+      if(/^01\d{9}$/.test(v))return 'এটা মোবাইল নম্বর। SMS থেকে '+way().id+' দাও।';
+      if(!/^[A-Z0-9]{8,12}$/.test(v))return 'SMS থেকে '+way().id+' দেখে ঠিকভাবে লেখো।';
+      if(fix==='amount'&&v===mine.trx)return 'এটা আগের টাকার '+way().id+'। বাকি টাকা পাঠিয়ে নতুনটা দাও।';
+      if(fix==='id'&&v===mine.trx&&$('input[name=way]:checked').value===mine.way)return 'এই '+way().id+' মেলেনি। SMS দেখে আবার লেখো।';
+      return USED.indexOf(v)>-1?'এই Transaction ID আগে জমা হয়েছে। আবার মিলিয়ে দেখো, না মিললে WhatsApp-এ জানাও।':''}
+  };
+  function trx(v){return latin(v).replace(/[\s-]/g,'').toUpperCase()}
+  function check(f){var el=$('#'+f),m=F[f](el.value);$('#e-'+f).textContent=m;el.setAttribute('aria-invalid',!!m);return !m}
+  if(fix){delete F.name;delete F.phone}
+  var auto='';
+  Object.keys(F).forEach(function(f){var el=$('#'+f);
+    el.addEventListener('blur',function(){if(el.value)check(f)});
+    el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true')check(f);save()});
+  });
+  // Most students pay from their own number, so fill it in for them
+  $('#phone').addEventListener('change',function(){var p=phone(this.value),t=$('#from');
+    if(!F.phone(p)&&(!t.value||t.value===auto)){t.value=auto=p;if(t.getAttribute('aria-invalid')==='true')check('from');save()}});
+
+  // Keep what they typed while they switch to the bKash app and back
+  var KEY=fix?'adci-checkout-'+pid:'adci-checkout';
+  function save(){try{sessionStorage.setItem(KEY,JSON.stringify({name:$('#name').value,phone:$('#phone').value,from:$('#from').value,trx:$('#trx').value,way:$('input[name=way]:checked').value}))}catch(e){}}
+  try{var s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s){['name','phone','from','trx'].forEach(function(f){$('#'+f).value=s[f]||''});
+    if(WAYS[s.way])$('input[name=way][value='+s.way+']').checked=true}}catch(e){}
+  document.querySelectorAll('input[name=way]').forEach(function(r){r.addEventListener('change',function(){showWay();if($('#trx').getAttribute('aria-invalid')==='true')check('trx');save()})});
+  showWay();
+
+  // The waiting screen has its own address, so a reload never shows an empty form again
+  function after(it,opened){
+    $('#a-pay').textContent=WAYS[it.way].name+'-এ '+tk(it.price)+', Transaction ID '+it.trx;
+    $('#a-sms').textContent=it.phone+(inside?' নম্বরে SMS যাবে, আর কোর্সটা তোমার অ্যাকাউন্টে খুলে যাবে।':' নম্বরে SMS যাবে। সেটা দিয়ে পাসওয়ার্ড ঠিক করে ক্লাস শুরু করো।');
+    $('#form').hidden=true;$('#back').hidden=true;$('#after').hidden=false;
+    $('#o-got').hidden=true;$('#o-sum').textContent='মোট';$('#o-price').textContent=tk(total);
+    $('#h1').textContent=opened?'কোর্স খুলে গেছে':'পেমেন্ট যাচাই হচ্ছে';
+    $('#lead').textContent=!opened?'তোমাকে আর কিছু করতে হবে না।':inside?'তোমার অ্যাকাউন্ট থেকে ক্লাস শুরু করো।':it.phone+' নম্বরে SMS গেছে। তার লিংক খুলে পাসওয়ার্ড ঠিক করো।';
+    if(opened){$('#a-steps').hidden=true;$('#a-free').hidden=!inside;if(!inside)$('#a-wa').textContent='SMS আসেনি? WhatsApp-এ জানাও'}
+    document.title=$('#h1').textContent+' | Aesthetic Diploma Care & IT';
+  }
+  var wait=own(read('adci-pays'),q.get('wait')),answer=own(read('adci-pay-done'),q.get('wait'));
+  if(wait&&WAYS[wait.way]){
+    if(answer&&answer.why)location.replace('checkout.html?'+wait.link+'&pay='+wait.id+'&fix='+answer.why+(answer.got?'&got='+answer.got:''));
+    else after(wait,!!answer);
+  }
+
+  // Send (design sample: nothing leaves this browser tab)
+  $('#form').addEventListener('submit',function(e){e.preventDefault();
+    var bad=Object.keys(F).filter(function(f){return !check(f)});
+    if(bad.length){$('#'+bad[0]).focus();return}
+    var b=$('#send');b.disabled=true;b.textContent='জমা হচ্ছে…';
+    setTimeout(function(){
+      try{sessionStorage.removeItem(KEY)}catch(e){}
+      // kept in this tab so the support screen (payments.html) can show the same payment
+      var P=read('adci-pays'),d=read('adci-pay-done'),it=Object.assign({who:fix?mine.who||'শিক্ষার্থী':$('#name').value.trim(),phone:fix?mine.phone||'তোমার':phone($('#phone').value),
+        course:$('#o-name').textContent,what:$('#o-what').textContent,fresh:inside?0:1,link:location.search.slice(1).replace(/&?(pay|fix|got|wait)=\w*/g,'')||'dept='+id},fix?mine:{},
+        {id:pid,from:phone($('#from').value),trx:trx($('#trx').value),way:$('input[name=way]:checked').value,price:price,at:'এইমাত্র',left:60,again:fix});
+      if(had){it.had=had;it.total=total;it.what='বাকি টাকা'}
+      P[pid]=it;delete d[pid];
+      try{sessionStorage.setItem('adci-pays',JSON.stringify(P));sessionStorage.setItem('adci-pay-done',JSON.stringify(d));history.replaceState(null,'','?'+it.link+'&wait='+pid)}catch(e){}
+      after(it);
+      window.scrollTo(0,0);$('#h1').focus({preventScroll:true});
+    },700);
+  });
+})();
+</script>
+</body>
+</html>
