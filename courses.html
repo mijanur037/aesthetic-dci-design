@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="পলিটেকনিকের সব সেমিস্টারের কোর্স, এক বিষয়ের কোর্স, ভর্তি কোর্স ও AutoCAD কোর্স, দামসহ এক পাতায়।">
+<title>সব কোর্স | Aesthetic Diploma Care & IT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,100..800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* Chosen department: ?dept=computer in the link wins, then the last visit, then Architecture */
+(function(){
+  var t={architecture:'plan',civil:'frame',computer:'board',electronics:'loop',electrical:'wiring',mechanical:'gears',power:'pistons',automobile:'wheels'},d=null;
+  try{d=localStorage.getItem('adci-dept')}catch(e){}
+  d=new URLSearchParams(location.search).get('dept')||d;
+  if(t[d])try{localStorage.setItem('adci-dept',d)}catch(e){} // a link's department is remembered too
+  window.ADCI={themeOf:t,dept:t[d]?d:null};
+  document.documentElement.dataset.theme=t[d]||'plan';
+})();
+</script>
+<style>
+/* ---------- Tokens: base colours come from the logo.
+   --film, --tint, --wash and --deep are the only colours a department changes. ---------- */
+:root{
+  --film:#EFF3F9;          /* drafting film */
+  --sheet:#FFFFFF;
+  --ink:#14233A;
+  --deep:#24426B;          /* Architecture: set-square outline */
+  --tint:#AFC3E0;          /* Architecture: set-square body */
+  --wash:#DBE5F3;
+  --pencil:#F5A11C;
+  --pencil-deep:#E08E08;
+  --eraser:#BF2F1A;
+  --graphite:#506074;
+  --line:color-mix(in srgb,var(--deep) 24%,#fff);
+  --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
+  --model:#0D1828;         /* AutoCAD model space */
+  --model-line:#2B3D57;
+  --model-text:#C9D7EA;
+
+  --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
+  --body:"Hind Siliguri","Anek Bangla",system-ui,sans-serif;
+  --wrap:1240px;
+  --gut:16px;
+  /* where a semester label and its highlight sit inside each drawing */
+  --pick:0; --pick-b:var(--pick); --pick-r:0; --lab:flex-start; --lab-pad:14%;
+}
+[data-theme=frame] {--film:#F1F4F3;--tint:#BFC9C6;--wash:#E1E8E5;--deep:#3A4847;--pick:5% 6%;--pick-b:5% 6% 17%;--lab:center;--lab-pad:0}
+[data-theme=board] {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:12.4% 12.2%;--lab:center;--lab-pad:0}
+[data-theme=wiring]{--film:#F4F1FA;--tint:#C9B8E6;--wash:#E7DFF4;--deep:#4A2F7D;--pick:8.2% 7.8% 11.8%;--pick-b:11.8% 7.8% 8.2%;--lab-pad:7%}
+[data-theme=gears] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:2.9% 5.6%;--pick-r:50%;--lab:center;--lab-pad:0}
+/* Electronics shares Computer's colours; Power and Automobile share Mechanical's */
+[data-theme=loop]   {--film:#EDF6F1;--tint:#9FD3B8;--wash:#D5EDE1;--deep:#0E5A40;--pick:17.6% 14.4%;--lab:center;--lab-pad:0}
+[data-theme=pistons]{--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:7.1% 13.3% 25.9%;--pick-b:25.9% 13.3% 7.1%;--lab:center;--lab-pad:0}
+[data-theme=wheels] {--film:#F9F2EF;--tint:#E2B3A4;--wash:#F5E0D9;--deep:#722E20;--pick:11.2% 13.3%;--pick-r:50%;--lab:center;--lab-pad:0}
+body,.free,.plan,.void,.player{transition:background-color .35s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--film);color:var(--ink);font:400 17px/1.7 var(--body);padding-bottom:72px}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+a{color:inherit}
+svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--pencil);outline-offset:3px}
+.skip{position:absolute;left:8px;top:-60px;background:var(--ink);color:#fff;padding:10px 16px;z-index:50}
+.skip:focus{top:8px}
+
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.28;text-wrap:balance}
+h2{font-size:clamp(28px,4.4vw,46px)}
+.lead{margin-top:10px;font-size:clamp(17px,1.6vw,20px);color:var(--graphite);max-width:36em}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;
+  font:600 18px/1.3 var(--display);text-decoration:none;border:2px solid transparent;border-radius:2px;cursor:pointer;
+  transition:background-color .18s,color .18s,border-color .18s,transform .12s}
+.btn:active{transform:translateY(1px)}
+.btn-main{background:var(--pencil);color:var(--ink)}
+.btn-main:hover{background:var(--pencil-deep)}
+.btn-line{border-color:var(--deep);color:var(--deep);background:transparent}
+.btn-line:hover{background:var(--deep);color:#fff}
+/* ---------- Header ---------- */
+.top{position:sticky;top:0;z-index:20;background:var(--sheet);border-bottom:1.5px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;min-height:44px;gap:10px;text-decoration:none;margin-right:auto}
+.brand svg{width:40px;height:40px;flex:none}
+.brand b{display:block;font:800 20px/1 var(--display);letter-spacing:.01em}
+.brand span span{display:block;font:500 13px/1.3 var(--display);color:var(--graphite)}
+.menu-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:none;border:1.5px solid var(--deep);border-radius:2px;
+  font:600 16px/1 var(--display);color:var(--deep);cursor:pointer}
+.nav{display:none}
+.nav.open{display:block;position:absolute;inset:100% 0 auto 0;background:var(--sheet);border-bottom:1.5px solid var(--ink);padding:8px var(--gut) 16px}
+.nav a{display:flex;align-items:center;min-height:48px;font:500 18px/1.3 var(--display);text-decoration:none;border-bottom:1px solid var(--line)}
+.nav a:hover{color:var(--eraser)}
+.nav .btn{margin-top:14px;border-bottom:0}
+.nav .btn:hover{color:var(--ink)}
+/* ---------- Shared pieces ---------- */
+.sec{padding:64px 0}
+.steps{margin-top:28px;border-left:1.6px solid var(--eraser);margin-left:8px}
+.steps li{position:relative;padding:0 0 28px 28px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-9px;top:14px;width:16px;height:1.8px;background:var(--eraser);transform:rotate(-45deg)}
+.steps em{display:block;font:600 15px/1.5 var(--display);color:var(--eraser);font-style:normal}
+.steps h3{font-size:22px}
+.steps p{color:var(--graphite);max-width:34em}
+.folds{border-top:1.5px solid var(--ink)}
+.folds details{border-bottom:1.5px solid var(--ink)}
+.folds summary{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;cursor:pointer;list-style:none;font:600 20px/1.4 var(--display)}
+.folds summary::-webkit-details-marker{display:none}
+.folds summary::after{content:"";flex:none;width:12px;height:12px;margin:0 6px 5px auto;border:solid var(--deep);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .18s}
+.folds details[open] summary::after{transform:translateY(5px) rotate(-135deg)}
+.folds summary:hover{color:var(--deep)}
+.folds .in{padding:0 0 18px}
+.folds p.in{max-width:40em}
+.hint{margin-top:10px;font-size:15px;color:var(--graphite)}
+.dock{position:fixed;inset:auto 0 0 0;z-index:19;display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px var(--gut) calc(8px + env(safe-area-inset-bottom));
+  background:var(--sheet);border-top:1.5px solid var(--ink);transition:transform .22s}
+.dock.away{transform:translateY(110%);visibility:hidden}
+.dock .btn{min-height:48px;padding:6px 18px}
+/* ---------- Footer ---------- */
+.foot{background:var(--ink);color:var(--model-text);padding:48px 0 32px}
+.foot-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px}
+.foot-grid>div{grid-column:1/-1}
+.foot-go{display:flex;flex-wrap:wrap;gap:0 20px}
+.foot h3{color:#fff;font-size:22px}
+.foot a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.foot a:hover{color:#fff}
+.foot li a{text-decoration:none}
+
+/* ---------- Information pages: one column of facts next to its heading ---------- */
+body{padding-bottom:0}
+.nav [aria-current]{color:var(--deep);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:7px}
+.page{padding-top:28px;padding-bottom:72px}
+h1{font-size:clamp(36px,5.6vw,66px);font-weight:800;line-height:1.16}
+section{padding-top:52px;scroll-margin-top:8px}
+.split h2{font-size:clamp(27px,3.4vw,40px)}
+.split>*{min-width:0}
+.do{display:inline-flex;align-items:center;min-height:44px;font:600 18px/1.3 var(--display);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.do:hover{color:var(--deep)}
+.rows{border-top:1.5px solid var(--ink);margin-top:20px}
+.rows>*{padding:14px 0;border-bottom:1px solid var(--line)}
+.rows b,.rows dt{display:block;font:700 20px/1.4 var(--display)}
+.rows p,.rows dd{color:var(--graphite);max-width:40em}
+.rows time{display:block;font:600 16px/1.5 var(--display);color:var(--eraser)}
+.field label{display:block;font:600 16px/1.5 var(--display);margin-bottom:4px}
+.field select{width:100%;min-height:50px;padding:8px 12px;border:1.5px solid var(--deep);border-radius:2px;background:#fff;color:var(--ink);font:500 17px/1.4 var(--body)}
+.depts{border-bottom:1.5px solid var(--ink);padding-top:12px;background:var(--wash);transition:background-color .35s}
+.depts legend{font:600 17px/1.4 var(--display);margin-bottom:8px;padding:0 var(--gut)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px var(--gut) 0;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{position:relative;flex:none;scroll-snap-align:start;cursor:pointer}
+.tab input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tab span{display:flex;align-items:center;min-height:46px;padding:0 16px;border:1.5px solid var(--deep);border-bottom:0;border-radius:3px 3px 0 0;
+  font:500 17px/1.2 var(--display);background:transparent;transition:background-color .18s}
+.tab:hover span{background:var(--sheet)}
+.tab input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.tab input:focus-visible+span{outline:3px solid var(--pencil);outline-offset:-3px}
+.sched ul{border:1.5px solid var(--ink);background:var(--sheet)}
+.sched li+li{border-top:1.5px solid var(--ink)}
+.sched a{display:grid;gap:2px 24px;padding:16px;text-decoration:none;transition:background-color .18s}
+.sched a:hover{background:var(--wash)}
+.sched b{font:700 20px/1.4 var(--display)}
+.sched a span{color:var(--graphite)}
+.sched a strong{font:700 19px/1.4 var(--display);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+/* Eight semesters side by side, under a dimension line drawn to scale: one column is one semester */
+.sems{display:grid;grid-template-columns:1fr 1fr;gap:1.5px;background:var(--ink);border:1.5px solid var(--ink);margin-top:20px}
+.sems a{display:flex;flex-direction:column;background:var(--sheet);padding:14px 16px 16px;text-decoration:none;transition:background-color .18s}
+.sems a:hover{background:var(--wash)}
+.sems a:focus-visible{outline-offset:-4px}
+.sems b{font:800 38px/1.15 var(--display)}
+.sems span{color:var(--graphite);line-height:1.45}
+.sems strong{margin-top:auto;padding-top:12px;font:700 19px/1.4 var(--display);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.sems .train{background:var(--wash) repeating-linear-gradient(-45deg,var(--hatch) 0 1px,transparent 1px 9px)}
+.sems .train span,.sems .train strong{color:var(--ink)}
+.span4{display:none}
+#one .field{margin-top:20px}
+#semester{padding-top:36px}
+.split .sched{margin-top:20px}
+.page .hint a{display:inline-flex;align-items:center;min-height:44px}
+.ask{margin-top:52px;display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;font:600 20px/1.5 var(--display)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (min-width:700px){
+  :root{--gut:28px}
+  .foot-grid{grid-template-columns:1.6fr 1fr 1fr;gap:28px}
+  .foot-grid>div{grid-column:auto}
+  .rows>:is(div,li){display:grid;grid-template-columns:200px 1fr;gap:4px 20px;align-items:baseline}
+  .sems{grid-template-columns:repeat(4,1fr)}
+  .sched a{grid-template-columns:1.1fr 1.4fr 110px;align-items:center;padding:16px 20px}
+  .sched a strong{text-align:right}
+}
+@media (min-width:1024px){
+  html{scroll-padding-top:72px}
+  .menu-btn{display:none}
+  .top .wrap{min-height:72px}
+  .nav,.nav.open{display:flex;position:static;align-items:center;gap:26px;padding:0;border:0}
+  .nav a{border:0;font-size:17px;min-height:44px}
+  .nav .btn{margin:0;min-height:44px;padding:6px 18px}
+  .page{padding-top:52px}
+  section{padding-top:72px}
+  .split{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px;align-items:start}
+  .depts fieldset{display:flex;align-items:flex-end;gap:20px;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
+  .depts legend{float:left;padding:0 0 10px;margin:0;white-space:nowrap}
+  .tabs{padding-inline:0;gap:4px;flex:1}
+  .tab span{padding:0 clamp(8px,calc(1.7vw - 8px),17px)}
+  .split .sched{margin-top:8px}
+  #one .field{max-width:320px}
+  #semester{padding-top:44px}
+  .sems{grid-template-columns:repeat(8,1fr);margin-top:0}
+  .sems b{font-size:44px}
+  .span4{display:flex;align-items:center;gap:14px;margin-top:28px;height:34px;color:var(--eraser);font:600 16px/1 var(--display);position:relative}
+  .span4::before,.span4::after{content:"";flex:1;height:14px;background:
+    linear-gradient(var(--eraser),var(--eraser)) 0 50%/100% 1.6px no-repeat}
+  .span4 i{position:absolute;top:16px;width:16px;height:1.8px;margin-left:-8px;background:var(--eraser);transform:rotate(-45deg)}
+  .span4 i:first-of-type{left:1px}.span4 i:last-of-type{left:calc(100% - 1px)}
+}
+</style>
+</head>
+<body>
+<script src="preview.js"></script>
+<a class="skip" href="#main">মূল অংশে যাও</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="homepage.html" aria-label="Aesthetic Diploma Care & IT, হোম">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M6 5V42H43Z" fill="#AFC3E0" stroke="#24426B" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M14 25V34H23Z" fill="#fff" stroke="#24426B" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M16 6 41 31" stroke="#F5A11C" stroke-width="6"/><path d="M12.6 2.6 16.5 6.5" stroke="#BF2F1A" stroke-width="6"/>
+        <path d="M38.9 33.1 43.1 28.9 46 36Z" fill="#14233A"/>
+      </svg>
+      <span><b>AESTHETIC</b><span>Diploma Care & IT</span></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">মেনু</button>
+    <nav class="nav" id="nav" aria-label="প্রধান মেনু">
+      <a href="courses.html" aria-current="page">সব কোর্স</a>
+      <a href="autocad.html">AutoCAD & Design</a>
+      <a href="admission.html">ভর্তি কোর্স</a>
+      <a href="people.html">শিক্ষক ও ফলাফল</a>
+      <a href="login.html">লগইন</a>
+      <a class="btn btn-main" href="homepage.html#free">ফ্রি ক্লাস দেখো</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- The same department tabs as the homepage: they change the colours and the course list -->
+<div class="depts"><fieldset>
+  <legend>তুমি কোন ডিপার্টমেন্টে?</legend>
+  <div class="tabs" id="tabs"></div>
+</fieldset><p class="sr" id="say" aria-live="polite"></p></div>
+
+<div class="wrap page">
+  <h1>সব কোর্স</h1>
+  <p class="lead">পুরো সেমিস্টার নাও, নয়তো শুধু যে বিষয়টা দরকার।</p>
+
+  <section id="semester">
+    <h2><span class="dn"></span>, পুরো সেমিস্টার</h2>
+    <p class="lead">সব বিষয়ের রেকর্ডেড ক্লাস, সাপ্তাহিক লাইভ, নোট, সাজেশন ও কুইজ একসাথে।</p>
+    <div class="span4" aria-hidden="true"><i></i>৪ বছর<i></i></div>
+    <div class="sems" id="sems"></div>
+  </section>
+
+  <section class="split" id="one">
+    <div>
+      <h2>শুধু একটা বিষয়</h2>
+      <p class="lead">রেফার্ড থাকলে পুরো সেমিস্টার নিতে হবে না।</p>
+      <div class="field"><label for="sem">কোন সেমিস্টারের বিষয়?</label><select id="sem"></select></div>
+    </div>
+    <div class="sched"><ul id="subs"></ul></div>
+  </section>
+
+  <section class="split" id="more">
+    <div>
+      <h2>আলাদা কোর্স</h2>
+      <p class="lead">SSC-র পরের ভর্তি, আর যেকোনো ডিপার্টমেন্টের জন্য AutoCAD।</p>
+    </div>
+    <div class="sched"><ul>
+      <li><a href="admission.html"><b>পলিটেকনিক ভর্তি কোর্স</b><span>SSC-র পর ভর্তি পরীক্ষার প্রস্তুতি</span><strong>৳২,৯৯৯</strong></a></li>
+      <li><a href="autocad.html#courses"><b>AutoCAD, একদম শুরু থেকে</b><span>স্ক্রিন চেনা থেকে পুরো একটা ফ্লোর প্ল্যান</span><strong>৳X,XXX</strong></a></li>
+      <li><a href="autocad.html#courses"><b>AutoCAD ও Drawing</b><span>কলাম, ফুটিং আর সেকশনের ডিটেইল ড্রইং</span><strong>৳X,XXX</strong></a></li>
+      <li><a href="autocad.html#courses"><b>AutoCAD ও Design Guidance</b><span>নিজের ডিজাইন করা বাড়ির প্ল্যান ও এলিভেশন</span><strong>৳X,XXX</strong></a></li>
+    </ul></div>
+  </section>
+
+  <p class="ask">কোনটা নেবে বুঝতে পারছো না? <a class="do" href="https://wa.me/8801306770034">WhatsApp-এ জিজ্ঞেস করো</a></p>
+  <p class="hint">বিষয় ও দাম নমুনা। ৭ দিনের মধ্যে, ২০%-এর কম দেখে থাকলে <a href="rules.html#refund">টাকা ফেরত</a>।</p>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
+    <ul><li><a href="courses.html">সব কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
+    <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  // Sample data, the same as course.html. Replace with the subjects that are actually recorded
+  var PRICE={full:'৳৯৯৯',one:'৳৩৫০'};
+  var SEMS=['১ম','২য়','৩য়','৪র্থ','৫ম','৬ষ্ঠ','৭ম'];
+  var TOPICS={
+    'Technical Drawing':'Plan, Section, Isometric drawing','Architectural Design':'Site, Furniture layout, Plan',
+    'Structural Mechanics':'Load, Beam, Shear force','Surveying':'Chain survey, Levelling, Contour',
+    'Python Programming':'Variable, Loop, Function','Digital Electronics-1':'Number system, Logic gate, Flip-flop',
+    'Electrical Circuits':'Ohm\'s law, Series ও Parallel circuit','Electronic Device and Circuit':'Diode, Rectifier, Transistor',
+    'Basic Electronics':'Diode circuit, Rectifier, Transistor','Thermodynamics':'System, Carnot cycle, First law',
+    'Refrigeration & AC':'Compression cycle, Compressor','Power Plant':'Boiler, Turbine, Generator',
+    'Automobile Engine':'Four-stroke cycle, Fuel system','Mathematics-3':'Limit, Differentiation, Integration',
+    'Physics-2':'তাপ, আলো, চুম্বকত্ব'
+  };
+  var COMMON=['Mathematics-3','Physics-2'];
+  var DEPTS=[
+    ['architecture','Architecture','Technical Drawing','Architectural Design'],
+    ['civil','Civil','Structural Mechanics','Surveying'],
+    ['computer','Computer','Python Programming','Digital Electronics-1'],
+    ['electrical','Electrical','Electrical Circuits','Electronic Device and Circuit'],
+    ['electronics','Electronics','Basic Electronics','Digital Electronics-1'],
+    ['mechanical','Mechanical','Thermodynamics','Refrigeration & AC'],
+    ['power','Power','Thermodynamics','Power Plant'],
+    ['automobile','Automobile','Thermodynamics','Automobile Engine']
+  ];
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function link(href,parts){var a=el('a');a.href=href;parts.forEach(function(p){a.appendChild(el(p[0],null,p[1]));a.appendChild(document.createTextNode(' '))});return a}
+
+  var tabs=$('#tabs'),sem=$('#sem'),now=0;
+  DEPTS.forEach(function(d,i){
+    if(d[0]===ADCI.dept)now=i;
+    var l=el('label','tab');l.innerHTML='<input type="radio" name="dept" value="'+i+'"><span>'+d[1]+'</span>';tabs.appendChild(l);
+  });
+  tabs.querySelectorAll('input')[now].checked=true;
+  SEMS.forEach(function(s,i){var o=el('option',null,s+' সেমিস্টার');o.value=i+1;sem.appendChild(o)});
+  sem.value=3;
+
+  function subjects(){
+    var d=DEPTS[now],ul=$('#subs');ul.textContent='';
+    d.slice(2).concat(COMMON).forEach(function(s,k){
+      var li=el('li');li.appendChild(link('course.html?dept='+d[0]+'&sem='+sem.value+'&subject='+k,[['b',s],['span',TOPICS[s]],['strong',PRICE.one]]));ul.appendChild(li);
+    });
+  }
+  function show(){
+    var d=DEPTS[now],box=$('#sems');
+    document.documentElement.dataset.theme=ADCI.themeOf[d[0]];
+    $('.dn').textContent=d[1];box.textContent='';
+    SEMS.forEach(function(s,i){box.appendChild(link('course.html?dept='+d[0]+'&sem='+(i+1),[['b',s],['span','সেমিস্টার'],['strong',PRICE.full]]))});
+    var t=link('autocad.html',[['b','৮ম'],['span','ইন্ডাস্ট্রিয়াল ট্রেনিং'],['strong','AutoCAD']]);t.className='train';box.appendChild(t);
+    subjects();
+  }
+  sem.addEventListener('change',subjects);
+  tabs.addEventListener('change',function(e){
+    now=+e.target.value;
+    try{localStorage.setItem('adci-dept',DEPTS[now][0])}catch(x){}
+    // keep the address in step, so refreshing or sharing the link shows the same department
+    try{var u=new URL(location.href);u.searchParams.set('dept',DEPTS[now][0]);history.replaceState(null,'',u)}catch(x){}
+    show();
+    $('#say').textContent=DEPTS[now][1]+' ডিপার্টমেন্টের কোর্স দেখানো হচ্ছে।';
+    e.target.parentNode.scrollIntoView({block:'nearest',inline:'center'});
+  });
+  show();
+  if(now){var on=tabs.children[now];tabs.scrollLeft=on.offsetLeft-(tabs.clientWidth-on.offsetWidth)/2}
+
+  var mb=document.querySelector('.menu-btn'),nav=document.querySelector('#nav');
+  function menu(o){nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'বন্ধ':'মেনু'}
+  mb.addEventListener('click',function(){menu(!nav.classList.contains('open'))});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);mb.focus()}});
+})();
+</script>
+</body>
+</html>

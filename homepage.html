@@ -195,15 +195,16 @@ figcaption{font-size:14px;color:var(--graphite)}
 .player figcaption{padding:0 16px 14px}
 
 /* ---------- Department courses, laid out like a drawing schedule ---------- */
-.sched{margin-top:64px}
-.sched h3{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
-.sched ul{border:1.5px solid var(--ink)}
+.sched-sec{padding-bottom:64px}
+.sched-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px;margin-bottom:12px}
+.sched-head .people-go{margin-top:0}
+.sched ul{border:1.5px solid var(--ink);background:var(--sheet)}
 .sched li+li{border-top:1.5px solid var(--ink)}
-.sched a{display:grid;gap:2px 24px;padding:16px;text-decoration:none;transition:background-color .18s}
-.sched a:hover{background:var(--wash)}
+.sched li a{display:grid;gap:2px 24px;padding:16px;text-decoration:none;transition:background-color .18s}
+.sched li a:hover{background:var(--wash)}
 .sched b{font:700 20px/1.4 var(--display)}
-.sched a span{color:var(--graphite)}
-.sched a strong{font:700 19px/1.4 var(--display);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
+.sched li a span{color:var(--graphite)}
+.sched li a strong{font:700 19px/1.4 var(--display);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
 
 /* ---------- Lesson screen drawing ---------- */
 .c1,.c2,.c3,.c4{fill:none;vector-effect:non-scaling-stroke}
@@ -308,8 +309,8 @@ figcaption{font-size:14px;color:var(--graphite)}
   .cell:nth-child(5){border-right:1.5px solid var(--ink)}
   .founder{grid-template-columns:220px 1fr;align-items:start}
   .proof{grid-template-columns:repeat(3,1fr)}
-  .sched a{grid-template-columns:1.1fr 1.4fr 170px;align-items:center;padding:18px 20px}
-  .sched a strong{text-align:right}
+  .sched li a{grid-template-columns:1.1fr 1.4fr 170px;align-items:center;padding:18px 20px}
+  .sched li a strong{text-align:right}
   .foot-grid{grid-template-columns:1.6fr 1fr 1fr;gap:28px}
   .foot-grid>div{grid-column:auto}
   .form{padding:28px}
@@ -334,6 +335,7 @@ figcaption{font-size:14px;color:var(--graphite)}
   .cell,.cell:nth-child(n){border-bottom:0;border-right:1.5px solid var(--ink)}
   .tblock .btn{padding-inline:28px;min-height:84px}
   .sec{padding:96px 0}
+  .sched-sec{padding-bottom:96px}
   .run-grid{grid-template-columns:1fr 1.05fr;gap:72px}
   .player{position:sticky;top:104px}
   .ruler{flex-direction:row;height:190px;padding:44px 0 0}
@@ -367,7 +369,7 @@ figcaption{font-size:14px;color:var(--graphite)}
     </a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">মেনু</button>
     <nav class="nav" id="nav" aria-label="প্রধান মেনু">
-      <a href="#finder">সেমিস্টার কোর্স</a>
+      <a href="courses.html">সব কোর্স</a>
       <a href="autocad.html">AutoCAD & Design</a>
       <a href="admission.html">ভর্তি কোর্স</a>
       <a href="people.html">শিক্ষক ও ফলাফল</a>
@@ -394,7 +396,7 @@ figcaption{font-size:14px;color:var(--graphite)}
         <p class="lead" id="lead">রেকর্ডেড ক্লাস দেখো নিজের সময়ে, আর প্রতি সপ্তাহে লাইভে এসে প্রশ্ন করো। পলিটেকনিক শিক্ষার্থীদের জন্য Aesthetic এখন অনলাইনে।</p>
         <div class="hero-cta">
           <a class="btn btn-main" href="#free">ফ্রি ক্লাস দেখো</a>
-          <a class="btn btn-line" href="autocad.html">AutoCAD & Design</a>
+          <a class="btn btn-line" href="courses.html">সব কোর্স দেখো</a>
         </div>
       </div>
 
@@ -419,6 +421,19 @@ figcaption{font-size:14px;color:var(--graphite)}
       <div class="cell"><span>দাম</span><strong class="price" id="tb-price">৳৯৯৯ থেকে</strong></div>
       <a class="btn btn-main" id="tb-go" href="#free">কোর্সটি দেখো</a>
     </div>
+  </div>
+</section>
+
+<!-- COURSES: what can be bought, for the chosen department and semester -->
+<section class="sched-sec" id="courses">
+  <div class="wrap sched">
+    <div class="sched-head"><h2><span id="sc-dept"></span>-এর কোর্স</h2><a class="people-go" href="courses.html">সব কোর্স দেখো</a></div>
+    <ul>
+      <li><a href="course.html"><b id="sc-full"></b><span>সব বিষয় একসাথে, সাপ্তাহিক লাইভসহ</span><strong>৳৯৯৯ থেকে</strong></a></li>
+      <li><a href="course.html"><b id="sc-one"></b><span>রেফার্ড থাকলে শুধু এই বিষয়টাই নাও</span><strong>৳৩৫০</strong></a></li>
+      <li><a href="autocad.html#courses"><b id="sc-skill"></b><span>নিজের ড্রইং জমা দাও, সার্টিফিকেট নাও</span><strong>কোর্সটি দেখো</strong></a></li>
+      <li><a href="admission.html"><b>পলিটেকনিক ভর্তি কোর্স</b><span>SSC-র পর ভর্তি পরীক্ষার প্রস্তুতি</span><strong>৳২,৯৯৯</strong></a></li>
+    </ul>
   </div>
 </section>
 
@@ -452,14 +467,6 @@ figcaption{font-size:14px;color:var(--graphite)}
       <figcaption>শিক্ষার্থীর স্ক্রিনের নমুনা</figcaption>
     </figure>
   </div>
-  <div class="wrap"><div class="sched">
-    <h3><span id="sc-dept"></span>-এর কোর্স</h3>
-    <ul>
-      <li><a href="course.html"><b id="sc-full"></b><span>সব বিষয় একসাথে, সাপ্তাহিক লাইভসহ</span><strong>৳৯৯৯ থেকে</strong></a></li>
-      <li><a href="course.html"><b id="sc-one"></b><span>রেফার্ড থাকলে শুধু এই বিষয়টাই নাও</span><strong>বিষয়টি দেখো</strong></a></li>
-      <li><a href="autocad.html#courses"><b id="sc-skill"></b><span>নিজের ড্রইং জমা দাও, সার্টিফিকেট নাও</span><strong>কোর্সটি দেখো</strong></a></li>
-    </ul>
-  </div></div>
 </section>
 
 <!-- ADMISSION: the 100 marks drawn to scale -->
@@ -539,7 +546,7 @@ figcaption{font-size:14px;color:var(--graphite)}
 <footer class="foot">
   <div class="wrap foot-grid">
     <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
-    <ul><li><a href="#finder">সেমিস্টার কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
+    <ul><li><a href="courses.html">সব কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
     <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
   </div>
 </footer>

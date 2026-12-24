@@ -196,7 +196,7 @@ section+section{margin-top:52px}
 
 <main id="main" class="wrap page">
   <section>
-    <div><h1 id="h1" tabindex="-1">আমার কোর্স</h1><a class="help" id="add" href="homepage.html#finder">আরও কোর্স দেখো</a></div>
+    <div><h1 id="h1" tabindex="-1">আমার কোর্স</h1><a class="help" id="add" href="courses.html">আরও কোর্স দেখো</a></div>
     <div class="body">
       <article class="crs">
         <div class="what">
@@ -290,7 +290,7 @@ section+section{margin-top:52px}
   if(done>=total)$('#go').textContent='আবার দেখো';
   $('#go').href='class.html?dept='+id+'&sem='+n+(one?'&subject='+k:'');
   $('#pay-tk').textContent=one?'৳৩৫০':'৳৯৯৯';$('#i-dept').textContent=name;
-  $('.brand').href='homepage.html?dept='+id;$('#add').href='homepage.html?dept='+id+'#finder';
+  $('.brand').href='homepage.html?dept='+id;$('#add').href='courses.html?dept='+id;
 
   function count(){var c=$('#devs').children.length;$('#d-count').textContent=c>1?'দুটি ডিভাইসেই লগইন করা আছে। নতুন ডিভাইসে ঢুকতে আগে একটা থেকে লগআউট করো।':'একটা ডিভাইসে লগইন করা আছে। আরেকটাতে ঢুকতে পারবে।'}
   $('#devs .do').addEventListener('click',function(){this.closest('li').remove();count();$('#d-h').focus({preventScroll:true})});
