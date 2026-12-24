@@ -98,6 +98,8 @@ h2{font-size:clamp(28px,4.4vw,46px)}
 .player{border:1.5px solid var(--ink);background:var(--film);align-self:start}
 .screen{position:relative;aspect-ratio:16/9;background:var(--model);overflow:hidden}
 .screen svg{width:100%;height:100%}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play[hidden]{display:none}
 .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--pencil);display:grid;place-items:center}
 .play svg{width:26px;height:26px;margin-left:4px}
 .tick{width:22px;height:22px;flex:none;border:1.6px solid var(--deep);display:grid;place-items:center}
@@ -159,14 +161,6 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
 
 /* lesson */
 .vid{border:1.5px solid var(--ink);background:var(--model);scroll-margin-top:16px}
-.screen .mark{position:absolute;left:66%;top:78%;z-index:2;pointer-events:none;font:500 14px/1 var(--display);color:#fff;opacity:.42}
-.play.on{opacity:0}
-.play.on:focus-visible,.screen:hover .play.on{opacity:1}
-.ctl{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:4px 14px;color:#fff}
-.ctl input{width:100%;height:44px;margin:0;accent-color:var(--pencil);cursor:pointer}
-.ctl span{font:500 15px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ctl button{min-width:52px;min-height:44px;background:none;border:0;color:#fff;font:600 16px/1 var(--display);cursor:pointer}
-.ctl button:hover{color:var(--pencil)}
 .now{display:grid;gap:16px;margin-top:18px}
 .now h1{font-size:clamp(28px,3.6vw,42px);font-weight:800;line-height:1.25;outline-offset:6px}
 .now h1+p{margin-top:2px;color:var(--graphite)}
@@ -247,18 +241,12 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     <figure class="vid" id="vid">
       <div class="screen">
         <svg id="screen" viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
-        <span class="mark" id="mark" aria-hidden="true">01XXXXXXXXX</span>
-        <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-i" fill="#14233A"/></svg></button>
-      </div>
-      <div class="ctl">
-        <input type="range" id="seek" min="0" step="1" aria-label="ভিডিওর সময়">
-        <span id="time"></span>
-        <button type="button" id="speed">1×</button>
+        <button class="play" id="play" type="button" aria-label="ক্লাস চালাও"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 22 12 4 22Z" fill="#14233A"/></svg></button>
       </div>
     </figure>
 
     <div class="now">
-      <div><h1 id="h1" tabindex="-1"></h1><p id="sub"></p></div>
+      <div><h1 id="h1" tabindex="-1"></h1><p id="sub" role="status"></p></div>
       <button class="btn btn-main" type="button" id="next"></button>
     </div>
 
@@ -299,7 +287,6 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
   function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function len(s,j){return (12+(s*5+j*3)%11)*60+(s*17+j*23)%60}
-  function clock(t){t=Math.floor(t);return bn(Math.floor(t/60)+':'+('0'+t%60).slice(-2))}
 
   // Every lesson in order
   var L=[];mine.forEach(function(s){LESSONS[all[s]].forEach(function(name,j){L.push({key:s+'-'+j,s:s,j:j,name:name,len:len(s,j)})})});
@@ -334,34 +321,20 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     $('#p-bar').style.width=$('#p-tick').style.left=w;
   }
 
-  // Player: a stand-in for the Bunny player
-  var cur=0,pos=0,rate=1,timer=null,play=$('#play'),seek=$('#seek');
+  // Player: classes play from YouTube with YouTube's own controls, and nothing may cover them.
+  // Each lesson keeps its own video source, so paid classes can move to our own storage later
+  var cur=0,pos=0,play=$('#play');
   function card(l){return '<path class="c4" d="M48 250H592"/><path class="c3" d="M48 242V258M592 242V258"/><text class="ct" x="48" y="56">'+all[l.s].replace('&','&amp;')+'</text><text x="48" y="92" fill="#fff" style="font:700 30px var(--display)">'+l.name.replace('&','&amp;')+'</text>'}
-  function show(){seek.value=pos;seek.setAttribute('aria-valuetext',clock(pos)+' / '+clock(L[cur].len));$('#time').textContent=clock(pos)+' / '+clock(L[cur].len)}
-  function run(on){
-    clearInterval(timer);timer=null;
-    if(on){if(pos>=L[cur].len)pos=0;timer=setInterval(function(){pos=Math.min(L[cur].len,pos+rate/4);show();if(pos>=L[cur].len)run(false)},250)}
-    else{P.at[L[cur].key]=Math.floor(pos);save()}
-    play.classList.toggle('on',on);play.setAttribute('aria-label',on?'থামাও':'ক্লাস চালাও');
-    $('#play-i').setAttribute('d',on?'M4 2H10V22H4ZM14 2H20V22H14Z':'M4 2 22 12 4 22Z');play.firstElementChild.style.marginLeft=on?0:'';
-  }
-  $('.screen').addEventListener('click',function(){run(!timer)}); // the button, or anywhere on the picture
-  seek.addEventListener('input',function(){pos=+seek.value;show()});
-  seek.addEventListener('change',function(){P.at[L[cur].key]=pos;save()});
-  var RATES=[1,1.25,1.5,2];
-  $('#speed').addEventListener('click',function(){rate=RATES[(RATES.indexOf(rate)+1)%4];speed()});
-  function speed(){$('#speed').textContent=rate+'×';$('#speed').setAttribute('aria-label','ভিডিওর গতি '+rate+'×')}
-  speed();
-  // The student's own number moves around the picture, which discourages sharing recordings
-  var SPOTS=[[66,78],[6,60],[60,14],[8,84],[36,88],[70,42]],sp=0;
-  setInterval(function(){sp=(sp+1)%SPOTS.length;$('#mark').style.left=SPOTS[sp][0]+'%';$('#mark').style.top=SPOTS[sp][1]+'%'},7000);
+  function stop(){var f=$('.screen iframe');if(f)f.remove();play.hidden=false}
+  play.addEventListener('click',function(){
+    $('#sub').textContent='ডিজাইনের নমুনা। আসল সাইটে এখানে YouTube-এর ভিডিও চলবে।'});
 
   // Opening a lesson
   function go(x,push){
-    if(timer)run(false);
+    stop();
     cur=x;var l=L[x],old=$('.pick [aria-current]');P.last=l.key;save();
     if(old)old.removeAttribute('aria-current');$('#a-'+l.key).setAttribute('aria-current','page');$('#s-'+l.s).open=true;
-    pos=Math.min(P.at[l.key]||0,l.len);if(isDone(l)&&pos>=l.len)pos=0;seek.max=l.len;show();run(false);
+    pos=Math.min(P.at[l.key]||0,l.len);if(isDone(l)&&pos>=l.len)pos=0;
     $('#screen').innerHTML=card(l);
     $('#h1').textContent=l.name;$('#sub').textContent=all[l.s]+', ক্লাস '+bn(l.j+1)+(pos?'। যেখানে থেমেছিলে, সেখান থেকে চলবে।':'');
     $('#say').textContent='ক্লাসের নাম, সময় ও অগ্রগতি নমুনা';
@@ -375,7 +348,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     b.textContent=isDone(L[cur])?'পরের ক্লাস':t<0?'এই ক্লাস শেষ':'শেষ, পরের ক্লাসে যাও'}
   $('#next').addEventListener('click',function(){
     if(!isDone(L[cur])){P.done.push(L[cur].key);save();marks()}
-    var t=todo();if(t>-1)go(t,true);else{if(timer)run(false);label();$('#say').textContent='সব ক্লাস শেষ! এবার মডেল টেস্ট দাও।';$('#h1').focus({preventScroll:true})}
+    var t=todo();if(t>-1)go(t,true);else{label();$('#say').textContent='সব ক্লাস শেষ! এবার মডেল টেস্ট দাও।';$('#h1').focus({preventScroll:true})}
   });
   addEventListener('popstate',function(){var x=find(new URLSearchParams(location.search).get('lesson'));if(x<0)x=first;go(x,false)});
 
@@ -397,7 +370,6 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
   marks();
   var first=find(q.get('lesson'));if(first<0)first=find(P.last);if(first<0)first=0;
   go(first,false);
-  addEventListener('pagehide',function(){if(timer)run(false)});
 })();
 </script>
 </body>

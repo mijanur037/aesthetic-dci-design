@@ -229,9 +229,8 @@ body{padding-bottom:80px}
 .folds .in{padding:0 0 18px}
 .folds p.in{max-width:40em}
 .les li{display:flex;gap:12px;align-items:center;min-height:44px;border-top:1px solid var(--line)}
-.les a,.les span.st{margin-left:auto;white-space:nowrap}
+.les a{margin-left:auto;white-space:nowrap}
 .les a{display:inline-flex;align-items:center;min-height:44px;font:600 17px/1.3 var(--display);color:var(--deep);text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:5px}
-.les .st{color:var(--graphite)}
 .les svg{width:16px;height:18px}
 .one{margin-top:14px;background:none;border:0;padding:0;min-height:44px;cursor:pointer;font:600 17px/1.3 var(--display);color:var(--deep);text-decoration:underline;text-underline-offset:5px}
 .hint{margin-top:10px;font-size:15px;color:var(--graphite)}
@@ -311,7 +310,7 @@ body{padding-bottom:80px}
     <div class="intro">
       <div class="detail" aria-hidden="true"><svg id="detail"></svg><div class="zone" id="zone"><span id="z-sem"></span></div></div>
       <h1 id="title"></h1>
-      <p class="lead">রেকর্ডেড ক্লাস, প্রতি সপ্তাহে লাইভ, নোট, সাজেশন আর কুইজ। বোর্ড পরীক্ষা পর্যন্ত সব এক কোর্সে।</p>
+      <p class="lead">ভিডিও ক্লাস সবার জন্য ফ্রি। ভর্তি হলে সাথে পাবে সাপ্তাহিক লাইভ, নোট, সাজেশন আর কুইজ, বোর্ড পরীক্ষা পর্যন্ত।</p>
     </div>
   </div>
 
@@ -324,7 +323,7 @@ body{padding-bottom:80px}
       <div class="which" id="which" hidden><label class="sr" for="subject">কোন বিষয়?</label><select id="subject"></select></div>
     </fieldset>
     <button class="btn btn-main" type="submit">ভর্তি হও</button>
-    <p class="promise"><b>৭ দিনের মধ্যে টাকা ফেরত</b>কোর্সের ২০%-এর কম দেখে থাকলে পুরো টাকা ফেরত পাবে।</p>
+    <p class="promise"><b>৭ দিনের মধ্যে টাকা ফেরত</b>কোর্সের ২০%-এর কম ব্যবহার করলে পুরো টাকা ফেরত পাবে।</p>
     <dl>
       <div><dt>মেয়াদ</dt><dd id="access"></dd></div>
       <div><dt>পেমেন্ট</dt><dd>bKash বা Nagad</dd></div>
@@ -368,8 +367,8 @@ body{padding-bottom:80px}
     <section class="block" id="faq">
       <h2>জেনে নাও</h2>
       <div class="folds">
-        <details><summary>কোর্স কতদিন দেখতে পারব?</summary><p class="in">এই সেমিস্টারের বোর্ড পরীক্ষা শেষ হওয়া পর্যন্ত। এর মধ্যে যেকোনো ক্লাস যতবার খুশি দেখতে পারবে।</p></details>
-        <details><summary>টাকা ফেরত পাব কীভাবে?</summary><p class="in">ভর্তির ৭ দিনের মধ্যে WhatsApp-এ জানাও। কোর্সের ২০%-এর কম দেখে থাকলে পুরো টাকা ফেরত পাবে। PDF ডাউনলোডও এই হিসাবে ধরা হয়।</p></details>
+        <details><summary>ভিডিও ফ্রি হলে টাকা কিসের?</summary><p class="in">প্রতি সপ্তাহের লাইভ ক্লাস, যেখানে সরাসরি প্রশ্ন করতে পারবে। সাথে নোট, সাজেশন আর কুইজ। এই সেমিস্টারের বোর্ড পরীক্ষা শেষ হওয়া পর্যন্ত সব খোলা থাকবে।</p></details>
+        <details><summary>টাকা ফেরত পাব কীভাবে?</summary><p class="in">ভর্তির ৭ দিনের মধ্যে WhatsApp-এ জানাও। কোর্সের ২০%-এর কম ব্যবহার করলে পুরো টাকা ফেরত পাবে। লাইভ ক্লাস, নোট আর কুইজ এই হিসাবে ধরা হয়, ফ্রি ভিডিও নয়।</p></details>
         <details><summary>পেমেন্ট করার পর কী হবে?</summary><p class="in">bKash বা Nagad-এ টাকা পাঠিয়ে Transaction ID দেবে। আমরা যাচাই করলেই কোর্স খুলে যাবে।</p></details>
         <details><summary>ফোন আর ল্যাপটপ, দুটোতেই দেখা যাবে?</summary><p class="in">হ্যাঁ। একটি অ্যাকাউন্ট একসাথে দুটি ডিভাইসে চলবে।</p></details>
       </div>
@@ -463,27 +462,32 @@ body{padding-bottom:80px}
   $('#full-note').textContent=bn(subs.length)+'টি বিষয়, আলাদা নিলে '+tk(PRICE.one*subs.length);
   $('#access').textContent=sem+' সেমিস্টারের বোর্ড পরীক্ষা শেষ হওয়া পর্যন্ত';
 
-  // Free class: Aesthetic's own public YouTube videos. Paid classes must not play from YouTube, its rules forbid charging for them
-  var TUBE={'Mathematics-1':'YNw4-5FHTdk','Physics-1':'xXs5KQQOGJE','Physics-2':'mKwfWrRF454'};
+  // Every class is free and plays from Aesthetic's YouTube channel. YouTube's rules forbid charging for them,
+  // so any logged-in student may watch, and only live classes, notes, suggestions and quizzes need payment
+  var TUBE={
+    'Mathematics-1':['YNw4-5FHTdk','VOm0rQ7o5YA','yHtKI9L3tcY','l4BNQ53BwoQ'],
+    'Physics-1':['xXs5KQQOGJE','jPE7-sMivFM','sKIjDpVcYZA','ASgtrhzbngg'],
+    'Physics-2':['mKwfWrRF454','WkZnUgyX6Ok','5Fqfgega4PI','yJeYBTleYpg']
+  };
   var COVER={
     'Mathematics-1':'<path class="c1" d="M216 84V276M424 84V276"/><g transform="translate(320 0) scale(2)" text-anchor="middle"><text class="cd" x="-32" y="62">2</text><text class="cd" x="0" y="62">1</text><text class="cd" x="32" y="62">3</text><text class="cd" x="-32" y="96">4</text><text class="cd" x="0" y="96">5</text><text class="cd" x="32" y="96">0</text><text class="cd" x="-32" y="130">1</text><text class="cd" x="0" y="130">7</text><text class="cd" x="32" y="130">6</text></g>',
     'Physics-1':'<path class="c1" d="M220 60H420M320 60 427 243"/><path class="c4" d="M320 60V318"/><path class="c3" d="M202 262A234 234 0 0 0 438 262"/><path class="c1" style="fill:var(--model)" d="M416 262a22 22 0 1 0 44 0a22 22 0 1 0-44 0"/><text class="cd" x="332" y="130">θ</text>',
     'Physics-2':'<path class="c1" d="M206 164H524a16 16 0 0 1 0 32H206a40 40 0 1 1 0-32Z"/><path class="c3" d="M170 180H390"/><path class="c4" d="M230 210V234M290 210V224M350 210V234M410 210V224M470 210V234M524 210V224"/><text class="cd" x="224" y="260">0</text><text class="cd" x="340" y="260">50</text><text class="cd" x="454" y="260">100 °C</text>'
   };
-  var free=parseInt(q.get('free'),10);if(!(free>=0&&free<subs.length))free=TUBE[subs[2]]?2:3; // start with a subject that has a real video
-  function cue(k){free=k;var f=$('.screen iframe');if(f)f.remove();play.hidden=false;
-    $('#screen').innerHTML=COVER[subs[k]]||screens[d[1]];$('#free-name').textContent=LESSONS[subs[k]][0];$('#free-sub').textContent=subs[k]+', প্রথম ক্লাস'}
+  var at=/^(\d)-(\d)$/.exec(q.get('free')||'')||[0,-1,0],free=+at[1],nth=+at[2];
+  if(!subs[free]||!LESSONS[subs[free]][nth]){free=TUBE[subs[2]]?2:3;nth=0} // start with a subject that has a real video
+  function cue(k,j){free=k;nth=j;var f=$('.screen iframe');if(f)f.remove();play.hidden=false;
+    $('#screen').innerHTML=COVER[subs[k]]||screens[d[1]];$('#free-name').textContent=LESSONS[subs[k]][j];$('#free-sub').textContent=subs[k]+', ক্লাস '+bn(j+1)}
   var play=$('.play'),gate=$('#gate');
   var inside=false;try{inside=sessionStorage.getItem('adci-in')==='1'}catch(e){}
-  function openGate(){if(inside){var v=TUBE[subs[free]];$('.player').scrollIntoView({block:'nearest'});
+  function openGate(){if(inside){var v=(TUBE[subs[free]]||[])[nth];$('.player').scrollIntoView({block:'nearest'});
       if(!v){$('#free-sub').textContent='ডিজাইনের নমুনা। আসল সাইটে এখন ক্লাসটা চলবে।';return}
       var f=el('iframe');f.title=$('#free-name').textContent;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
       f.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&playsinline=1&rel=0';play.hidden=true;$('.screen').appendChild(f);f.focus({preventScroll:true});return}
     gate.hidden=false;play.setAttribute('aria-expanded','true');$('#g-name').focus({preventScroll:true});gate.scrollIntoView({block:'nearest'})}
-  play.addEventListener('click',openGate);cue(free);
+  play.addEventListener('click',openGate);cue(free,nth);
 
   // Subjects
-  var lock='<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 8h12v9H2zM5 8V5a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr">ভর্তি হলে খুলবে</span>';
   subs.forEach(function(s,k){
     var o=el('option',null,s);o.value=k;$('#subject').appendChild(o);
     var de=el('details');if(!k)de.open=true;
@@ -491,9 +495,7 @@ body{padding-bottom:80px}
     var box=el('div','in'),ul=el('ul','les');
     LESSONS[s].forEach(function(l,j){
       var li=el('li');li.appendChild(el('span',null,l));
-      if(!j){var a=el('a',null,'ফ্রি দেখো');a.href='#free';a.addEventListener('click',function(){
-        cue(k);openGate()});li.appendChild(a)}
-      else{var st=el('span','st');st.innerHTML=lock;li.appendChild(st)}
+      var a=el('a',null,'ফ্রি দেখো');a.href='#free';a.setAttribute('aria-label',l+', ফ্রি দেখো');a.addEventListener('click',function(){cue(k,j);openGate()});li.appendChild(a);
       ul.appendChild(li)});
     box.appendChild(ul);
     var b=el('button','one','শুধু এই বিষয়টা নাও, '+tk(PRICE.one));b.type='button';
@@ -523,7 +525,7 @@ body{padding-bottom:80px}
     var en=nm.value.trim()?'':'তোমার নাম লেখো।',ep=mail(p.value);
     $('#ge-name').textContent=en;$('#ge-email').textContent=ep;nm.setAttribute('aria-invalid',!!en);p.setAttribute('aria-invalid',!!ep);
     if(en){nm.focus();return}if(ep){p.focus();return}
-    try{sessionStorage.setItem('adci-email',p.value.trim());sessionStorage.setItem('adci-next','course.html?dept='+id+'&sem='+n+'&free='+free+'#free')}catch(e){}
+    try{sessionStorage.setItem('adci-email',p.value.trim());sessionStorage.setItem('adci-next','course.html?dept='+id+'&sem='+n+'&free='+free+'-'+nth+'#free')}catch(e){}
     location.href='login.html#signup';
   });
 

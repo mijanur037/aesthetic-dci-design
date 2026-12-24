@@ -126,18 +126,12 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
 .page>*{min-width:0}
 .screen{position:relative;aspect-ratio:16/9;background:var(--model);overflow:hidden}
 .screen svg{width:100%;height:100%}
-.screen .mark{position:absolute;left:66%;top:78%;z-index:2;pointer-events:none;font:500 14px/1 var(--display);color:#fff;opacity:.42}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play[hidden]{display:none}
 .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--pencil);display:grid;place-items:center}
 .play{border:0;cursor:pointer;transition:background-color .18s}
 .play svg{width:26px;height:26px;margin-left:4px}
 .play:hover{background:var(--pencil-deep)}
-.play.on{opacity:0}
-.play.on:focus-visible,.screen:hover .play.on{opacity:1}
-.ctl{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;align-items:center;padding:4px 14px;color:#fff}
-.ctl input{width:100%;height:44px;margin:0;accent-color:var(--pencil);cursor:pointer}
-.ctl span{font:500 15px/1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
-.ctl button{min-width:52px;min-height:44px;background:none;border:0;color:#fff;font:600 16px/1 var(--display);cursor:pointer}
-.ctl button:hover{color:var(--pencil)}
 .tick{width:22px;height:22px;flex:none;border:1.6px solid var(--deep);display:grid;place-items:center}
 .tick.on{background:var(--deep)}
 .tick svg{width:14px;height:14px}
@@ -156,7 +150,6 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
 .s1 :is(.c2,.c3,.c4,.ct,.cd),.s2 :is(.c3,.c4,.ct,.cd),.s0 .art{display:none}
 .cur{fill:none;stroke:var(--model-text);stroke-width:1;opacity:.55}
 .cmd{fill:var(--model-text);font:500 17px ui-monospace,Menlo,Consolas,monospace}
-.ctl{border-top:1px solid var(--model-line)}
 .now h1+p{color:var(--model-text)}
 
 /* corrections waiting */
@@ -249,18 +242,12 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     <figure class="vid" id="vid">
       <div class="screen">
         <svg id="screen" viewBox="0 0 640 360" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
-        <span class="mark" id="mark" aria-hidden="true">01XXXXXXXXX</span>
-        <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-i" fill="#14233A"/></svg></button>
-      </div>
-      <div class="ctl">
-        <input type="range" id="seek" min="0" step="1" aria-label="ভিডিওর সময়">
-        <span id="time"></span>
-        <button type="button" id="speed">1×</button>
+        <button class="play" id="play" type="button" aria-label="ক্লাস চালাও"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2 22 12 4 22Z" fill="#14233A"/></svg></button>
       </div>
     </figure>
 
     <div class="now">
-      <div><h1 id="h1" tabindex="-1"></h1><p id="sub"></p></div>
+      <div><h1 id="h1" tabindex="-1"></h1><p id="sub" role="status"></p></div>
       <button class="btn btn-main" type="button" id="next"></button>
     </div>
 
@@ -318,7 +305,6 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
   function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function len(s,j){return (8+(s*5+j*3)%9)*60+(s*17+j*23)%60}
-  function clock(t){t=Math.floor(t);return bn(Math.floor(t/60)+':'+('0'+t%60).slice(-2))}
   var L=[];W.forEach(function(x,s){x.L.forEach(function(l,j){L.push({key:s+'-'+j,s:s,j:j,name:l[0],show:l[1],cmd:l[2],len:len(s,j)})})});
   function find(key){for(var x=0;x<L.length;x++)if(L[x].key===key)return x;return -1}
 
@@ -366,34 +352,20 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
   var red=W.findIndex(function(x){return x.state==='fix'});
   if(red>-1){$('#fix').hidden=false;$('#f-t').textContent='শিক্ষক '+status(W[red])+' দিয়েছেন';$('#f-n').textContent='কাজ '+bn(red+1)+': '+W[red].name;$('#f-a').href=sheet(red)}
 
-  // Player: a stand-in for the Bunny player
-  var cur=0,pos=0,rate=1,timer=null,play=$('#play'),seek=$('#seek');
-  function show(){seek.value=pos;seek.setAttribute('aria-valuetext',clock(pos)+' / '+clock(L[cur].len));$('#time').textContent=clock(pos)+' / '+clock(L[cur].len)}
-  function run(on){
-    clearInterval(timer);timer=null;
-    if(on){if(pos>=L[cur].len)pos=0;timer=setInterval(function(){pos=Math.min(L[cur].len,pos+rate/4);show();if(pos>=L[cur].len)run(false)},250)}
-    else{P.at[L[cur].key]=Math.floor(pos);save()}
-    play.classList.toggle('on',on);play.setAttribute('aria-label',on?'থামাও':'ক্লাস চালাও');
-    $('#play-i').setAttribute('d',on?'M4 2H10V22H4ZM14 2H20V22H14Z':'M4 2 22 12 4 22Z');play.firstElementChild.style.marginLeft=on?0:'';
-  }
-  $('.screen').addEventListener('click',function(){run(!timer)}); // the button, or anywhere on the picture
-  seek.addEventListener('input',function(){pos=+seek.value;show()});
-  seek.addEventListener('change',function(){P.at[L[cur].key]=pos;save()});
-  var RATES=[1,1.25,1.5,2];
-  $('#speed').addEventListener('click',function(){rate=RATES[(RATES.indexOf(rate)+1)%4];speed()});
-  function speed(){$('#speed').textContent=rate+'×';$('#speed').setAttribute('aria-label','ভিডিওর গতি '+rate+'×')}
-  speed();
-  // The student's own number moves around the picture, which discourages sharing recordings
-  var SPOTS=[[66,78],[6,60],[60,14],[8,84],[36,88],[70,42]],sp=0;
-  setInterval(function(){sp=(sp+1)%SPOTS.length;$('#mark').style.left=SPOTS[sp][0]+'%';$('#mark').style.top=SPOTS[sp][1]+'%'},7000);
+  // Player: classes play from YouTube with YouTube's own controls, and nothing may cover them.
+  // Each lesson keeps its own video source, so paid classes can move to our own storage later
+  var cur=0,pos=0,play=$('#play');
+  function stop(){var f=$('.screen iframe');if(f)f.remove();play.hidden=false}
+  play.addEventListener('click',function(){
+    $('#sub').textContent='ডিজাইনের নমুনা। আসল সাইটে এখানে YouTube-এর ভিডিও চলবে।'});
 
   // The screen: the work's drawing as far as this class takes it, AutoCAD's crosshair and its command line
   function screen(l){return '<g class="s'+l.show+'"><g class="art" transform="translate(50 6) scale(.82)">'+W[l.s].art+'</g></g><path class="cur" d="M0 204H505M519 204H640M512 0V197M512 211V326M505 197H519V211H505Z"/><path d="M0 326H640V360H0Z" fill="#14243B"/><text class="cmd" x="16" y="349">Command: '+l.cmd[l.cmd.length>1?1:0].split(' ').pop()+'</text>'}
   function go(x,push){
-    if(timer)run(false);
+    stop();
     cur=x;var l=L[x],w=W[l.s],old=$('.pick [aria-current]');P.last=l.key;save();
     if(old)old.removeAttribute('aria-current');$('#a-'+l.key).setAttribute('aria-current','page');$('#s-'+l.s).open=true;
-    pos=Math.min(P.at[l.key]||0,l.len);if(isDone(l)&&pos>=l.len)pos=0;seek.max=l.len;show();run(false);
+    pos=Math.min(P.at[l.key]||0,l.len);if(isDone(l)&&pos>=l.len)pos=0;
     $('#screen').innerHTML=screen(l);
     $('#h1').textContent=l.name;$('#sub').textContent='কাজ '+bn(l.s+1)+': '+w.name+', ক্লাস '+bn(l.j+1)+(pos?'। যেখানে থেমেছিলে, সেখান থেকে চলবে।':'');
     var k=$('#keys');k.textContent='';l.cmd.forEach(function(c){c=c.split(' ');var li=el('li');li.append(el('kbd',null,c[0]));if(c[1])li.append(c[1]);k.append(li)});
@@ -412,14 +384,13 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     b.textContent=!a?'এই ক্লাস শেষ':a.draw!=null?(d?'এবার নিজে আঁকো':'শেষ, এবার আঁকো'):d?'পরের ক্লাস':'শেষ, পরের ক্লাসে যাও'}
   $('#next').addEventListener('click',function(){
     var a=after();if(!isDone(L[cur])){P.done.push(L[cur].key);save();marks()}
-    if(!a){if(timer)run(false);label();$('#say').textContent='সব ক্লাস শেষ!';$('#h1').focus({preventScroll:true})}
+    if(!a){label();$('#say').textContent='সব ক্লাস শেষ!';$('#h1').focus({preventScroll:true})}
     else if(a.draw!=null)location.href=sheet(a.draw);else go(a.x,true)
   });
   addEventListener('popstate',function(){var x=find(new URLSearchParams(location.search).get('lesson'));go(x<0?first:x,false)});
   marks();
   var first=find(q.get('lesson'));if(first<0)first=find(P.last);if(first<0)first=0;
   go(first,false);
-  addEventListener('pagehide',function(){if(timer)run(false)});
   addEventListener('pageshow',function(e){if(e.persisted)location.reload()}); // coming back after sending a drawing
 })();
 </script>

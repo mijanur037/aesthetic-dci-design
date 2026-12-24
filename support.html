@@ -197,7 +197,7 @@ section+section{margin-top:52px}
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
-  // ---- Sample students. days = since the purchase, seen = share of the course watched, notes included ----
+  // ---- Sample students. days = since the purchase, seen = share of the paid part used: live classes, notes, quizzes and drawings. Free videos don't count ----
   var ALL=[
     {id:'1',who:'শিক্ষার্থী চ',phone:'01XXXXXXX35',email:'student35@example.com',courses:[{name:'Computer, ৩য় সেমিস্টার',price:999,way:'bKash',days:3,seen:8}],dev:[['Android ফোন','আজ সকাল ৯টায়'],['Windows ল্যাপটপ','২ দিন আগে']]},
     {id:'2',who:'শিক্ষার্থী ছ',phone:'01XXXXXXX47',email:'student47@example.com',courses:[{name:'Civil, ৫ম সেমিস্টার',price:999,way:'Nagad',days:5,seen:26}],dev:[['Android ফোন','গতকাল']]},
@@ -250,8 +250,8 @@ section+section{margin-top:52px}
     h.append(el('small',null,tk(c.price)+', '+c.way));a.append(h);
     if(back){e.append(el('p',null,'টাকা ফেরত দেওয়া হয়েছে, কোর্স বন্ধ'));a.append(e);return a}
     var late=c.days>DAYS,much=c.seen>=SEEN,L=el('div','lim');
-    L.append(limit('কেনার পর',c.days,DAYS,' দিন',late),limit('দেখা হয়েছে',c.seen,SEEN,'%',much));
-    e.append(el('p',null,late?'৭ দিন পার হয়ে গেছে, টাকা ফেরত পাবে না':much?'২০% বা তার বেশি দেখা হয়েছে, টাকা ফেরত পাবে না':'চাইলে পুরো '+tk(c.price)+' ফেরত পাবে'));
+    L.append(limit('কেনার পর',c.days,DAYS,' দিন',late),limit('ব্যবহার হয়েছে',c.seen,SEEN,'%',much));
+    e.append(el('p',null,late?'৭ দিন পার হয়ে গেছে, টাকা ফেরত পাবে না':much?'২০% বা তার বেশি ব্যবহার হয়েছে, টাকা ফেরত পাবে না':'চাইলে পুরো '+tk(c.price)+' ফেরত পাবে'));
     a.append(L,e);
     if(!late&&!much){var b=btn('do','টাকা ফেরত দিন',function(){b.hidden=true;a.append(refund(p,c,key,function(f){f.remove();b.hidden=false;b.focus()}));$('#trx').focus()});e.append(b)}
     return a}
