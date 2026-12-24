@@ -35,8 +35,7 @@
   --graphite:#506074;
   --line:color-mix(in srgb,var(--deep) 24%,#fff);
   --hatch:color-mix(in srgb,var(--deep) 28%,transparent);
-  --model:#0D1828;         /* AutoCAD model space */
-  --model-line:#2B3D57;
+  --model:#0D1828;         /* lesson screen */
   --model-text:#C9D7EA;
 
   --display:"Anek Bangla","Hind Siliguri",system-ui,sans-serif;
@@ -206,20 +205,7 @@ figcaption{font-size:14px;color:var(--graphite)}
 .sched a span{color:var(--graphite)}
 .sched a strong{font:700 19px/1.4 var(--display);color:var(--ink);text-decoration:underline;text-decoration-color:var(--pencil);text-decoration-thickness:3px;text-underline-offset:6px}
 
-/* ---------- AutoCAD: model space ---------- */
-.model{position:relative;background:var(--model);color:#fff;overflow:hidden;
-  background-image:linear-gradient(rgba(175,195,224,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(175,195,224,.055) 1px,transparent 1px);background-size:32px 32px}
-.model .lead{color:var(--model-text)}
-.model-head{display:grid;gap:20px;margin-bottom:32px}
-.model h2{font-size:clamp(34px,6vw,64px);font-weight:800}
-.model-head ul{display:grid;gap:8px;color:var(--model-text)}
-.model-head li{padding-left:24px;position:relative}
-.model-head li::before{content:"";position:absolute;left:0;top:.42em;width:11px;height:11px;border:1.6px solid var(--pencil)}
-.work{display:grid;gap:16px}
-.work figure{border:1px solid var(--model-line);background:rgba(13,24,40,.8);display:flex;flex-direction:column}
-.work svg{width:100%;height:auto;flex:1;padding:12px}
-.work figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-top:1px solid var(--model-line);color:var(--model-text);font-size:15px}
-.work figcaption b{font:600 17px/1.4 var(--display);color:#fff}
+/* ---------- Lesson screen drawing ---------- */
 .c1,.c2,.c3,.c4{fill:none;vector-effect:non-scaling-stroke}
 .c1{stroke:#fff;stroke-width:2.4}
 .c2{stroke:var(--tint);stroke-width:1.3}
@@ -227,13 +213,6 @@ figcaption{font-size:14px;color:var(--graphite)}
 .c4{stroke:color-mix(in srgb,var(--tint) 62%,var(--model));stroke-width:1;stroke-dasharray:6 4}
 .ct{fill:var(--tint);font:500 17px var(--display)}
 .cd{fill:var(--pencil);font:500 16px var(--display)}
-.model .btn{margin-top:28px}
-.cross{position:absolute;inset:0;pointer-events:none;display:none;z-index:3}
-.cross i{position:absolute;background:rgba(255,255,255,.34)}
-.cross .cx{left:0;top:0;width:1px;height:100%}
-.cross .cy{left:0;top:0;height:1px;width:100%}
-.cross .cb{left:-5px;top:-5px;width:11px;height:11px;background:none;border:1px solid #fff}
-.coords{display:none;font:500 15px/1 var(--display);color:var(--tint);font-variant-numeric:tabular-nums}
 
 /* ---------- Admission ruler ---------- */
 .adm-grid{display:grid;gap:32px}
@@ -357,11 +336,6 @@ figcaption{font-size:14px;color:var(--graphite)}
   .sec{padding:96px 0}
   .run-grid{grid-template-columns:1fr 1.05fr;gap:72px}
   .player{position:sticky;top:104px}
-  .model-head{grid-template-columns:1.2fr 1fr;align-items:end;gap:48px}
-  .work{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr}
-  .work figure:first-child{grid-row:1/3}
-  .work figure:first-child svg{padding:24px}
-  .work figure:not(:first-child) svg{height:230px}
   .ruler{flex-direction:row;height:190px;padding:44px 0 0}
   .ruler::before{width:auto;right:0;bottom:auto;height:44px;border-right:0;border-bottom:1.5px solid var(--ink);
     background:
@@ -373,10 +347,6 @@ figcaption{font-size:14px;color:var(--graphite)}
   .adm-list{grid-template-columns:1fr 1fr;column-gap:40px}
   .people-grid{grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
   .free-grid{grid-template-columns:1fr 480px;gap:80px;align-items:start}
-}
-@media (min-width:1024px) and (hover:hover) and (pointer:fine){
-  .model.live .cross{display:block}
-  .coords{display:block;position:absolute;right:28px;bottom:20px;z-index:4}
 }
 </style>
 </head>
@@ -424,7 +394,7 @@ figcaption{font-size:14px;color:var(--graphite)}
         <p class="lead" id="lead">রেকর্ডেড ক্লাস দেখো নিজের সময়ে, আর প্রতি সপ্তাহে লাইভে এসে প্রশ্ন করো। পলিটেকনিক শিক্ষার্থীদের জন্য Aesthetic এখন অনলাইনে।</p>
         <div class="hero-cta">
           <a class="btn btn-main" href="#free">ফ্রি ক্লাস দেখো</a>
-          <a class="btn btn-line" href="#autocad">AutoCAD & Design</a>
+          <a class="btn btn-line" href="autocad.html">AutoCAD & Design</a>
         </div>
       </div>
 
@@ -490,61 +460,6 @@ figcaption{font-size:14px;color:var(--graphite)}
       <li><a href="autocad.html#courses"><b id="sc-skill"></b><span>নিজের ড্রইং জমা দাও, সার্টিফিকেট নাও</span><strong>কোর্সটি দেখো</strong></a></li>
     </ul>
   </div></div>
-</section>
-
-<!-- AUTOCAD & DESIGN: the page moves from paper to AutoCAD's dark model space -->
-<section class="model sec" id="autocad">
-  <div class="cross" aria-hidden="true"><i class="cx"></i><i class="cy"></i><i class="cb"></i></div>
-  <div class="wrap">
-    <div class="model-head">
-      <div>
-        <h2>AutoCAD & Design</h2>
-        <p class="lead">খাতা থেকে স্ক্রিনে। নিজের হাতে প্ল্যান, এলিভেশন আর ডিটেইল ড্রইং করতে শেখো। যেকোনো ডিপার্টমেন্ট বা পেশার মানুষ যোগ দিতে পারবে।</p>
-      </div>
-      <ul>
-        <li>প্রতিটি ধাপে নিজের ড্রইং জমা দাও</li>
-        <li>শিক্ষকের কাছ থেকে সংশোধন নাও</li>
-        <li>শেষে নাও অনলাইনে যাচাই করা যায় এমন সার্টিফিকেট</li>
-      </ul>
-    </div>
-    <div class="work">
-      <figure>
-        <svg viewBox="0 0 640 440" role="img" aria-label="একটি বাড়ির ফ্লোর প্ল্যানের নমুনা ড্রইং">
-          <path class="c1" d="M70 70H570V370H400M340 370H70V70M80 80H560V360H400M340 360H80V80"/>
-          <path class="c1" d="M300 80V150M310 80V150M300 200V240H80M310 200V250H80M310 240H360M310 250H360M410 240H560M410 250H560M430 80V130M440 80V130M430 180V240M440 180V240M190 250V270M200 250V270M190 320V360M200 320V360"/>
-          <path class="c2" d="M300 200H250A50 50 0 0 1 300 150M430 180H380A50 50 0 0 1 430 130M360 240V290A50 50 0 0 0 410 240M200 320H250A50 50 0 0 0 200 270M340 370V310A60 60 0 0 1 400 370"/>
-          <path class="c2" d="M130 70V80M220 70V80M130 75H220M480 70V80M530 70V80M480 75H530M70 280H80M70 330H80M75 280V330M460 360V370M530 360V370M460 365H530"/>
-          <path class="c2" d="M100 100H190V170H100ZM100 120H190M456 96H544V140H456ZM96 270H176V300H96ZM470 276H544V340H470ZM470 296H544"/>
-          <path class="c3" d="M70 32H570M70 22V56M570 22V56M64 38 76 26M564 38 576 26M304 22V44M298 38 310 26M606 70V370M596 70H620M596 370H620M600 376 612 364M600 76 612 64"/>
-          <path class="c4" d="M40 215H600M320 56V420"/>
-          <text class="ct" x="205" y="190">BED</text><text class="ct" x="342" y="110">TOILET</text><text class="ct" x="458" y="190">KITCHEN</text><text class="ct" x="212" y="345">LIVING</text><text class="ct" x="96" y="345">STORE</text><text class="ct" x="396" y="300">BED</text>
-          <text class="cd" x="160" y="24">15'-0"</text><text class="cd" x="410" y="24">17'-0"</text>
-        </svg>
-        <figcaption><b>ফ্লোর প্ল্যান</b><span>নমুনা, শিক্ষার্থীর কাজ বসবে</span></figcaption>
-      </figure>
-      <figure>
-        <svg viewBox="0 0 480 270" role="img" aria-label="তিনতলা ভবনের সামনের এলিভেশনের নমুনা ড্রইং">
-          <path class="c1" d="M20 240H460M100 240V40H380V240M88 40H392V28H88Z"/>
-          <path class="c2" d="M100 106H380M100 112H380M100 172H380M100 178H380M126 56H176V94H126ZM151 56V94M304 56H354V94H304ZM329 56V94M126 124H176V160H126ZM151 124V160M304 124H354V160H304ZM329 124V160M126 190H176V224H126ZM151 190V224M304 190H354V224H304ZM329 190V224M212 240V188H268V240M240 188V240"/>
-          <path class="c2" d="M200 106V82H280V106M210 82V106M220 82V106M230 82V106M240 82V106M250 82V106M260 82V106M270 82V106M200 172V148H280V172M210 148V172M220 148V172M230 148V172M240 148V172M250 148V172M260 148V172M270 148V172"/>
-          <path class="c3" d="M420 40V240M410 40H430M410 240H430M410 109H430M410 175H430M414 46 426 34M414 115 426 103M414 181 426 169M414 246 426 234"/>
-        </svg>
-        <figcaption><b>ফ্রন্ট এলিভেশন</b><span>নমুনা</span></figcaption>
-      </figure>
-      <figure>
-        <svg viewBox="0 0 480 270" role="img" aria-label="কলাম ও ফুটিং ডিটেইলের নমুনা ড্রইং">
-          <path class="c1" d="M205 20V130L110 180V215H370V180L275 130V20"/>
-          <path class="c2" d="M217 20V200H150M263 20V200H330M126 203H354M205 50H275M205 75H275M205 100H275M205 125H275"/>
-          <path class="c2" d="M90 215H390V235H90ZM102 235 122 215M132 235 152 215M162 235 182 215M192 235 212 215M222 235 242 215M252 235 272 215M282 235 302 215M312 235 332 215M342 235 362 215"/>
-          <path class="c4" d="M240 8V250"/><path class="c3" d="M110 256H370M110 246V264M370 246V264M104 262 116 250M364 262 376 250M275 62H340M263 200 340 150"/>
-          <text class="cd" x="346" y="68">COLUMN</text><text class="cd" x="346" y="150">MAIN BAR</text>
-        </svg>
-        <figcaption><b>ফুটিং ডিটেইল</b><span>নমুনা</span></figcaption>
-      </figure>
-    </div>
-    <a class="btn btn-main" href="autocad.html">ডিজাইন কোর্সগুলো দেখো</a>
-  </div>
-  <div class="coords" aria-hidden="true">X 0000&nbsp; Y 0000</div>
 </section>
 
 <!-- ADMISSION: the 100 marks drawn to scale -->
@@ -745,19 +660,6 @@ figcaption{font-size:14px;color:var(--graphite)}
     },{threshold:.1});
     io.observe($('.hero-cta'));io.observe($('#free'));
   }
-
-  // AutoCAD crosshair
-  var m=$('.model'),cx=$('.cx'),cy=$('.cy'),cb=$('.cb'),co=$('.coords'),raf;
-  m.addEventListener('pointermove',function(e){
-    if(e.pointerType!=='mouse')return;
-    var r=m.getBoundingClientRect(),x=Math.round(e.clientX-r.left),y=Math.round(e.clientY-r.top);
-    cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){
-      m.classList.add('live');
-      cx.style.transform='translateX('+x+'px)';cy.style.transform='translateY('+y+'px)';cb.style.transform='translate('+x+'px,'+y+'px)';
-      co.textContent='X '+String(x).padStart(4,'0')+'\u00a0 Y '+String(Math.max(0,Math.round(r.height)-y)).padStart(4,'0');
-    });
-  });
-  m.addEventListener('pointerleave',function(){cancelAnimationFrame(raf);m.classList.remove('live')});
 
   // Form (design sample: nothing is sent)
   $('.form').addEventListener('submit',function(e){
