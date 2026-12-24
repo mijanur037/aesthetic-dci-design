@@ -219,7 +219,7 @@ section+section{margin-top:52px}
           <div class="detail" aria-hidden="true" style="background:var(--model)"><svg viewBox="96 6 288 274"><path fill="none" stroke="#fff" stroke-width="5" d="M205 20V130L110 180V215H370V180L275 130V20"/><path fill="none" stroke="#AFC3E0" stroke-width="3" d="M217 20V200H150M263 20V200H330M126 203H354M205 50H275M205 75H275M205 100H275M205 125H275"/><path fill="none" stroke="#F5A11C" stroke-width="4" d="M110 246H370M104 252 116 240M364 252 376 240"/></svg></div>
           <p><b>AutoCAD ও Drawing</b><small>AutoCAD & Design কোর্স</small></p>
         </div>
-        <p class="state"><b id="p2-h">পেমেন্ট যাচাই হচ্ছে</b><span id="p2-t">যাচাই হলে SMS পাবে, আর কোর্সটা এখানেই খুলে যাবে।</span><a class="do" id="p2-a" href="checkout.html" hidden>ঠিক করো</a></p>
+        <p class="state"><b id="p2-h">পেমেন্ট যাচাই হচ্ছে</b><span id="p2-t">যাচাই হলে ইমেইল পাবে, আর কোর্সটা এখানেই খুলে যাবে।</span><a class="do" id="p2-a" href="checkout.html" hidden>ঠিক করো</a></p>
       </article>
     </div>
   </section>
@@ -242,10 +242,11 @@ section+section{margin-top:52px}
   </section>
 
   <section>
-    <div><h2>আমার তথ্য</h2><p class="lead">নাম বা নম্বর বদলাতে <a href="https://wa.me/8801306770034">WhatsApp-এ জানাও</a>।</p></div>
+    <div><h2>আমার তথ্য</h2><p class="lead">নাম, ইমেইল বা নম্বর বদলাতে <a href="https://wa.me/8801306770034">WhatsApp-এ জানাও</a>।</p></div>
     <div class="body"><dl class="rows">
       <div><dt>নাম</dt><dd>শিক্ষার্থীর নাম</dd></div>
-      <div><dt>মোবাইল নম্বর</dt><dd>01XXXXXXXXX</dd></div>
+      <div><dt>ইমেইল</dt><dd>name@example.com</dd></div>
+      <div><dt>WhatsApp নম্বর</dt><dd>01XXXXXXXXX</dd></div>
       <div><dt>ডিপার্টমেন্ট</dt><dd id="i-dept"></dd></div>
       <div><dt>পাসওয়ার্ড</dt><dd><a class="do" href="login.html#reset">বদলাও</a></dd></div>
     </dl><p class="hint">নাম, পেমেন্ট ও ডিভাইস নমুনা</p></div>
@@ -277,7 +278,7 @@ section+section{margin-top:52px}
   function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
 
   var q=new URLSearchParams(location.search),id=ADCI.dept||'architecture',d=DEPTS[id],n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
-  var subs=d.slice(1).concat('Mathematics-3','Physics-2'),k=parseInt(q.get('subject'),10),one=k>=0&&k<subs.length,i=n-1;
+  var subs=d.slice(1).concat(n===1?['Mathematics-1','Physics-1']:['Mathematics-3','Physics-2']),k=parseInt(q.get('subject'),10),one=k>=0&&k<subs.length,i=n-1;
   var name=d[0]+', '+SEMS[i]+' সেমিস্টার',total=one?4:16,done=1; // 4 lessons in every subject
   try{var P=JSON.parse(localStorage.getItem('adci-class-'+id+'-'+n+(one?'-'+k:''))||'null');if(P&&P.done)done=P.done.length}catch(e){}
 

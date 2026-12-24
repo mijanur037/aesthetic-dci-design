@@ -502,8 +502,8 @@ figcaption{font-size:14px;color:var(--graphite)}
     <div class="founder">
       <div class="void"><span>প্রতিষ্ঠাতার ছবি</span></div>
       <div>
-        <h3>Anamul Haque</h3>
-        <p class="role">প্রতিষ্ঠাতা, ঢাকা পলিটেকনিকের সাবেক শিক্ষার্থী</p>
+        <h3>Md. Anamul Haque</h3>
+        <p class="role">প্রতিষ্ঠাতা, ঢাকা পলিটেকনিকের সাবেক শিক্ষার্থী ও খণ্ডকালীন শিক্ষক</p>
         <p style="margin-top:12px">পলিটেকনিকের পড়া, ড্রইং আর প্র্যাকটিক্যালের চাপ তিনি নিজে পার করে এসেছেন। সেই অভিজ্ঞতা থেকেই ২০১৭ সালে Aesthetic-এর শুরু।</p>
       </div>
     </div>
@@ -524,7 +524,7 @@ figcaption{font-size:14px;color:var(--graphite)}
   <div class="wrap free-grid">
     <div>
       <h2>আগে ক্লাস দেখো, পরে সিদ্ধান্ত নাও</h2>
-      <p class="lead">ফোন নম্বর দিয়ে অ্যাকাউন্ট খোলো, আর তোমার সেমিস্টারের প্রথম কয়েকটা ক্লাস ফ্রি দেখে নাও।</p>
+      <p class="lead">ইমেইল দিয়ে অ্যাকাউন্ট খোলো, আর তোমার সেমিস্টারের প্রথম কয়েকটা ক্লাস ফ্রি দেখে নাও।</p>
       <dl class="facts">
         <div><dt>৭ দিনের মধ্যে টাকা ফেরত</dt><dd>কোর্সের ২০%-এর কম দেখে থাকলে পুরো টাকা ফেরত পাবে।</dd></div>
         <div><dt>bKash বা Nagad-এ পেমেন্ট</dt><dd>টাকা পাঠিয়ে Transaction ID দাও। যাচাই হলেই কোর্স খুলে যাবে।</dd></div>
@@ -533,7 +533,7 @@ figcaption{font-size:14px;color:var(--graphite)}
     </div>
     <form class="form" novalidate>
       <div class="field"><label for="f-name">তোমার নাম</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-      <div class="field"><label for="f-phone">মোবাইল নম্বর</label><input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" required aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+      <div class="field"><label for="f-email">ইমেইল</label><input id="f-email" name="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@gmail.com" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
       <div class="field"><label for="f-dept">ডিপার্টমেন্ট</label><select id="f-dept" name="dept"></select></div>
       <div class="field"><label for="f-sem">সেমিস্টার</label><select id="f-sem" name="sem"></select></div>
       <button class="btn btn-main" type="submit">ফ্রি ক্লাস দেখো</button>
@@ -545,7 +545,7 @@ figcaption{font-size:14px;color:var(--graphite)}
 
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
+    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a><a href="https://www.youtube.com/@AestheticEduCare">YouTube</a></p></div>
     <ul><li><a href="courses.html">সব কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
     <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
   </div>
@@ -671,14 +671,13 @@ figcaption{font-size:14px;color:var(--graphite)}
   // Form (design sample: nothing is sent)
   $('.form').addEventListener('submit',function(e){
     e.preventDefault();
-    var n=$('#f-name'),p=$('#f-phone'),bn='০১২৩৪৫৬৭৮৯';
-    var phone=p.value.replace(/[০-৯]/g,function(c){return bn.indexOf(c)}).replace(/[\s-]/g,'').replace(/^\+?88/,'');
-    var en=n.value.trim()?'':'তোমার নাম লেখো।',ep=/^01[3-9]\d{8}$/.test(phone)?'':'১১ সংখ্যার মোবাইল নম্বর দাও, যেমন 01712345678।';
-    $('#e-name').textContent=en;$('#e-phone').textContent=ep;
+    var n=$('#f-name'),p=$('#f-email'),mail=function(v){v=v.trim();return /@(gmial|gmai|gamil|gnail)\.|@gmail\.(con|co|cm|om)$/i.test(v)?'শেষটা আবার দেখো। gmail.com হবে?':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'ইমেইল ঠিকানা দাও, যেমন name@gmail.com।'};
+    var en=n.value.trim()?'':'তোমার নাম লেখো।',ep=mail(p.value);
+    $('#e-name').textContent=en;$('#e-email').textContent=ep;
     n.setAttribute('aria-invalid',!!en);p.setAttribute('aria-invalid',!!ep);
     if(en){n.focus();return}if(ep){p.focus();return}
     var dep=depts[$('#f-dept').value][0],s=$('#f-sem').value;
-    try{sessionStorage.setItem('adci-phone',phone);sessionStorage.setItem('adci-next',s==='ssc'?'admission.html#try':'course.html?dept='+dep+'&sem='+Math.min(7,+s+1)+'#free')}catch(e){}
+    try{sessionStorage.setItem('adci-email',p.value.trim());sessionStorage.setItem('adci-next',s==='ssc'?'admission.html#try':'course.html?dept='+dep+'&sem='+Math.min(7,+s+1)+'#free')}catch(e){}
     location.href='login.html?dept='+dep+'#signup';
   });
 })();

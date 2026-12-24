@@ -333,9 +333,11 @@ dialog p{margin:6px 0 18px}
     'Power Plant':['Power plant-এর ধরন','Boiler','Turbine','Generator'],
     'Automobile Engine':['Engine-এর অংশ','Four-stroke cycle','Fuel system','Cooling system'],
     'Mathematics-3':['Function ও Limit','Differentiation','Integration','Differential equation'],
-    'Physics-2':['তাপ ও তাপমাত্রা','আলোর প্রতিফলন','চুম্বকত্ব','আধুনিক পদার্থবিজ্ঞান']
+    'Mathematics-1':['নির্ণায়ক ও চিহ্নের ধারণা','অনুরাশি ও সহগুণক','নির্ণায়কের মান নির্ণয়','সারি ও কলামের যোগ-বিয়োগ'],
+    'Physics-1':['সরল দোলন গতি, ১ম অংশ','সরল দোলন গতি, ২য় অংশ','সরল দোলন গতি, ৩য় অংশ','সরল দোলন গতি, ৪র্থ অংশ'],
+    'Physics-2':['থার্মোমিতি, ১ম অংশ','থার্মোমিতি, ২য় অংশ','থার্মোমিতি, ৩য় অংশ','থার্মোমিতি, ৪র্থ অংশ']
   };
-  var COMMON=['Mathematics-3','Physics-2'];
+  function common(n){return +n===1?['Mathematics-1','Physics-1']:['Mathematics-3','Physics-2']}
   var DEPTS={
     architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
     civil:['Civil','beam','Structural Mechanics','Surveying'],
@@ -423,7 +425,7 @@ dialog p{margin:6px 0 18px}
   }else{
     // ------------------------------------------------------------ class quiz
     var id=ADCI.dept||'architecture',n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
-    var all=DEPTS[id].slice(2).concat(COMMON),m=/^(\d)-(\d)$/.exec(q.get('lesson')||'')||[0,0,1],s=+m[1]<all.length?+m[1]:0,j=+m[2]<4?+m[2]:1;
+    var all=DEPTS[id].slice(2).concat(common(n)),m=/^(\d)-(\d)$/.exec(q.get('lesson')||'')||[0,0,1],s=+m[1]<all.length?+m[1]:0,j=+m[2]<4?+m[2]:1;
     var k=parseInt(q.get('subject'),10),base='?dept='+id+'&sem='+n+(k>=0&&k<all.length?'&subject='+k:'')+'&lesson=',name=LESSONS[all[s]][j],home='class.html'+base+s+'-'+j;
     $('#back').href=home;$('.brand').href='homepage.html?dept='+id;
     $('#h1').textContent=name;document.title='কুইজ: '+name+' | Aesthetic Diploma Care & IT';

@@ -181,7 +181,7 @@ section+section{margin-top:52px}
 <nav class="staff" aria-label="অফিসের কাজ"><div class="wrap"><a href="payments.html" aria-current="page">পেমেন্ট</a><a href="support.html">শিক্ষার্থী</a></div></nav>
 
 <main id="main" class="wrap page">
-  <div class="toast" id="toast" hidden><p id="toast-t" role="status"></p><button class="do" type="button" id="undo">ফিরিয়ে আনুন</button><a class="do" id="see" href="account.html">শিক্ষার্থী যা দেখবে</a><button class="do" type="button" id="shut" aria-label="বার্তা বন্ধ করুন">বন্ধ</button></div>
+  <div class="toast" id="toast" hidden><p id="toast-t" role="status"></p><button class="do" type="button" id="undo">ফিরিয়ে আনুন</button><a class="do" id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp-এও পাঠান</a><a class="do" id="see" href="account.html">শিক্ষার্থী যা দেখবে</a><button class="do" type="button" id="shut" aria-label="বার্তা বন্ধ করুন">বন্ধ</button></div>
 
   <section>
     <div>
@@ -279,7 +279,7 @@ section+section{margin-top:52px}
       $('#s-h').textContent=WAY[C.way][0]+' অ্যাপে এই তিনটি মিলিয়ে দেখুন';
       $('#l-trx').textContent=WAY[C.way][1];$('#trx').textContent=C.trx;
       $('#amt').textContent=tk(C.price);$('#amt-n').textContent=C.had?'মোট '+tk(C.total)+', আগে এসেছে '+tk(C.had):'';
-      $('#from').textContent=C.from;$('#sms-h').textContent=C.phone+' নম্বরে এই SMS যাবে';show();
+      $('#from').textContent=C.from;$('#sms-h').textContent='শিক্ষার্থী ইমেইলে এই মেসেজ পাবে';show();
     }else{$('#h1').textContent='সব পেমেন্ট দেখা শেষ';$('#lead').textContent='নতুন পেমেন্ট এলে এখানে আসবে।'}
     o.textContent='';w.forEach(function(x){var r=row(x,tk(x.price),WAY[x.way][0]+', '+bn(x.left)+' মিনিট বাকি','button');r[1].type='button';
       if(x===C)r[1].setAttribute('aria-current','true');r[1].addEventListener('click',function(){open(x.id,true)});o.append(r[0])});
@@ -296,7 +296,7 @@ section+section{margin-top:52px}
 
   $('#send').addEventListener('click',function(){
     if(why==='amount'&&!checkGot()){$('#got').focus();return}
-    var me=C,w=why,sum=(me.had||0)+(w==='amount'?got():0),d=done(),P=get('adci-pays')||{},was=P[me.id]||null,typed=$('#got').value,n=0;
+    var me=C,w=why,text=message(),sum=(me.had||0)+(w==='amount'?got():0),d=done(),P=get('adci-pays')||{},was=P[me.id]||null,typed=$('#got').value,n=0;
     Object.keys(d).forEach(function(k){n=Math.max(n,d[k].n)});
     d[me.id]={n:n+1,why:w,got:sum};put('adci-pay-done',d);
     if(w){P[me.id]=Object.assign({},me);put('adci-pays',P)} // the student's page needs what they typed
@@ -304,6 +304,8 @@ section+section{margin-top:52px}
     undo=function(){var d=done(),P=get('adci-pays')||{};delete d[me.id];put('adci-pay-done',d);if(was)P[me.id]=was;else delete P[me.id];put('adci-pays',P);open(me.id,true);why=w;$('#got').value=typed;show()};
     $('#toast-t').textContent=me.who+(w?'-কে জানানো হয়েছে: '+SAY[w]+'।':'-এর কোর্স খুলে গেছে।');
     $('#see').href=me.page||(w?fix:me.fresh?'login.html'+'?next='+encodeURIComponent((/^skill=/.test(me.link)?'autocad-class.html?':/^course=/.test(me.link)?'admission-class.html?':'class.html?')+me.link)+'#start':'checkout.html?'+me.link+'&wait='+me.id);
+    // Email goes by itself. This only opens WhatsApp with the text ready, so staff press send and it costs nothing
+    $('#wa').href='https://wa.me/'+(/^01\d{9}$/.test(me.phone||'')?'88'+me.phone:'')+'?text='+encodeURIComponent(text);
     $('#toast').hidden=false;open('',true)});
   $('#undo').addEventListener('click',function(){$('#toast').hidden=true;if(undo)undo();undo=null});
   $('#shut').addEventListener('click',function(){$('#toast').hidden=true;undo=null;$('#h1').focus({preventScroll:true})});

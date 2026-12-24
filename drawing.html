@@ -357,7 +357,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
       else draw('<path class="c2" d="M258 88H362L398 124V308H258ZM362 88V124H398"/><path class="c4" d="M282 160H374M282 190H374M282 220H340"/><text class="cd" x="304" y="278" style="font-size:26px">'+(/\.pdf$/i.test(s.name)?'PDF':'ছবি')+'</text>','জমা দেওয়া ফাইল');
       var h=el('h2',null,'জমা হয়েছে');h.id='done-h';h.tabIndex=-1;
       var b=el('button','do','ভুল ফাইল দিয়েছ? বদলাও');b.type='button';b.addEventListener('click',function(){keep(null);pick(null);show();$('#file').focus()});
-      m.append(h,el('p','say','শিক্ষক দেখা শেষ করলে SMS পাবে। তাঁর মন্তব্য এই পাতাতেই থাকবে।'),b);
+      m.append(h,el('p','say','শিক্ষক দেখা শেষ করলে ইমেইল পাবে। তাঁর মন্তব্য এই পাতাতেই থাকবে।'),b);
       if(w<WORKS.length){var g=el('div','btns');g.append(link('btn btn-main','ততক্ষণে পরের ক্লাস দেখো',lesson(w+1)));m.append(g)}
     }else if(state==='fix'){
       $('#cap').textContent=sample?'শিক্ষার্থীর ড্রইং, শিক্ষকের দাগসহ':'তোমার ড্রইং, শিক্ষকের দাগসহ';

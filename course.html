@@ -118,6 +118,7 @@ h2{font-size:clamp(28px,4.4vw,46px)}
 .player{border:1.5px solid var(--ink);background:var(--film);align-self:start}
 .screen{position:relative;aspect-ratio:16/9;background:var(--model);overflow:hidden}
 .screen svg{width:100%;height:100%}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .play{position:absolute;inset:0;margin:auto;width:68px;height:68px;border-radius:50%;background:var(--pencil);display:grid;place-items:center}
 .play svg{width:26px;height:26px;margin-left:4px}
 .bar{height:6px;background:var(--wash)}
@@ -212,7 +213,7 @@ body{padding-bottom:80px}
 .play{border:0;cursor:pointer;transition:background-color .18s}
 .play:hover{background:var(--pencil-deep)}
 .gate{padding:16px;display:grid;gap:14px;border-top:1.5px solid var(--ink)}
-.gate[hidden]{display:none}
+.gate[hidden],.play[hidden]{display:none}
 .player .p-cap{padding:14px 16px;font-size:17px}
 .p-cap b{display:block;font:700 20px/1.4 var(--display);color:var(--ink)}
 .p-cap span{color:var(--graphite)}
@@ -339,7 +340,7 @@ body{padding-bottom:80px}
         <figcaption class="p-cap"><b id="free-name"></b><span id="free-sub" role="status"></span></figcaption>
         <form class="gate" id="gate" hidden novalidate>
           <div class="field"><label for="g-name">তোমার নাম</label><input id="g-name" autocomplete="name" aria-describedby="ge-name"><p class="err" id="ge-name"></p></div>
-          <div class="field"><label for="g-phone">মোবাইল নম্বর</label><input id="g-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01XXXXXXXXX" aria-describedby="ge-phone"><p class="err" id="ge-phone"></p></div>
+          <div class="field"><label for="g-email">ইমেইল</label><input id="g-email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@gmail.com" autocomplete="email" aria-describedby="ge-email"><p class="err" id="ge-email"></p></div>
           <button class="btn btn-main" type="submit">ক্লাস শুরু করো</button>
           <p class="done" role="status" id="g-done"></p>
         </form>
@@ -378,7 +379,7 @@ body{padding-bottom:80px}
 
 <footer class="foot">
   <div class="wrap foot-grid">
-    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a></p></div>
+    <div><h3>Aesthetic Diploma Care & IT</h3><p>Two Star Tower (Lift 4), 178/179 East Tejturi Bazar, Farmgate, Dhaka 1215</p><p class="foot-go"><a href="tel:+8801306770034">01306-770034</a><a href="https://wa.me/8801306770034">WhatsApp</a><a href="https://web.facebook.com/aestheticCareIT">Facebook</a><a href="https://www.youtube.com/@AestheticEduCare">YouTube</a></p></div>
     <ul><li><a href="courses.html">সব কোর্স</a></li><li><a href="autocad.html">AutoCAD & Design</a></li><li><a href="admission.html">ভর্তি কোর্স</a></li><li><a href="certificate.html">সার্টিফিকেট যাচাই</a></li></ul>
     <ul><li><a href="about.html">আমাদের সম্পর্কে</a></li><li><a href="notices.html">নোটিশ</a></li><li><a href="rules.html#refund">রিফান্ডের নিয়ম</a></li><li><a href="rules.html#terms">শর্ত ও গোপনীয়তা</a></li></ul>
   </div>
@@ -406,9 +407,11 @@ body{padding-bottom:80px}
     'Power Plant':['Power plant-এর ধরন','Boiler','Turbine','Generator'],
     'Automobile Engine':['Engine-এর অংশ','Four-stroke cycle','Fuel system','Cooling system'],
     'Mathematics-3':['Function ও Limit','Differentiation','Integration','Differential equation'],
-    'Physics-2':['তাপ ও তাপমাত্রা','আলোর প্রতিফলন','চুম্বকত্ব','আধুনিক পদার্থবিজ্ঞান']
+    'Mathematics-1':['নির্ণায়ক ও চিহ্নের ধারণা','অনুরাশি ও সহগুণক','নির্ণায়কের মান নির্ণয়','সারি ও কলামের যোগ-বিয়োগ'],
+    'Physics-1':['সরল দোলন গতি, ১ম অংশ','সরল দোলন গতি, ২য় অংশ','সরল দোলন গতি, ৩য় অংশ','সরল দোলন গতি, ৪র্থ অংশ'],
+    'Physics-2':['থার্মোমিতি, ১ম অংশ','থার্মোমিতি, ২য় অংশ','থার্মোমিতি, ৩য় অংশ','থার্মোমিতি, ৪র্থ অংশ']
   };
-  var COMMON=['Mathematics-3','Physics-2'];
+  function common(n){return +n===1?['Mathematics-1','Physics-1']:['Mathematics-3','Physics-2']}
   var DEPTS={
     architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
     civil:['Civil','beam','Structural Mechanics','Surveying'],
@@ -441,7 +444,7 @@ body{padding-bottom:80px}
 
   var q=new URLSearchParams(location.search),id=ADCI.dept||'architecture',d=DEPTS[id];
   var n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
-  var i=n-1,sem=SEMS[i],subs=d.slice(2).concat(COMMON),name=d[0]+', '+sem+' সেমিস্টার';
+  var i=n-1,sem=SEMS[i],subs=d.slice(2).concat(common(n)),name=d[0]+', '+sem+' সেমিস্টার';
   function bn(x){return String(x).replace(/\B(?=(\d{3})+$)/g,',').replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
   function tk(x){return '৳'+bn(x)}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -460,14 +463,24 @@ body{padding-bottom:80px}
   $('#full-note').textContent=bn(subs.length)+'টি বিষয়, আলাদা নিলে '+tk(PRICE.one*subs.length);
   $('#access').textContent=sem+' সেমিস্টারের বোর্ড পরীক্ষা শেষ হওয়া পর্যন্ত';
 
-  // Free class
-  $('#screen').innerHTML=screens[d[1]];
-  $('#free-name').textContent=LESSONS[subs[0]][0];$('#free-sub').textContent=subs[0]+', প্রথম ক্লাস';
+  // Free class: Aesthetic's own public YouTube videos. Paid classes must not play from YouTube, its rules forbid charging for them
+  var TUBE={'Mathematics-1':'YNw4-5FHTdk','Physics-1':'xXs5KQQOGJE','Physics-2':'mKwfWrRF454'};
+  var COVER={
+    'Mathematics-1':'<path class="c1" d="M216 84V276M424 84V276"/><g transform="translate(320 0) scale(2)" text-anchor="middle"><text class="cd" x="-32" y="62">2</text><text class="cd" x="0" y="62">1</text><text class="cd" x="32" y="62">3</text><text class="cd" x="-32" y="96">4</text><text class="cd" x="0" y="96">5</text><text class="cd" x="32" y="96">0</text><text class="cd" x="-32" y="130">1</text><text class="cd" x="0" y="130">7</text><text class="cd" x="32" y="130">6</text></g>',
+    'Physics-1':'<path class="c1" d="M220 60H420M320 60 427 243"/><path class="c4" d="M320 60V318"/><path class="c3" d="M202 262A234 234 0 0 0 438 262"/><path class="c1" style="fill:var(--model)" d="M416 262a22 22 0 1 0 44 0a22 22 0 1 0-44 0"/><text class="cd" x="332" y="130">θ</text>',
+    'Physics-2':'<path class="c1" d="M206 164H524a16 16 0 0 1 0 32H206a40 40 0 1 1 0-32Z"/><path class="c3" d="M170 180H390"/><path class="c4" d="M230 210V234M290 210V224M350 210V234M410 210V224M470 210V234M524 210V224"/><text class="cd" x="224" y="260">0</text><text class="cd" x="340" y="260">50</text><text class="cd" x="454" y="260">100 °C</text>'
+  };
+  var free=parseInt(q.get('free'),10);if(!(free>=0&&free<subs.length))free=TUBE[subs[2]]?2:3; // start with a subject that has a real video
+  function cue(k){free=k;var f=$('.screen iframe');if(f)f.remove();play.hidden=false;
+    $('#screen').innerHTML=COVER[subs[k]]||screens[d[1]];$('#free-name').textContent=LESSONS[subs[k]][0];$('#free-sub').textContent=subs[k]+', প্রথম ক্লাস'}
   var play=$('.play'),gate=$('#gate');
   var inside=false;try{inside=sessionStorage.getItem('adci-in')==='1'}catch(e){}
-  function openGate(){if(inside){$('#free-sub').textContent='ডিজাইনের নমুনা। আসল সাইটে এখন ক্লাসটা চলবে।';$('.player').scrollIntoView({block:'nearest'});return}
+  function openGate(){if(inside){var v=TUBE[subs[free]];$('.player').scrollIntoView({block:'nearest'});
+      if(!v){$('#free-sub').textContent='ডিজাইনের নমুনা। আসল সাইটে এখন ক্লাসটা চলবে।';return}
+      var f=el('iframe');f.title=$('#free-name').textContent;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';
+      f.src='https://www.youtube-nocookie.com/embed/'+v+'?autoplay=1&playsinline=1&rel=0';play.hidden=true;$('.screen').appendChild(f);f.focus({preventScroll:true});return}
     gate.hidden=false;play.setAttribute('aria-expanded','true');$('#g-name').focus({preventScroll:true});gate.scrollIntoView({block:'nearest'})}
-  play.addEventListener('click',openGate);
+  play.addEventListener('click',openGate);cue(free);
 
   // Subjects
   var lock='<svg viewBox="0 0 16 18" aria-hidden="true"><path d="M2 8h12v9H2zM5 8V5a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="sr">ভর্তি হলে খুলবে</span>';
@@ -479,7 +492,7 @@ body{padding-bottom:80px}
     LESSONS[s].forEach(function(l,j){
       var li=el('li');li.appendChild(el('span',null,l));
       if(!j){var a=el('a',null,'ফ্রি দেখো');a.href='#free';a.addEventListener('click',function(){
-        $('#free-name').textContent=l;$('#free-sub').textContent=s+', প্রথম ক্লাস';openGate()});li.appendChild(a)}
+        cue(k);openGate()});li.appendChild(a)}
       else{var st=el('span','st');st.innerHTML=lock;li.appendChild(st)}
       ul.appendChild(li)});
     box.appendChild(ul);
@@ -506,12 +519,11 @@ body{padding-bottom:80px}
 
   // Free class form (design sample: nothing is sent)
   gate.addEventListener('submit',function(e){e.preventDefault();
-    var nm=$('#g-name'),p=$('#g-phone');
-    var ph=p.value.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c)}).replace(/[\s-]/g,'').replace(/^\+?88/,'');
-    var en=nm.value.trim()?'':'তোমার নাম লেখো।',ep=/^01[3-9]\d{8}$/.test(ph)?'':'১১ সংখ্যার মোবাইল নম্বর দাও।';
-    $('#ge-name').textContent=en;$('#ge-phone').textContent=ep;nm.setAttribute('aria-invalid',!!en);p.setAttribute('aria-invalid',!!ep);
+    var nm=$('#g-name'),p=$('#g-email'),mail=function(v){v=v.trim();return /@(gmial|gmai|gamil|gnail)\.|@gmail\.(con|co|cm|om)$/i.test(v)?'শেষটা আবার দেখো। gmail.com হবে?':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'ইমেইল ঠিকানা দাও, যেমন name@gmail.com।'};
+    var en=nm.value.trim()?'':'তোমার নাম লেখো।',ep=mail(p.value);
+    $('#ge-name').textContent=en;$('#ge-email').textContent=ep;nm.setAttribute('aria-invalid',!!en);p.setAttribute('aria-invalid',!!ep);
     if(en){nm.focus();return}if(ep){p.focus();return}
-    try{sessionStorage.setItem('adci-phone',ph);sessionStorage.setItem('adci-next','course.html?dept='+id+'&sem='+n+'#free')}catch(e){}
+    try{sessionStorage.setItem('adci-email',p.value.trim());sessionStorage.setItem('adci-next','course.html?dept='+id+'&sem='+n+'&free='+free+'#free')}catch(e){}
     location.href='login.html#signup';
   });
 

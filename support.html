@@ -180,13 +180,13 @@ section+section{margin-top:52px}
 <nav class="staff" aria-label="অফিসের কাজ"><div class="wrap"><a href="payments.html">পেমেন্ট</a><a href="support.html" aria-current="page">শিক্ষার্থী</a></div></nav>
 
 <main id="main" class="wrap page">
-  <div class="toast" id="toast" hidden><p id="toast-t" role="status"></p><button class="do" type="button" id="undo">ফিরিয়ে আনুন</button><a class="do" id="see" href="login.html">শিক্ষার্থী যা দেখবে</a><button class="do" type="button" id="shut" aria-label="বার্তা বন্ধ করুন">বন্ধ</button></div>
+  <div class="toast" id="toast" hidden><p id="toast-t" role="status"></p><button class="do" type="button" id="undo">ফিরিয়ে আনুন</button><a class="do" id="wa" href="https://wa.me/" target="_blank" rel="noopener" hidden>WhatsApp-এও পাঠান</a><a class="do" id="see" href="login.html">শিক্ষার্থী যা দেখবে</a><button class="do" type="button" id="shut" aria-label="বার্তা বন্ধ করুন">বন্ধ</button></div>
   <section>
     <div>
       <a class="help" id="up" href="support.html" hidden>সব শিক্ষার্থী</a>
       <h1 id="h1" tabindex="-1"></h1>
       <p class="lead" id="lead"></p>
-      <div class="field" id="find"><label for="q">নাম বা মোবাইল নম্বর</label><input id="q" type="search" autocomplete="off"></div>
+      <div class="field" id="find"><label for="q">নাম, নম্বর বা ইমেইল</label><input id="q" type="search" autocomplete="off"></div>
       <a class="do" id="add" href="support.html?new=1"></a>
     </div>
     <div class="body" id="view"></div>
@@ -199,12 +199,12 @@ section+section{margin-top:52px}
   var $=function(s){return document.querySelector(s)};
   // ---- Sample students. days = since the purchase, seen = share of the course watched, notes included ----
   var ALL=[
-    {id:'1',who:'শিক্ষার্থী চ',phone:'01XXXXXXX35',courses:[{name:'Computer, ৩য় সেমিস্টার',price:999,way:'bKash',days:3,seen:8}],dev:[['Android ফোন','আজ সকাল ৯টায়'],['Windows ল্যাপটপ','২ দিন আগে']]},
-    {id:'2',who:'শিক্ষার্থী ছ',phone:'01XXXXXXX47',courses:[{name:'Civil, ৫ম সেমিস্টার',price:999,way:'Nagad',days:5,seen:26}],dev:[['Android ফোন','গতকাল']]},
-    {id:'3',who:'শিক্ষার্থী জ',phone:'01XXXXXXX12',courses:[{name:'Architecture, ৩য় সেমিস্টার: Architectural Drawing',price:350,way:'bKash',from:'01XXXXXXX90',days:2,seen:0},{name:'AutoCAD, একদম শুরু থেকে',price:null,way:'নগদ',days:40,seen:50}],dev:[['iPhone','আজ দুপুর ১২টায়'],['Windows ল্যাপটপ','আজ সকাল ৮টায়']]}
+    {id:'1',who:'শিক্ষার্থী চ',phone:'01XXXXXXX35',email:'student35@example.com',courses:[{name:'Computer, ৩য় সেমিস্টার',price:999,way:'bKash',days:3,seen:8}],dev:[['Android ফোন','আজ সকাল ৯টায়'],['Windows ল্যাপটপ','২ দিন আগে']]},
+    {id:'2',who:'শিক্ষার্থী ছ',phone:'01XXXXXXX47',email:'student47@example.com',courses:[{name:'Civil, ৫ম সেমিস্টার',price:999,way:'Nagad',days:5,seen:26}],dev:[['Android ফোন','গতকাল']]},
+    {id:'3',who:'শিক্ষার্থী জ',phone:'01XXXXXXX12',email:'student12@example.com',courses:[{name:'Architecture, ৩য় সেমিস্টার: Architectural Drawing',price:350,way:'bKash',from:'01XXXXXXX90',days:2,seen:0},{name:'AutoCAD, একদম শুরু থেকে',price:null,way:'নগদ',days:40,seen:50}],dev:[['iPhone','আজ দুপুর ১২টায়'],['Windows ল্যাপটপ','আজ সকাল ৮টায়']]}
   ];
   var DAYS=7,SEEN=20;
-  var COMMON=['Mathematics-3','Physics-2'];
+  function common(n){return +n===1?['Mathematics-1','Physics-1']:['Mathematics-3','Physics-2']}
   var DEPTS={
     architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
     civil:['Civil','beam','Structural Mechanics','Surveying'],
@@ -231,13 +231,14 @@ section+section{margin-top:52px}
   // What was done in this tab: refunds, logouts, new students and courses
   function people(){var S=get(),out=S.out||{},more=S.more||{};
     return (S.added||[]).concat(ALL).map(function(p){return Object.assign({},p,{courses:(more[p.id]||[]).concat(p.courses),dev:p.dev.filter(function(d){return (out[p.id]||[]).indexOf(d[0])<0})})})}
-  function toast(t,undo,see){$('#toast-t').textContent=t;$('#undo').hidden=!undo;$('#undo').onclick=undo?function(){$('#toast').hidden=true;undo()}:null;$('#see').hidden=!see;if(see)$('#see').href=see;$('#toast').hidden=false}
+  // say = [number, text]: opens WhatsApp with the text ready, so staff press send and it costs nothing
+  function toast(t,undo,see,say){$('#wa').hidden=!say;if(say)$('#wa').href='https://wa.me/'+(/^01\d{9}$/.test(say[0])?'88'+say[0]:'')+'?text='+encodeURIComponent(say[1]);$('#toast-t').textContent=t;$('#undo').hidden=!undo;$('#undo').onclick=undo?function(){$('#toast').hidden=true;undo()}:null;$('#see').hidden=!see;if(see)$('#see').href=see;$('#toast').hidden=false}
 
   function list(){
     var raw=$('#q').value.trim().toLowerCase(),num=digits(raw),V=$('#view');
-    var L=people().filter(function(p){return !raw||p.who.toLowerCase().indexOf(raw)>-1||(/^[\dx]{2,}$/.test(num)&&p.phone.toLowerCase().indexOf(num)>-1)});
+    var L=people().filter(function(p){return !raw||p.who.toLowerCase().indexOf(raw)>-1||(p.email||'').toLowerCase().indexOf(raw)>-1||(/^[\dx]{2,}$/.test(num)&&p.phone.toLowerCase().indexOf(num)>-1)});
     V.textContent='';
-    if(!L.length){V.append(el('p','lead','এই নাম বা নম্বরে কেউ নেই। নম্বরটা আবার মিলিয়ে দেখুন।'));return}
+    if(!L.length){V.append(el('p','lead','এই নাম, নম্বর বা ইমেইলে কেউ নেই। আবার মিলিয়ে দেখুন।'));return}
     var o=el('ul','rows');L.forEach(function(p){var li=el('li'),b=btn('','',function(){go('?id='+p.id)}),x=el('span'),y=el('small',null,p.phone);
       x.append(el('b',null,p.who),el('small',null,p.courses.map(function(c){return c.name}).join(' + ')));b.append(x,y);li.append(b);o.append(li)});
     V.append(o,el('p','hint','শিক্ষার্থী, দাম ও সময় নমুনা'))}
@@ -255,21 +256,21 @@ section+section{margin-top:52px}
     if(!late&&!much){var b=btn('do','টাকা ফেরত দিন',function(){b.hidden=true;a.append(refund(p,c,key,function(f){f.remove();b.hidden=false;b.focus()}));$('#trx').focus()});e.append(b)}
     return a}
   function refund(p,c,key,close){
-    var f=el('form','back'),o=el('ol'),cash=c.way==='নগদ',way=cash?'bKash':c.way,i=el('input'),m=el('div','sms'),x=el('div','acts');f.noValidate=true;
+    var f=el('form','back'),o=el('ol'),cash=c.way==='নগদ',way=cash?'bKash':c.way,i=el('input'),m=el('div','sms'),x=el('div','acts'),text='Aesthetic: '+tk(c.price)+' ফেরত পাঠানো হয়েছে। '+c.name+' কোর্সটি বন্ধ হয়ে গেছে।';f.noValidate=true;
     o.append(el('li',null,'১. '+way+' অ্যাপ থেকে '+tk(c.price)+' পাঠান '+(c.from||p.phone)+' নম্বরে'+(c.from?'। টাকা এই নম্বর থেকেই এসেছিল।':'।')),el('li',null,'২. পাঠানোর পর Transaction ID এখানে লিখুন।'));
     i.autocomplete='off';i.maxLength=16;i.spellcheck=false;i.setAttribute('autocapitalize','characters');
-    m.append(el('b',null,p.phone+' নম্বরে এই SMS যাবে'),el('p',null,'Aesthetic: '+tk(c.price)+' ফেরত পাঠানো হয়েছে। '+c.name+' কোর্সটি বন্ধ হয়ে গেছে।'));
+    m.append(el('b',null,'শিক্ষার্থী ইমেইলে এই মেসেজ পাবে'),el('p',null,text));
     var ok=el('button','btn btn-main','ফেরত দেওয়া শেষ, কোর্স বন্ধ করুন');x.append(ok,btn('do','থাক',function(){close(f)}));
     f.append(o,field('trx','Transaction ID',i),m,x);
     i.addEventListener('input',function(){if(i.getAttribute('aria-invalid')==='true')bad('trx','')});
     f.addEventListener('submit',function(e){e.preventDefault();var v=latin(i.value).replace(/\s/g,'').toUpperCase();
       if(bad('trx',/^[A-Z0-9]{8,12}$/.test(v)?'':'Transaction ID-তে ৮ থেকে ১২টি অক্ষর ও সংখ্যা থাকে। SMS দেখে লিখুন।')){i.focus();return}
       var S=get();S.back=S.back||{};S.back[key]=v;put(S);
-      toast(p.who+'-এর '+tk(c.price)+' ফেরত লেখা হয়েছে। কোর্স বন্ধ।',function(){var S=get();delete S.back[key];put(S);show()});show();focusTop()});
+      toast(p.who+'-এর '+tk(c.price)+' ফেরত লেখা হয়েছে। কোর্স বন্ধ।',function(){var S=get();delete S.back[key];put(S);show()},null,[p.phone,text]);show();focusTop()});
     return f}
 
   function student(p){
-    $('#h1').textContent=p.who;$('#lead').textContent=p.phone;$('#add').textContent='আরেকটি কোর্সে ভর্তি করুন';$('#add').href='support.html?new=1&id='+p.id;
+    $('#h1').textContent=p.who;$('#lead').textContent=p.phone+(p.email?', '+p.email:'');$('#add').textContent='আরেকটি কোর্সে ভর্তি করুন';$('#add').href='support.html?new=1&id='+p.id;
     var V=$('#view');V.textContent='';p.courses.forEach(function(c,i){V.append(course(p,c,i))});V.append(el('p','hint','শিক্ষার্থী, দাম ও সময় নমুনা'));
     var o=$('#dev-l');o.textContent='';$('#devs').hidden=false;
     if(!p.dev.length){var n=el('li'),z=el('div');z.append(el('small',null,'এখন কোনো ডিভাইসে লগইন করা নেই।'));n.append(z);o.append(n)}
@@ -281,25 +282,25 @@ section+section{margin-top:52px}
   // Cash at the centre: the same facts as the checkout, without a Transaction ID
   function enrol(p){
     $('#h1').textContent=p?'আরেকটি কোর্স':'নগদে ভর্তি';$('#lead').textContent=p?p.who+', '+p.phone:'সেন্টারে টাকা দিয়ে যে ভর্তি হচ্ছে, তার জন্য।';
-    var V=$('#view'),f=el('form'),name=el('input'),phone=el('input'),what=el('select'),dept=el('select'),sem=el('select'),sub=el('select'),amt=el('input');V.textContent='';f.noValidate=true;
+    var V=$('#view'),f=el('form'),name=el('input'),phone=el('input'),email=el('input'),what=el('select'),dept=el('select'),sem=el('select'),sub=el('select'),amt=el('input');V.textContent='';f.noValidate=true;
     [['full','পুরো সেমিস্টার'],['one','একটি বিষয়'],['admission','পলিটেকনিক ভর্তি কোর্স'],['basic',SK.basic],['drawing',SK.drawing],['design',SK.design]].forEach(function(x){what.append(new Option(x[1],x[0]))});
     Object.keys(DEPTS).forEach(function(k){dept.append(new Option(DEPTS[k][0],k))});SEMS.forEach(function(x,i){sem.append(new Option(x+' সেমিস্টার',i+1))});sem.value=3;
-    phone.type='tel';phone.placeholder='01XXXXXXXXX';phone.inputMode=amt.inputMode='numeric';name.autocomplete=phone.autocomplete=amt.autocomplete='off';amt.maxLength=7;
-    var one=el('div','two'),two=el('div','two'),three=el('div','two'),sms=el('div','sms'),say=el('p'),to=el('b'),ok=el('button','btn btn-main go','ভর্তি করুন');sms.setAttribute('aria-live','polite');sms.append(to,say);
-    if(p){name.value=p.who;phone.value=p.phone}else one.append(field('name','শিক্ষার্থীর নাম',name),field('phone','মোবাইল নম্বর',phone));
+    email.type='email';email.placeholder='name@gmail.com';email.spellcheck=false;email.autocomplete='off';email.setAttribute('autocapitalize','none');phone.type='tel';phone.placeholder='01XXXXXXXXX';phone.inputMode=amt.inputMode='numeric';name.autocomplete=phone.autocomplete=amt.autocomplete='off';amt.maxLength=7;
+    var one=el('div','two'),two=el('div','two'),three=el('div','two'),sms=el('div','sms'),say=el('p'),to=el('b'),ok=el('button','btn btn-main go','ভর্তি করুন');to.textContent='শিক্ষার্থী ইমেইলে এই মেসেজ পাবে';sms.append(to,say);
+    if(p){name.value=p.who;phone.value=p.phone}else one.append(field('name','শিক্ষার্থীর নাম',name),field('email','ইমেইল (এটা দিয়ে লগইন করবে)',email),field('phone','WhatsApp নম্বর',phone));
     two.append(field('dept','ডিপার্টমেন্ট',dept),field('sem','সেমিস্টার',sem));three.append(field('sub','বিষয়',sub));
     f.append(one,field('what','কোন কোর্স',what),two,three,field('amt','কত টাকা নিয়েছেন',amt),sms,ok);V.append(f);
-    function subs(){var d=DEPTS[dept.value];sub.textContent='';d.slice(2).concat(COMMON).forEach(function(x,i){sub.append(new Option(x,i))})}
+    function subs(){var d=DEPTS[dept.value];sub.textContent='';d.slice(2).concat(common(sem.value)).forEach(function(x,i){sub.append(new Option(x,i))})}
     function draw(){var w=what.value,s=w==='full'||w==='one';two.hidden=!s;three.hidden=w!=='one';
-      to.textContent=(p?p.phone:/^01[3-9]\d{8}$/.test(digits(phone.value))?digits(phone.value):'শিক্ষার্থীর')+' নম্বরে এই SMS যাবে';
       say.textContent=p?'Aesthetic: তোমার কোর্স খুলে গেছে। লগইন করে শুরু করো।':'Aesthetic: তোমার কোর্স খুলে গেছে। পাসওয়ার্ড ঠিক করে শুরু করো: [লিংক]'}
     function price(){var x={full:999,one:350,admission:2999}[what.value];amt.value=x||'';if($('#e-amt').textContent)bad('amt','')}
     var F={name:function(){return name.value.trim()?'':'শিক্ষার্থীর নাম লিখুন।'},
-      phone:function(){var v=digits(phone.value);return !/^01[3-9]\d{8}$/.test(v)?'১১ সংখ্যার মোবাইল নম্বর লিখুন।':people().some(function(x){return x.phone===v})?'এই নম্বরে অ্যাকাউন্ট আছে। তাকে খুঁজে “আরেকটি কোর্সে ভর্তি করুন” চাপুন।':''},
+      email:function(){var v=email.value.trim().toLowerCase();return /@(gmial|gmai|gamil|gnail)\.|@gmail\.(con|co|cm|om)$/.test(v)?'শেষটা আবার দেখুন। gmail.com হবে?':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'ইমেইল ঠিকানা লিখুন, যেমন name@gmail.com।':people().some(function(x){return (x.email||'').toLowerCase()===v})?'এই ইমেইলে অ্যাকাউন্ট আছে। তাকে খুঁজে “আরেকটি কোর্সে ভর্তি করুন” চাপুন।':''},
+      phone:function(){return /^01[3-9]\d{8}$/.test(digits(phone.value))?'':'১১ সংখ্যার WhatsApp নম্বর লিখুন।'},
       amt:function(){return +latin(amt.value).replace(/[৳,\s]/g,'')>0?'':'কত টাকা নিয়েছেন, সংখ্যায় লিখুন।'}};
-    if(p){delete F.name;delete F.phone}
+    if(p){delete F.name;delete F.email;delete F.phone}
     Object.keys(F).forEach(function(k){$('#'+k).addEventListener('blur',function(){if(this.value.trim())bad(k,F[k]())});$('#'+k).addEventListener('input',function(){if(this.getAttribute('aria-invalid')==='true')bad(k,F[k]());draw()})});
-    what.addEventListener('change',function(){draw();price()});dept.addEventListener('change',subs);subs();draw();price();
+    what.addEventListener('change',function(){draw();price()});dept.addEventListener('change',subs);sem.addEventListener('change',subs);subs();draw();price();
     f.addEventListener('submit',function(e){e.preventDefault();
       var no=Object.keys(F).filter(function(k){return bad(k,F[k]())});if(no.length){$('#'+no[0]).focus();return}
       var w=what.value,d=DEPTS[dept.value],s=w==='full'||w==='one',link=s?'class.html?dept='+dept.value+'&sem='+sem.value+(w==='one'?'&subject='+sub.value:''):w==='admission'?'admission-class.html':'autocad-class.html?skill='+w;
@@ -307,8 +308,8 @@ section+section{margin-top:52px}
       if(p&&p.courses.some(function(x){return x.name===c.name&&!(get().back||{})[p.id+'|'+x.name]})){bad('what','এই কোর্সটা তার আগে থেকেই আছে।');what.focus();return}
       var S=get(),was=JSON.stringify(S),id=p?p.id:'n'+((S.added||[]).length+1),who=p?p.who:name.value.trim();
       if(p){S.more=S.more||{};(S.more[id]=S.more[id]||[]).unshift(c);if(S.back)delete S.back[id+'|'+c.name]}
-      else S.added=[{id:id,who:who,phone:digits(phone.value),courses:[c],dev:[]}].concat(S.added||[]);
-      put(S);toast(who+': '+c.name+' খুলে গেছে, SMS পাঠানো হয়েছে।',function(){put(JSON.parse(was));go(p?'?id='+id:'')},p?null:'login.html?next='+encodeURIComponent(link)+'#start');go('?id='+id,true)});
+      else S.added=[{id:id,who:who,phone:digits(phone.value),email:email.value.trim(),courses:[c],dev:[]}].concat(S.added||[]);
+      put(S);toast(who+': '+c.name+' খুলে গেছে, ইমেইল পাঠানো হয়েছে।',function(){put(JSON.parse(was));go(p?'?id='+id:'')},p?null:'login.html?next='+encodeURIComponent(link)+'#start',[p?p.phone:digits(phone.value),say.textContent]);go('?id='+id,true)});
     what.addEventListener('change',function(){bad('what','')})}
 
   function focusTop(){scrollTo(0,0);$('#h1').focus({preventScroll:true})}

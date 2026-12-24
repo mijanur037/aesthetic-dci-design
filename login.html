@@ -114,6 +114,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
 .head>div{padding-bottom:14px}
 .head h1{font-size:clamp(28px,8vw,40px);font-weight:800;line-height:1.2;outline-offset:6px}
 .head p{margin-top:4px;color:var(--graphite);line-height:1.55}
+.head p{overflow-wrap:anywhere}
 .head p:empty{display:none}
 .door{position:relative;z-index:1;width:92px;height:106px;margin-bottom:-16px}
 .door .leaf{fill:var(--pencil);stroke:var(--ink);stroke-width:1.5;transform-box:view-box;transform-origin:2px 90px;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
@@ -169,7 +170,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
   </div>
   <div class="room">
     <form id="v-login" novalidate>
-      <div class="field"><label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" inputmode="numeric" autocomplete="username" placeholder="01XXXXXXXXX" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+      <div class="field"><label for="email">ইমেইল</label><input id="email" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@gmail.com" autocomplete="username" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
       <div class="field"><label for="pass">পাসওয়ার্ড</label><div class="pw"><input id="pass" type="password" autocomplete="current-password" aria-describedby="e-pass"><button type="button" data-show="pass" aria-pressed="false" aria-label="পাসওয়ার্ড দেখাও">দেখাও</button></div><p class="err" id="e-pass"></p></div>
       <p class="err" id="e-login" role="alert"></p>
       <button class="btn btn-main" type="submit">লগইন করো</button>
@@ -177,14 +178,16 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     </form>
 
     <form id="v-reset" novalidate hidden>
-      <div class="field"><label for="phone2">মোবাইল নম্বর</label><input id="phone2" type="tel" inputmode="numeric" autocomplete="username" placeholder="01XXXXXXXXX" aria-describedby="e-phone2"><p class="err" id="e-phone2"></p></div>
-      <button class="btn btn-main" type="submit">কোড পাঠাও</button>
+      <div class="field"><label for="email2">ইমেইল</label><input id="email2" type="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="name@gmail.com" autocomplete="username" aria-describedby="e-email2"><p class="err" id="e-email2"></p></div>
+      <button class="btn btn-main" type="submit">এগিয়ে যাও</button>
       <a class="text" href="#">লগইনে ফিরে যাও</a>
     </form>
 
     <form id="v-code" novalidate hidden>
-      <div class="field" id="code-box"><label for="code">SMS-এর কোড</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" aria-describedby="e-code"><p class="err" id="e-code"></p>
-        <button class="text" type="button" id="again" disabled></button></div>
+      <a class="btn btn-line" id="wa" href="https://wa.me/8801306770034" target="_blank" rel="noopener">WhatsApp-এ কোড চাও</a>
+      <div class="field" id="code-box"><label for="code">৬ সংখ্যার কোড</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" aria-describedby="e-code"><p class="err" id="e-code"></p>
+        <button class="text" type="button" id="again" disabled hidden></button>
+        <button class="text" type="button" id="swap"></button></div>
       <div class="field"><label for="pass2">নতুন পাসওয়ার্ড</label><div class="pw"><input id="pass2" type="password" autocomplete="new-password" aria-describedby="t-pass2 e-pass2"><button type="button" data-show="pass2" aria-pressed="false" aria-label="পাসওয়ার্ড দেখাও">দেখাও</button></div><p class="err" id="e-pass2"></p><p class="tip" id="t-pass2">অন্তত ৮ অক্ষর</p></div>
       <button class="btn btn-main" type="submit" id="code-go"></button>
     </form>
@@ -208,7 +211,6 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
   var $=function(s){return document.querySelector(s)};
   function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
   function latin(x){return x.replace(/[০-৯]/g,function(c){return '০১২৩৪৫৬৭৮৯'.indexOf(c)})}
-  function tel(x){return latin(x).replace(/[\s-]/g,'').replace(/^\+?88/,'')}
   function get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}
 
@@ -217,15 +219,16 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
   if(want)put('adci-next',want);else if(location.hash!=='#signup')put('adci-next',null); // forget an old, unfinished visit
   function next(){var n=get('adci-next')||'';return /^(account|class|autocad-class|admission-class|notes|certificate|support|course|checkout|admission|quiz|drawing|teacher|payments)\.html(\?[\w=&-]*)?(#[\w-]*)?$/.test(n)?n:'account.html'}
 
-  var who=get('adci-phone')||'',wait=null,first=true;
-  function sent(){return (who?who+' নম্বরে':'তোমার মোবাইলে')+' ৬ সংখ্যার কোড পাঠিয়েছি।'}
+  var who=get('adci-email')||'',wait=null,first=true,byMail=false;
+  // WhatsApp: the student writes first, which keeps the reply with the code free. Email is the second way
+  function sent(){return byMail?(who?who+' ঠিকানায়':'তোমার ইমেইলে')+' কোড পাঠিয়েছি। না পেলে Spam-এও দেখো।':(now==='code'?'তোমার অ্যাকাউন্টের নম্বর থেকে ':'')+'WhatsApp-এ মেসেজ পাঠাও, সাথে সাথে কোড পাবে।'}
   // address ending -> [form, heading, line under it, button]
   var V={
     login:['login','লগইন করো',''],
-    reset:['reset','পাসওয়ার্ড বদলাও','মোবাইল নম্বর দাও। SMS-এ একটা কোড পাঠাব।'],
+    reset:['reset','পাসওয়ার্ড বদলাও','যে ইমেইল দিয়ে অ্যাকাউন্ট খুলেছ, সেটা দাও।'],
     code:['code','নতুন পাসওয়ার্ড',sent,'পাসওয়ার্ড সেভ করো'],
     signup:['code','অ্যাকাউন্ট খোলো',sent,'অ্যাকাউন্ট খোলো'],       // from a free class form
-    start:['code','তোমার কোর্স খুলে গেছে','একটা পাসওয়ার্ড ঠিক করে ক্লাস শুরু করো।','ক্লাস শুরু করো'], // from the SMS after payment is approved
+    start:['code','তোমার কোর্স খুলে গেছে','একটা পাসওয়ার্ড ঠিক করে ক্লাস শুরু করো।','ক্লাস শুরু করো'], // from the email after payment is approved
     devices:['devices','দুটি ডিভাইসে লগইন করা আছে','একটা থেকে লগআউট করলে এখানে ঢুকতে পারবে।']
   },now;
   function show(){
@@ -233,14 +236,20 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     ['login','reset','code','devices'].forEach(function(f){$('#v-'+f).hidden=f!==v[0]});
     $('#h1').textContent=v[1];$('#lead').textContent=typeof v[2]==='function'?v[2]():v[2];
     document.title=v[1]+' | Aesthetic Diploma Care & IT';$('#new').hidden=now!=='login';
-    if(v[3]){$('#code-go').textContent=v[3];$('#code-box').hidden=now==='start'}
-    if(now==='code'||now==='signup')timer();
-    if(who){$('#phone').value=$('#phone').value||who;$('#phone2').value=$('#phone2').value||who}
+    if(v[3]){$('#code-go').textContent=v[3];$('#code-box').hidden=now==='start';byMail=false;way()}
+    if(who){$('#email').value=$('#email').value||who;$('#email2').value=$('#email2').value||who}
     if(!first){scrollTo(0,0);$('#h1').focus({preventScroll:true})}first=false;
   }
   addEventListener('hashchange',show);
 
-  // Each SMS costs money, so a new code can be asked for once a minute
+  // The message carries a one-time mark, so the site knows which screen asked. The reply goes to the number that wrote
+  var mark=Math.random().toString(36).slice(2,8).toUpperCase();
+  $('#wa').href='https://wa.me/8801306770034?text='+encodeURIComponent('Aesthetic-এর কোড দাও: '+mark);
+  function way(){$('#wa').hidden=byMail||now==='start';$('#again').hidden=!byMail;$('#swap').textContent=byMail?'WhatsApp-এ কোড নাও':'WhatsApp নেই? ইমেইলে কোড নাও';
+    if(byMail)timer();else clearInterval(wait)}
+  $('#swap').addEventListener('click',function(){byMail=!byMail;way();$('#lead').textContent=sent();$('#code').focus()});
+
+  // A new email code can be asked for once a minute
   function timer(){var t=60,b=$('#again');clearInterval(wait);b.disabled=true;
     function tick(){if(t>0)b.textContent='কোড না এলে '+bn(t)+' সেকেন্ড পর আবার চাও';else{clearInterval(wait);b.disabled=false;b.textContent='আবার কোড পাঠাও'}t--}
     tick();wait=setInterval(tick,1000)}
@@ -250,10 +259,10 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     var i=$('#'+b.dataset.show),on=i.type==='password';i.type=on?'text':'password';
     b.textContent=on?'লুকাও':'দেখাও';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label','পাসওয়ার্ড '+b.textContent)})});
 
-  var mob=function(v){return /^01[3-9]\d{8}$/.test(tel(v))?'':'১১ সংখ্যার মোবাইল নম্বর দাও।'};
-  var F={phone:mob,phone2:mob,
+  var mail=function(v){v=v.trim();return /@(gmial|gmai|gamil|gnail)\.|@gmail\.(con|co|cm|om)$/i.test(v)?'শেষটা আবার দেখো। gmail.com হবে?':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'ইমেইল ঠিকানা দাও, যেমন name@gmail.com।'};
+  var F={email:mail,email2:mail,
     pass:function(v){return v?'':'পাসওয়ার্ড লেখো।'},
-    code:function(v){v=latin(v).replace(/\s/g,'');return !/^\d{6}$/.test(v)?'SMS-এ আসা ৬ সংখ্যার কোড লেখো।':v==='000000'?'কোডটা মিলছে না। SMS দেখে আবার লেখো।':''},
+    code:function(v){v=latin(v).replace(/\s/g,'');return !/^\d{6}$/.test(v)?'৬ সংখ্যার কোডটা লেখো।':v==='000000'?'কোডটা মিলছে না। মেসেজ দেখে আবার লেখো।':''},
     pass2:function(v){return v.length<8?'পাসওয়ার্ড অন্তত ৮ অক্ষরের হতে হবে।':''}};
   function check(f){var el=$('#'+f),x=F[f](el.value);$('#e-'+f).textContent=x;el.setAttribute('aria-invalid',!!x);return !x}
   function all(list){var bad=list.filter(function(f){return !check(f)});if(bad.length)$('#'+bad[0]).focus();return !bad.length}
@@ -261,18 +270,18 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     el.addEventListener('blur',function(){if(el.value&&f!=='pass2')check(f)});
     el.addEventListener('input',function(){$('#e-login').textContent='';if(el.getAttribute('aria-invalid')==='true')check(f)})});
 
-  // Design sample: nothing is sent, and any phone number and password work
+  // Design sample: nothing is sent, and any email, code and password work
   function enter(b){
     b.disabled=true;b.textContent='ঢুকছ…';$('#door').classList.add('open');
-    var to=now==='start'&&!get('adci-next')?'class.html':next();put('adci-in','1');put('adci-next',null);put('adci-phone',null);
-    if(/^checkout/.test(to)&&who){var s={};try{s=JSON.parse(get('adci-checkout')||'{}')}catch(e){}s.phone=who;s.from=s.from||who;put('adci-checkout',JSON.stringify(s))}
+    var to=now==='start'&&!get('adci-next')?'class.html':next();put('adci-in','1');put('adci-next',null);put('adci-email',null);
+    if(/^checkout/.test(to)&&who){var s={};try{s=JSON.parse(get('adci-checkout')||'{}')}catch(e){}s.email=who;put('adci-checkout',JSON.stringify(s))}
     setTimeout(function(){location.href=to},matchMedia('(prefers-reduced-motion:reduce)').matches?0:750);
   }
   $('#v-login').addEventListener('submit',function(e){e.preventDefault();$('#e-login').textContent='';
-    if(!all(['phone','pass']))return;
-    if($('#pass').value==='wrong123'){$('#e-login').textContent='মোবাইল নম্বর বা পাসওয়ার্ড মিলছে না।';$('#pass').focus();return} // type this to see the message
-    who=tel($('#phone').value);enter(e.submitter||$('#v-login .btn'))});
-  $('#v-reset').addEventListener('submit',function(e){e.preventDefault();if(!all(['phone2']))return;who=tel($('#phone2').value);put('adci-phone',who);location.hash='code'});
+    if(!all(['email','pass']))return;
+    if($('#pass').value==='wrong123'){$('#e-login').textContent='ইমেইল বা পাসওয়ার্ড মিলছে না।';$('#pass').focus();return} // type this to see the message
+    who=$('#email').value.trim();enter(e.submitter||$('#v-login .btn'))});
+  $('#v-reset').addEventListener('submit',function(e){e.preventDefault();if(!all(['email2']))return;who=$('#email2').value.trim();put('adci-email',who);location.hash='code'});
   $('#v-code').addEventListener('submit',function(e){e.preventDefault();if(all(now==='start'?['pass2']:['code','pass2']))enter($('#code-go'))});
   $('#v-devices').addEventListener('submit',function(e){e.preventDefault();enter($('#v-devices .btn'))});
   addEventListener('pageshow',function(e){if(e.persisted)location.reload()}); // coming back: close the door again

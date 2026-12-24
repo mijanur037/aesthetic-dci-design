@@ -312,9 +312,11 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     'Power Plant':['Power plant-এর ধরন','Boiler','Turbine','Generator'],
     'Automobile Engine':['Engine-এর অংশ','Four-stroke cycle','Fuel system','Cooling system'],
     'Mathematics-3':['Function ও Limit','Differentiation','Integration','Differential equation'],
-    'Physics-2':['তাপ ও তাপমাত্রা','আলোর প্রতিফলন','চুম্বকত্ব','আধুনিক পদার্থবিজ্ঞান']
+    'Mathematics-1':['নির্ণায়ক ও চিহ্নের ধারণা','অনুরাশি ও সহগুণক','নির্ণায়কের মান নির্ণয়','সারি ও কলামের যোগ-বিয়োগ'],
+    'Physics-1':['সরল দোলন গতি, ১ম অংশ','সরল দোলন গতি, ২য় অংশ','সরল দোলন গতি, ৩য় অংশ','সরল দোলন গতি, ৪র্থ অংশ'],
+    'Physics-2':['থার্মোমিতি, ১ম অংশ','থার্মোমিতি, ২য় অংশ','থার্মোমিতি, ৩য় অংশ','থার্মোমিতি, ৪র্থ অংশ']
   };
-  var COMMON=['Mathematics-3','Physics-2'];
+  function common(n){return +n===1?['Mathematics-1','Physics-1']:['Mathematics-3','Physics-2']}
   var DEPTS={
     architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
     civil:['Civil','beam','Structural Mechanics','Surveying'],
@@ -347,7 +349,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
 
   var q=new URLSearchParams(location.search),id=ADCI.dept||'architecture',d=DEPTS[id];
   var n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
-  var i=n-1,all=d.slice(2).concat(COMMON),k=parseInt(q.get('subject'),10),one=k>=0&&k<all.length;
+  var i=n-1,all=d.slice(2).concat(common(n)),k=parseInt(q.get('subject'),10),one=k>=0&&k<all.length;
   var mine=all.map(function(s,x){return x}).filter(function(x){return !one||x===k}); // subjects this student bought
   function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -394,7 +396,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh;display:flex;flex-direc
     $('#p-bar').style.width=$('#p-tick').style.left=w;
   }
 
-  // Player: a stand-in for the Bunny player
+  // Player: a stand-in for our own video player
   var cur=0,pos=0,rate=1,timer=null,play=$('#play'),seek=$('#seek');
   function card(l){return '<path class="c4" d="M48 250H592"/><path class="c3" d="M48 242V258M592 242V258"/><text class="ct" x="48" y="56">'+all[l.s].replace('&','&amp;')+'</text><text x="48" y="92" fill="#fff" style="font:700 30px var(--display)">'+l.name.replace('&','&amp;')+'</text>'}
   function show(){seek.value=pos;seek.setAttribute('aria-valuetext',clock(pos)+' / '+clock(L[cur].len));$('#time').textContent=clock(pos)+' / '+clock(L[cur].len)}

@@ -196,7 +196,9 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh}
     'Power Plant':['Power plant-এর ধরন','Boiler','Turbine','Generator'],
     'Automobile Engine':['Engine-এর অংশ','Four-stroke cycle','Fuel system','Cooling system'],
     'Mathematics-3':['Function ও Limit','Differentiation','Integration','Differential equation'],
-    'Physics-2':['তাপ ও তাপমাত্রা','আলোর প্রতিফলন','চুম্বকত্ব','আধুনিক পদার্থবিজ্ঞান']
+    'Mathematics-1':['নির্ণায়ক ও চিহ্নের ধারণা','অনুরাশি ও সহগুণক','নির্ণায়কের মান নির্ণয়','সারি ও কলামের যোগ-বিয়োগ'],
+    'Physics-1':['সরল দোলন গতি, ১ম অংশ','সরল দোলন গতি, ২য় অংশ','সরল দোলন গতি, ৩য় অংশ','সরল দোলন গতি, ৪র্থ অংশ'],
+    'Physics-2':['থার্মোমিতি, ১ম অংশ','থার্মোমিতি, ২য় অংশ','থার্মোমিতি, ৩য় অংশ','থার্মোমিতি, ৪র্থ অংশ']
   };
   var ADMISSION={
     'Math':['বীজগণিতের সূত্র','সূচক ও লগারিদম','ত্রিকোণমিতি','পরিমিতি'],
@@ -205,7 +207,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh}
     'English':['Tense','Right form of verbs'],
     'Aptitude':['সংখ্যার ধারা','আকৃতি ও ছবির ধাঁধা']
   };
-  var COMMON=['Mathematics-3','Physics-2'];
+  function common(n){return +n===1?['Mathematics-1','Physics-1']:['Mathematics-3','Physics-2']}
   var DEPTS={
     architecture:['Architecture','iso','Technical Drawing','Architectural Design'],
     civil:['Civil','beam','Structural Mechanics','Surveying'],
@@ -227,7 +229,7 @@ body{padding-bottom:0;min-height:100vh;min-height:100dvh}
 
   var q=new URLSearchParams(location.search),adm=q.get('course')==='admission',tips=!adm&&q.get('type')==='tips',PHONE='01XXXXXXXXX';
   var id=ADCI.dept||'architecture',d=DEPTS[id],n=parseInt(q.get('sem'),10);if(!(n>=1&&n<=7))n=3;
-  var S=adm?ADMISSION:LESSONS,all=adm?Object.keys(ADMISSION):d.slice(2).concat(COMMON),m=/^(\d)-(\d)$/.exec(q.get('lesson')||'')||[0,0,0],s=+m[1],j=+m[2];
+  var S=adm?ADMISSION:LESSONS,all=adm?Object.keys(ADMISSION):d.slice(2).concat(common(n)),m=/^(\d)-(\d)$/.exec(q.get('lesson')||'')||[0,0,0],s=+m[1],j=+m[2];
   if(!all[s])s=0;if(!S[all[s]][j])j=0;
   if(adm)document.documentElement.dataset.theme='plan';
   function bn(x){return String(x).replace(/\d/g,function(c){return '০১২৩৪৫৬৭৮৯'[c]})}
